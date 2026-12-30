@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM WebCraft Admin</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f1f5ef;
+ color:#203127;
+ font-family:Arial,sans-serif;
+}
+.wrap{
+ width:min(1100px,94%);
+ margin:35px auto;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:16px;
+ margin:15px 0;
+ border:1px solid #dce8dc;
+}
+input,select{
+ padding:12px;
+ border:1px solid #dce5dc;
+ border-radius:9px;
+ width:100%;
+ margin:6px 0;
+}
+button{
+ background:#397653;
+ color:white;
+ border:0;
+ padding:11px 17px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:disabled{opacity:.5}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.stat{
+ background:#e6f1e5;
+ padding:18px;
+ border-radius:12px;
+}
+.stat b{
+ display:block;
+ font-size:28px;
+}
+.hidden{display:none}
+.tablewrap{overflow-x:auto}
+table{
+ width:100%;
+ min-width:750px;
+ border-collapse:collapse;
+}
+td,th{
+ padding:12px;
+ border-bottom:1px solid #e1e8e1;
+ text-align:left;
+ vertical-align:top;
+}
+small{color:#66756a}
+@media(max-width:600px){
+ .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>SM WebCraft Admin</h1>
+<p>Order Management Dashboard</p>
+
+<div class="card" id="login">
+
+<h2>Admin Login</h2>
+
+<form id="loginForm">
+
+<input
+ id="password"
+ type="password"
+ placeholder="Admin Password"
+ required
+>
+
+<button type="submit">Login</button>
+
+<p id="loginMessage"></p>
+
+</form>
+
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="stats">
+
+<div class="stat">
+Total Orders
+<b id="total">0</b>
+</div>
+
+<div class="stat">
+New Orders
+<b id="new">0</b>
+</div>
+
+<div class="stat">
+Completed
+<b id="completed">0</b>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Orders</h2>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+
+<input
+ id="search"
+ placeholder="Search Orders"
+>
+
+<button onclick="loadOrders()">Refresh</button>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Project</th>
+<th>Requirements</th>
+<th>Status</th>
+<th>Update</th>
+</tr>
+</thead>
+
+<tbody id="orders"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const API =
+"https://sm-webcraft.kamleshsaini941320.workers.dev";
+
+let token =
+sessionStorage.getItem("smwc_admin") || "";
+
+let allOrders = [];
+
+async function api(path, options={}) {
+
+ const response = await fetch(API + path, {
+  ...options,
+  headers:{
+   "Content-Type":"application/json",
+   ...(token ? {
+    Authorization:"Bearer " + token
+   } : {}),
+   ...(options.headers || {})
+  }
+ });
+
+ const data = await response.json();
+
+ if(response.status === 401){
+  logout();
+  throw new Error("Session expired. Login again.");
+ }
+
+ if(!response.ok || data.success === false){
+  throw new Error(data.message || "Request failed");
+ }
+
+ return data;
+}
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", async e => {
+
+ e.preventDefault();
+
+ const password =
+ document.getElementById("password").value;
+
+ try{
+
+  const data = await api(
+   "/api/admin/login",
+   {
+    method:"POST",
+    body:JSON.stringify({password})
+   }
+  );
+
+  token = data.token;
+
+  sessionStorage.setItem(
+   "smwc_admin",
+   token
+  );
+
+  document.getElementById("login")
+  .classList.add("hidden");
+
+  document.getElementById("dashboard")
+  .classList.remove("hidden");
+
+  document.getElementById("password").value = "";
+
+  await loadOrders();
+
+ }catch(error){
+
+  document.getElementById("loginMessage")
+  .textContent = error.message;
+
+ }
+
+});
+
+async function loadOrders(){
+
+ try{
+
+  const data = await api(
+   "/api/admin/orders"
+  );
+
+  allOrders = data.orders || [];
+
+  document.getElementById("total")
+  .textContent = allOrders.length;
+
+  document.getElementById("new")
+  .textContent = allOrders.filter(
+   x => x.status === "New"
+  ).length;
+
+  document.getElementById("completed")
+  .textContent = allOrders.filter(
+   x => x.status === "Completed"
+  ).length;
+
+  renderOrders();
+
+ }catch(error){
+
+  alert(error.message);
+
+ }
+
+}
+
+function renderOrders(){
+
+ const query =
+ document.getElementById("search")
+ .value.toLowerCase();
+
+ const tbody =
+ document.getElementById("orders");
+
+ tbody.innerHTML = "";
+
+ allOrders
+ .filter(order => {
+
+  return (
+   order.name +
+   order.email +
+   order.id
+  ).toLowerCase().includes(query);
+
+ })
+ .forEach(order => {
+
+  const tr = document.createElement("tr");
+
+  function cell(value){
+
+   const td = document.createElement("td");
+   td.textContent = value || "—";
+   tr.appendChild(td);
+
+  }
+
+  cell(order.id);
+  cell(order.name + "\n" + order.email);
+  cell(order.business + "\n" + order.type);
+  cell(order.requirements);
+  cell(order.status);
+
+  const td = document.createElement("td");
+
+  const select = document.createElement("select");
+
+  [
+   "New",
+   "In Progress",
+   "On Hold",
+   "Completed",
+   "Cancelled"
+  ].forEach(status => {
+
+   const option = document.createElement("option");
+   option.value = status;
+   option.textContent = status;
+   select.appendChild(option);
+
+  });
+
+  select.value = order.status;
+
+  const button = document.createElement("button");
+
+  button.textContent = "Save";
+
+  button.onclick = async () => {
+
+   button.disabled = true;
+
+   try{
+
+    await api(
+     "/api/admin/orders/" +
+     encodeURIComponent(order.id),
+     {
+      method:"PATCH",
+      body:JSON.stringify({
+       status:select.value
+      })
+     }
+    );
+
+    await loadOrders();
+
+   }catch(error){
+
+    alert(error.message);
+
+   }finally{
+
+    button.disabled = false;
+
+   }
+
+  };
+
+  td.append(select,button);
+  tr.appendChild(td);
+
+  tbody.appendChild(tr);
+
+ });
+
+}
+
+document.getElementById("search")
+.addEventListener("input",renderOrders);
+
+function logout(){
+
+ token = "";
+
+ sessionStorage.removeItem("smwc_admin");
+
+ document.getElementById("dashboard")
+ .classList.add("hidden");
+
+ document.getElementById("login")
+ .classList.remove("hidden");
+
+}
+
+if(token){
+
+ document.getElementById("login")
+ .classList.add("hidden");
+
+ document.getElementById("dashboard")
+ .classList.remove("hidden");
+
+ loadOrders();
+
+}
+
+</script>
+
+</body>
+</html>
