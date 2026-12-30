@@ -1,768 +1,520 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SM WebCraft - Professional websites for businesses and creators">
+<html lang="en">
 
-<title>SM WebCraft | Professional Web Design</title>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="SM WebCraft builds modern business websites, landing pages and custom web solutions.">
+
+<title>SM WebCraft | Professional Website Development</title>
 
 <style>
-:root {
-  --bg:#f5f8f4;
-  --card:#ffffff;
-  --text:#18291f;
-  --muted:#627168;
-  --primary:#176b49;
-  --line:#dce5dc;
+
+:root{
+--bg:#f5f7f1;
+--card:#fff;
+--text:#203127;
+--muted:#65756a;
+--brand:#397653;
+--soft:#eaf3e8;
+--border:#dce8dc;
 }
 
-body.dark {
-  --bg:#101c17;
-  --card:#192820;
-  --text:#eef8ee;
-  --muted:#a9b9ac;
-  --primary:#91dfb2;
-  --line:#34473b;
+.dark{
+--bg:#101914;
+--card:#19251e;
+--text:#edf5ee;
+--muted:#b2c1b5;
+--brand:#8bc69b;
+--soft:#22372a;
+--border:#304238;
 }
 
-* {
-  box-sizing:border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+line-height:1.6;
 }
 
-html {
-  scroll-behavior:smooth;
+.wrap{
+width:min(1120px,92%);
+margin:auto;
 }
 
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,sans-serif;
-  line-height:1.6;
+header{
+position:sticky;
+top:0;
+background:var(--card);
+border-bottom:1px solid var(--border);
+z-index:10;
 }
 
-a {
-  text-decoration:none;
-  color:inherit;
+nav{
+height:72px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
 }
 
-button,input,select,textarea {
-  font:inherit;
+.logo{
+font-size:25px;
+font-weight:800;
 }
 
-button,.btn {
-  display:inline-block;
-  padding:12px 20px;
-  border:0;
-  border-radius:10px;
-  background:var(--primary);
-  color:var(--bg);
-  font-weight:700;
-  cursor:pointer;
+.logo span{color:var(--brand)}
+
+.links{
+display:flex;
+gap:22px;
 }
 
-.secondary {
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--line);
+a{
+text-decoration:none;
+color:inherit;
 }
 
-.container {
-  max-width:1120px;
-  margin:auto;
-  padding:0 20px;
+.btn{
+display:inline-block;
+background:var(--brand);
+color:white;
+padding:12px 20px;
+border-radius:10px;
+border:0;
+cursor:pointer;
+font-weight:bold;
 }
 
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
+.alt{
+background:var(--soft);
+color:var(--text);
 }
 
-nav {
-  min-height:70px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
+.hero{
+padding:90px 0;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:35px;
+align-items:center;
 }
 
-.logo {
-  font-size:24px;
-  font-weight:850;
+h1{
+font-size:clamp(38px,6vw,65px);
+line-height:1.1;
+margin:15px 0;
 }
 
-.logo span {
-  color:var(--primary);
+.lead{
+font-size:19px;
+color:var(--muted);
 }
 
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:18px;
-  flex-wrap:wrap;
+.hero-box,.card{
+background:var(--card);
+padding:25px;
+border:1px solid var(--border);
+border-radius:20px;
 }
 
-.nav-links a {
-  font-size:14px;
+.hero-box{
+background:var(--soft);
+min-height:250px;
+display:flex;
+flex-direction:column;
+justify-content:center;
 }
 
-.hero {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:40px;
-  padding:80px 0;
+section{padding:55px 0}
+
+.heading{
+text-align:center;
+margin-bottom:30px;
 }
 
-.hero h1 {
-  font-size:clamp(36px,6vw,65px);
-  line-height:1.1;
-  margin:15px 0;
+.heading h2{font-size:32px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
 }
 
-.hero p,p {
-  color:var(--muted);
+.card h3{margin-top:5px}
+
+.muted{color:var(--muted)}
+
+.price{
+font-size:27px;
+font-weight:bold;
 }
 
-.tag {
-  color:var(--primary);
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:1px;
+form{display:grid;gap:14px}
+
+label{font-weight:bold}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--bg);
+color:var(--text);
+font:inherit;
 }
 
-.actions {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:20px;
+textarea{
+min-height:120px;
 }
 
-.preview {
-  padding:16px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:20px;
-  transform:rotate(-2deg);
+.formgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
 }
 
-.preview-inner {
-  background:#e8f3e7;
-  color:#203a2a;
-  border-radius:14px;
-  padding:25px;
-  min-height:280px;
+.notice{
+padding:13px;
+background:var(--soft);
+border-radius:10px;
+color:var(--muted);
 }
 
-.preview-inner h2 {
-  margin-top:50px;
-  font-size:35px;
+.result{
+display:none;
+padding:14px;
+background:var(--soft);
+border-radius:10px;
+overflow-wrap:anywhere;
 }
 
-.preview-inner span {
-  background:#176b49;
-  color:white;
-  padding:8px 15px;
-  border-radius:8px;
+footer{
+padding:30px 0;
+border-top:1px solid var(--border);
+color:var(--muted);
 }
 
-section {
-  padding:55px 0;
+@media(max-width:800px){
+
+.hero{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr 1fr}
+.links{display:none}
+
 }
 
-h2 {
-  font-size:clamp(28px,4vw,40px);
-  line-height:1.2;
+@media(max-width:550px){
+
+.grid,.formgrid{grid-template-columns:1fr}
+.hero{padding:55px 0}
+section{padding:40px 0}
+
 }
 
-h3 {
-  margin:8px 0;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-
-.card {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:24px;
-  transition:transform .2s;
-}
-
-.card:hover {
-  transform:translateY(-4px);
-}
-
-.icon {
-  color:var(--primary);
-  font-size:28px;
-}
-
-.price {
-  color:var(--primary);
-  font-size:27px;
-  font-weight:850;
-}
-
-.sample {
-  min-height:150px;
-  padding:20px;
-  border-radius:12px;
-  display:flex;
-  align-items:end;
-  font-size:24px;
-  font-weight:750;
-  background:#dbead9;
-  color:#23432f;
-}
-
-.sample.two {
-  background:#e9e0f4;
-  color:#49385b;
-}
-
-.sample.three {
-  background:#f4e3d1;
-  color:#5d3e28;
-}
-
-.form-box {
-  max-width:760px;
-  margin:auto;
-}
-
-.fields {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-
-label {
-  display:block;
-  font-size:14px;
-  font-weight:650;
-}
-
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  margin-top:5px;
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:10px;
-}
-
-textarea {
-  min-height:110px;
-  resize:vertical;
-}
-
-input[type="checkbox"] {
-  width:auto;
-}
-
-.full {
-  grid-column:1/-1;
-}
-
-.notice {
-  margin-top:16px;
-  padding:15px;
-  border:1px dashed var(--line);
-  border-radius:12px;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-details {
-  padding:15px 0;
-  border-bottom:1px solid var(--line);
-}
-
-summary {
-  cursor:pointer;
-  font-weight:700;
-}
-
-footer {
-  border-top:1px solid var(--line);
-  padding:30px 0;
-  text-align:center;
-  color:var(--muted);
-}
-
-[hidden] {
-  display:none!important;
-}
-
-@media(max-width:750px) {
-  .hero,.grid,.fields {
-    grid-template-columns:1fr;
-  }
-
-  .hero {
-    padding:45px 0;
-  }
-
-  .preview {
-    transform:none;
-  }
-
-  .full {
-    grid-column:auto;
-  }
-
-  .nav-links {
-    gap:10px;
-  }
-
-  .nav-links a {
-    font-size:12px;
-  }
-}
 </style>
+
 </head>
 
 <body>
 
 <header>
-<nav class="container">
 
-<a href="#" class="logo">
+<div class="wrap">
+
+<nav>
+
+<a class="logo" href="#">
 SM <span>WebCraft</span>
 </a>
 
-<div class="nav-links">
+<div class="links">
 <a href="#services">Services</a>
 <a href="#portfolio">Portfolio</a>
 <a href="#pricing">Pricing</a>
-<a href="#order">Order</a>
-<a href="#tracking">Track</a>
-
-<button class="secondary" id="theme">
-◐
-</button>
+<a href="#contact">Contact</a>
 </div>
 
+<button class="btn alt" onclick="toggleTheme()">
+◐
+</button>
+
 </nav>
+
+</div>
+
 </header>
 
 <main>
 
-<!-- HERO SECTION -->
-
-<div class="container hero">
+<div class="wrap hero">
 
 <div>
-<div class="tag">
-INDEPENDENT WEB DESIGN STUDIO
-</div>
+
+<p style="color:var(--brand);font-weight:bold">
+WEBSITE DEVELOPMENT STUDIO
+</p>
 
 <h1>
-आपके बिजनेस के लिए बेहतर वेबसाइट।
+Build Your Digital Presence.
 </h1>
 
-<p>
-SM WebCraft आधुनिक, मोबाइल-फ्रेंडली और उपयोग में आसान वेबसाइट डिजाइन करता है।
+<p class="lead">
+We create modern, responsive and professional websites
+that help businesses establish their online presence.
 </p>
 
-<div class="actions">
-<a class="btn" href="#order">
-अपनी वेबसाइट बनवाएं
+<a href="#contact" class="btn">
+Start Your Project →
 </a>
 
-<a class="btn secondary" href="#portfolio">
-डेमो देखें
-</a>
-</div>
 </div>
 
-<div class="preview">
-<div class="preview-inner">
-<small>● ● ● &nbsp; आपका बिजनेस</small>
+<div class="hero-box">
 
-<h2>
-आपका काम।<br>
-आपकी ऑनलाइन पहचान।
-</h2>
+<h2>SM WebCraft</h2>
 
-<p>सुंदर डिजाइन, सरल अनुभव।</p>
+<p class="muted">
+Creative ideas. Modern websites.
+Practical digital solutions.
+</p>
 
-<span>जानें अधिक →</span>
-</div>
+<h3>Design · Development · Innovation</h3>
+
 </div>
 
 </div>
-
-<!-- SERVICES -->
 
 <section id="services">
-<div class="container">
 
-<h2>हमारी सेवाएँ</h2>
+<div class="wrap">
 
-<p>आपकी जरूरत के अनुसार वेबसाइट।</p>
+<div class="heading">
+<h2>Our Services</h2>
+<p class="muted">Digital solutions for your business.</p>
+</div>
 
 <div class="grid">
 
-<article class="card">
-<div class="icon">▣</div>
-<h3>Business Website</h3>
-<p>दुकान, कंपनी और सर्विस बिजनेस के लिए।</p>
-</article>
+<div class="card">
+<h3>Business Websites</h3>
+<p class="muted">
+Professional websites for small and growing businesses.
+</p>
+</div>
 
-<article class="card">
-<div class="icon">◎</div>
-<h3>Portfolio Website</h3>
-<p>अपने काम और कौशल को दिखाने के लिए।</p>
-</article>
+<div class="card">
+<h3>Landing Pages</h3>
+<p class="muted">
+Focused pages for products, services and campaigns.
+</p>
+</div>
 
-<article class="card">
-<div class="icon">↗</div>
-<h3>Landing Page</h3>
-<p>प्रोडक्ट और मार्केटिंग अभियान के लिए।</p>
-</article>
-
-<article class="card">
-<div class="icon">◇</div>
-<h3>Coaching Website</h3>
-<p>क्लास, कोर्स और संपर्क जानकारी के लिए।</p>
-</article>
-
-<article class="card">
-<div class="icon">▤</div>
-<h3>Online Store</h3>
-<p>प्रोडक्ट कैटलॉग और ग्राहक पूछताछ के लिए।</p>
-</article>
-
-<article class="card">
-<div class="icon">✦</div>
-<h3>Custom Website</h3>
-<p>आपकी विशेष जरूरत के अनुसार।</p>
-</article>
+<div class="card">
+<h3>Custom Web Solutions</h3>
+<p class="muted">
+Interactive features and custom web applications.
+</p>
+</div>
 
 </div>
+
 </div>
+
 </section>
-
-<!-- PORTFOLIO -->
 
 <section id="portfolio">
-<div class="container">
 
-<h2>Design Portfolio</h2>
+<div class="wrap">
 
-<p>
-ये डिजाइन उदाहरण हैं, वास्तविक ग्राहक प्रोजेक्ट नहीं।
+<div class="heading">
+<h2>Our Portfolio</h2>
+<p class="muted">
+Illustrative project concepts.
 </p>
+</div>
 
 <div class="grid">
 
-<article class="card">
-<div class="sample">
-Local Business Website
+<div class="card">
+<h3>Business Website</h3>
+<p class="muted">Modern business web experience.</p>
 </div>
-<h3>Business Demo</h3>
-</article>
 
-<article class="card">
-<div class="sample two">
-Creative Portfolio
+<div class="card">
+<h3>Personal Portfolio</h3>
+<p class="muted">Professional personal profile.</p>
 </div>
-<h3>Portfolio Demo</h3>
-</article>
 
-<article class="card">
-<div class="sample three">
-Learn With Us
+<div class="card">
+<h3>Product Landing Page</h3>
+<p class="muted">Product-focused website design.</p>
 </div>
-<h3>Coaching Demo</h3>
-</article>
 
 </div>
+
 </div>
+
 </section>
-
-<!-- PRICING -->
 
 <section id="pricing">
-<div class="container">
 
-<h2>शुरुआती पैकेज</h2>
+<div class="wrap">
 
-<p>
-अंतिम कीमत आपकी आवश्यकताओं के अनुसार तय होगी।
+<div class="heading">
+<h2>Our Pricing</h2>
+<p class="muted">
+Final price depends on project requirements.
 </p>
+</div>
 
 <div class="grid">
 
-<article class="card">
-
+<div class="card">
 <h3>Starter</h3>
+<div class="price">Custom Quote</div>
+<p class="muted">Basic website development.</p>
+<a class="btn" href="#contact">Get Quote</a>
+</div>
 
-<div class="price">₹2,000–₹4,000</div>
-
-<ul>
-<li>एक पेज</li>
-<li>Responsive Design</li>
-<li>Contact Section</li>
-</ul>
-
-<button
-class="secondary choose"
-data-budget="₹2,000–₹4,000">
-चुनें
-</button>
-
-</article>
-
-<article class="card">
-
+<div class="card">
 <h3>Business</h3>
+<div class="price">Custom Quote</div>
+<p class="muted">Complete business website.</p>
+<a class="btn" href="#contact">Get Quote</a>
+</div>
 
-<div class="price">₹5,000–₹9,000</div>
-
-<ul>
-<li>4–6 पेज</li>
-<li>Basic SEO</li>
-<li>Contact Form</li>
-</ul>
-
-<button
-class="choose"
-data-budget="₹5,000–₹9,000">
-चुनें
-</button>
-
-</article>
-
-<article class="card">
-
-<h3>Custom</h3>
-
-<div class="price">काम के अनुसार</div>
-
-<ul>
-<li>Custom Features</li>
-<li>Custom Design</li>
-<li>अलग Project Scope</li>
-</ul>
-
-<button
-class="secondary choose"
-data-budget="₹10,000+">
-बात करें
-</button>
-
-</article>
+<div class="card">
+<h3>Advanced</h3>
+<div class="price">Custom Quote</div>
+<p class="muted">Custom web application.</p>
+<a class="btn" href="#contact">Get Quote</a>
+</div>
 
 </div>
+
 </div>
+
 </section>
 
-<!-- ORDER FORM -->
+<section id="contact">
 
-<section id="order">
+<div class="wrap">
 
-<div class="container form-box">
-
-<h2>अपनी वेबसाइट का अनुरोध करें</h2>
-
-<p>
-यह स्थानीय डेमो है। अनुरोध इसी ब्राउज़र में सेव होगा।
+<div class="heading">
+<h2>Start Your Project</h2>
+<p class="muted">
+Tell us about your website requirements.
 </p>
+</div>
+
+<div class="card" style="max-width:800px;margin:auto">
 
 <form id="orderForm">
 
-<div class="fields">
+<div class="formgrid">
 
-<label>
-आपका नाम
-<input name="name" required maxlength="100">
-</label>
+<div>
+<label>Your Name *</label>
+<input name="name" maxlength="100" required>
+</div>
 
-<label>
-बिजनेस का नाम
+<div>
+<label>Email *</label>
+<input name="email" type="email" maxlength="150" required>
+</div>
+
+<div>
+<label>Business Name</label>
 <input name="business" maxlength="100">
-</label>
+</div>
 
-<label>
-ईमेल
-<input type="email"
-name="email"
-required
-maxlength="150">
-</label>
-
-<label>
-वेबसाइट का प्रकार
-
+<div>
+<label>Project Type</label>
 <select name="type">
 <option>Business Website</option>
-<option>Portfolio</option>
 <option>Landing Page</option>
-<option>Coaching Website</option>
-<option>Online Store</option>
-<option>Custom Website</option>
+<option>Portfolio</option>
+<option>Custom Web Solution</option>
+<option>Other</option>
 </select>
+</div>
 
-</label>
-
-<label>
-बजट
-
+<div>
+<label>Budget</label>
 <select name="budget">
-<option>अभी तय नहीं</option>
-<option>₹2,000–₹4,000</option>
-<option>₹5,000–₹9,000</option>
-<option>₹10,000+</option>
+<option>Not decided</option>
+<option>Under ₹5,000</option>
+<option>₹5,000–₹15,000</option>
+<option>₹15,000–₹30,000</option>
+<option>₹30,000+</option>
 </select>
+</div>
 
-</label>
-
-<label>
-समय सीमा
-<input name="deadline"
-placeholder="जैसे 2 सप्ताह">
-</label>
-
-<label class="full">
-आपकी जरूरत
-
-<textarea
-name="requirements"
-required
-maxlength="2000"></textarea>
-
-</label>
-
-<label class="full">
-
-<input type="checkbox" required>
-
-मैं समझता हूँ कि यह अभी स्थानीय डेमो है।
-
-</label>
+<div>
+<label>Expected Timeline</label>
+<input name="deadline" maxlength="100">
+</div>
 
 </div>
 
-<div class="actions">
+<div>
+<label>Project Requirements *</label>
+<textarea name="requirements" maxlength="2000" required></textarea>
+</div>
 
-<button type="submit">
-अनुरोध सेव करें
+<div class="notice">
+Your information will be submitted to SM WebCraft
+for handling your project enquiry. Do not enter passwords
+or sensitive personal information.
+</div>
+
+<button class="btn" id="submitBtn">
+Submit Project
 </button>
 
-<button
-type="button"
-class="secondary"
-id="copy"
-hidden>
-कॉपी करें
-</button>
-
-</div>
-
-<div
-id="result"
-class="notice"
-role="status"
-hidden>
-</div>
+<div class="result" id="orderResult"></div>
 
 </form>
 
 </div>
-</section>
 
-<!-- ORDER TRACKING -->
+</div>
+
+</section>
 
 <section id="tracking">
 
-<div class="container form-box">
+<div class="wrap">
 
-<h2>अपना अनुरोध खोजें</h2>
-
-<p>
-इस ब्राउज़र में सेव किया गया Request ID दर्ज करें।
+<div class="heading">
+<h2>Track Your Order</h2>
+<p class="muted">
+Check the latest status of your project request.
 </p>
+</div>
+
+<div class="card" style="max-width:600px;margin:auto">
 
 <form id="trackForm">
 
-<label>
-Request ID
+<label>Order ID</label>
 
-<input
-id="trackId"
-placeholder="SW-..."
-required>
+<input id="orderId" required>
 
-</label>
-
-<div class="actions">
-<button type="submit">
-अनुरोध खोजें
+<button class="btn">
+Track Order
 </button>
-</div>
 
-<div
-id="trackResult"
-class="notice"
-role="status"
-hidden>
-</div>
+<div class="result" id="trackResult"></div>
 
 </form>
 
 </div>
-</section>
-
-<!-- FAQ -->
-
-<section>
-
-<div class="container form-box">
-
-<h2>अक्सर पूछे जाने वाले सवाल</h2>
-
-<details>
-<summary>
-क्या domain और hosting कीमत में शामिल हैं?
-</summary>
-
-<p>
-नहीं, उनका खर्च अलग से तय होगा।
-</p>
-</details>
-
-<details>
-<summary>
-क्या वेबसाइट मोबाइल पर चलेगी?
-</summary>
-
-<p>
-हाँ, responsive design शामिल है।
-</p>
-</details>
-
-<details>
-<summary>
-क्या यह वास्तविक order system है?
-</summary>
-
-<p>
-अभी यह डेमो है। वास्तविक ऑर्डर के लिए सुरक्षित backend आवश्यक है।
-</p>
-</details>
 
 </div>
 
@@ -772,13 +524,18 @@ hidden>
 
 <footer>
 
-<div class="container">
+<div class="wrap">
 
-SM WebCraft · Independent Web Studio
+<strong>SM WebCraft</strong>
 
-<br>
+<p>Building digital experiences for growing businesses.</p>
 
-© <span id="year"></span> SM WebCraft
+<p>
+© <span id="year"></span> SM WebCraft.
+All rights reserved.
+</p>
+
+<a href="/admin.html">Admin</a>
 
 </div>
 
@@ -786,206 +543,116 @@ SM WebCraft · Independent Web Studio
 
 <script>
 
-const $ = selector =>
-  document.querySelector(selector);
+const API =
+"https://sm-webcraft.kamleshsaini941320.workers.dev";
 
-const STORAGE_KEY = "sm-webcraft-orders";
+document.getElementById("year").textContent =
+new Date().getFullYear();
 
-let currentMessage = "";
+function toggleTheme(){
 
-// पुराने स्थानीय ऑर्डर पढ़ें
+ document.body.classList.toggle("dark");
 
-function getOrders() {
-  try {
-    return JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-  } catch {
-    return [];
-  }
+ localStorage.setItem(
+  "smwc_theme",
+  document.body.classList.contains("dark")
+ );
+
 }
 
-// Dark Mode
+if(localStorage.getItem("smwc_theme")==="true"){
+ document.body.classList.add("dark");
+}
 
-try {
-  if (
-    localStorage.getItem("sm-theme") === "dark"
-  ) {
-    document.body.classList.add("dark");
-  }
-} catch {}
+document.getElementById("orderForm")
+.addEventListener("submit",async e=>{
 
-$("#theme").addEventListener("click", () => {
+ e.preventDefault();
 
-  document.body.classList.toggle("dark");
+ const form=e.target;
+ const button=document.getElementById("submitBtn");
+ const result=document.getElementById("orderResult");
 
-  try {
-    localStorage.setItem(
-      "sm-theme",
-      document.body.classList.contains("dark")
-        ? "dark"
-        : "light"
-    );
-  } catch {}
+ button.disabled=true;
+ button.textContent="Submitting...";
 
-});
+ try{
 
-// Footer Year
+  const data=Object.fromEntries(
+   new FormData(form).entries()
+  );
 
-$("#year").textContent =
-  new Date().getFullYear();
-
-// Package Selection
-
-document.querySelectorAll(".choose")
-.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    $("[name=budget]").value =
-      button.dataset.budget;
-
-    location.hash = "order";
-
+  const res=await fetch(API+"/api/order",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify(data)
   });
 
+  const json=await res.json();
+
+  if(!res.ok || !json.success){
+   throw new Error(json.message);
+  }
+
+  result.textContent =
+   json.message+" Order ID: "+json.orderId;
+
+  result.style.display="block";
+
+  form.reset();
+
+ }catch(error){
+
+  result.textContent =
+   error.message || "Server unavailable.";
+
+  result.style.display="block";
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Submit Project";
+
+ }
+
 });
 
-// Order Form
+document.getElementById("trackForm")
+.addEventListener("submit",async e=>{
 
-$("#orderForm").addEventListener(
-  "submit",
-  event => {
+ e.preventDefault();
 
-    event.preventDefault();
+ const id=document.getElementById("orderId").value.trim();
+ const result=document.getElementById("trackResult");
 
-    const form = event.currentTarget;
+ result.style.display="block";
+ result.textContent="Checking...";
 
-    const data = Object.fromEntries(
-      new FormData(form)
-    );
+ try{
 
-    delete data.on;
+  const res=await fetch(
+   API+"/api/track/"+encodeURIComponent(id)
+  );
 
-    const requestId =
-      "SW-" + crypto.randomUUID();
+  const json=await res.json();
 
-    const order = {
-
-      ...data,
-
-      id:requestId,
-
-      status:"स्थानीय डेमो में सेव",
-
-      date:new Date().toLocaleString("hi-IN")
-
-    };
-
-    try {
-
-      const orders = getOrders();
-
-      orders.push(order);
-
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(orders)
-      );
-
-    } catch {
-
-      $("#result").hidden = false;
-
-      $("#result").textContent =
-        "अनुरोध सेव नहीं हो सका।";
-
-      return;
-
-    }
-
-    currentMessage =
-      "SM WebCraft Request\n\n" +
-      Object.entries(order)
-      .map(([key,value]) =>
-        key + ": " + value
-      )
-      .join("\n");
-
-    $("#result").textContent =
-      "अनुरोध इसी ब्राउज़र में सेव हुआ।\n" +
-      "यह स्टूडियो को नहीं भेजा गया।\n\n" +
-      "Request ID: " + requestId;
-
-    $("#result").hidden = false;
-
-    $("#copy").hidden = false;
-
-    $("#trackId").value = requestId;
-
-    form.reset();
-
+  if(!res.ok || !json.success){
+   throw new Error(json.message);
   }
-);
 
-// Copy Request
+  result.textContent =
+   "Order Status: "+json.order.status+
+   " | Created: "+json.order.created_at;
 
-$("#copy").addEventListener(
-  "click",
-  async () => {
+ }catch(error){
 
-    try {
+  result.textContent=error.message;
 
-      await navigator.clipboard.writeText(
-        currentMessage
-      );
+ }
 
-      $("#copy").textContent =
-        "कॉपी हो गया";
-
-    } catch {
-
-      alert("कॉपी उपलब्ध नहीं है।");
-
-    }
-
-  }
-);
-
-// Order Tracking
-
-$("#trackForm").addEventListener(
-  "submit",
-  event => {
-
-    event.preventDefault();
-
-    const requestId =
-      $("#trackId").value.trim();
-
-    const order = getOrders().find(
-      item => item.id === requestId
-    );
-
-    $("#trackResult").hidden = false;
-
-    if (!order) {
-
-      $("#trackResult").textContent =
-        "इस ब्राउज़र में अनुरोध नहीं मिला।";
-
-      return;
-
-    }
-
-    $("#trackResult").textContent =
-      "Request ID: " + order.id + "\n" +
-      "वेबसाइट: " + order.type + "\n" +
-      "स्थिति: " + order.status + "\n" +
-      "तारीख: " + order.date;
-
-  }
-);
+});
 
 </script>
 
