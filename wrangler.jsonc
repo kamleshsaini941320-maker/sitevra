@@ -1,6 +1,6 @@
 {
   "name": "sm-webcraft",
-  "main": "worker/worker.js",
+  "main": "./worker/worker.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "d1_databases": [
