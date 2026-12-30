@@ -1,16 +1,14 @@
 {
   "name": "sm-webcraft",
   "compatibility_date": "2026-12-17",
-  "main": "worker.js",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
+    "directory": "./public"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "sm-webcraft-orders",
-      "database_id": "YAHAN_APNI_DATABASE_ID_DALO"
+      "database_id": "YOUR_DATABASE_ID"
     }
   ]
 }
