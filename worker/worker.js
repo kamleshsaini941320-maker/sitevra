@@ -8,8 +8,16 @@ const STATUSES = [
   "Cancelled"
 ];
 
+const LOGIN_WINDOW = 15 * 60 * 1000;
+const MAX_LOGIN_ATTEMPTS = 5;
+
 function response(data, status = 200) {
-  return Response.json(data, { status });
+  return Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store"
+    }
+  });
 }
 
 function withCors(res, origin) {
@@ -17,8 +25,14 @@ function withCors(res, origin) {
 
   if (origin === ALLOWED_ORIGIN) {
     headers.set("Access-Control-Allow-Origin", origin);
-    headers.set("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
-    headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    headers.set(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PATCH, OPTIONS"
+    );
+    headers.set(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Authorization"
+    );
     headers.set("Vary", "Origin");
   }
 
@@ -36,7 +50,10 @@ function clean(value, max = 200) {
 
 function base64url(bytes) {
   let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
+
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
 
   return btoa(binary)
     .replace(/\+/g, "-")
@@ -44,12 +61,28 @@ function base64url(bytes) {
     .replace(/=+$/g, "");
 }
 
+function decodeBase64url(value) {
+  const normalized = value
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
+
+  return atob(
+    normalized.padEnd(
+      Math.ceil(normalized.length / 4) * 4,
+      "="
+    )
+  );
+}
+
+// CREATE ADMIN TOKEN
 async function createToken(secret) {
   const payload = base64url(
-    new TextEncoder().encode(JSON.stringify({
-      role: "admin",
-      exp: Date.now() + 8 * 60 * 60 * 1000
-    }))
+    new TextEncoder().encode(
+      JSON.stringify({
+        role: "admin",
+        exp: Date.now() + 8 * 60 * 60 * 1000
+      })
+    )
   );
 
   const key = await crypto.subtle.importKey(
@@ -66,12 +99,21 @@ async function createToken(secret) {
     new TextEncoder().encode(payload)
   );
 
-  return payload + "." + base64url(new Uint8Array(signature));
+  return (
+    payload +
+    "." +
+    base64url(new Uint8Array(signature))
+  );
 }
 
+// VERIFY ADMIN TOKEN
 async function verifyToken(token, secret) {
   try {
-    const [payload, signature] = token.split(".");
+    const parts = token.split(".");
+
+    if (parts.length !== 2) return false;
+
+    const [payload, signature] = parts;
 
     if (!payload || !signature) return false;
 
@@ -84,7 +126,7 @@ async function verifyToken(token, secret) {
     );
 
     const sig = Uint8Array.from(
-      atob(signature.replace(/-/g, "+").replace(/_/g, "/")),
+      decodeBase64url(signature),
       c => c.charCodeAt(0)
     );
 
@@ -97,47 +139,137 @@ async function verifyToken(token, secret) {
 
     if (!valid) return false;
 
-    const decoded = atob(
-      payload.replace(/-/g, "+").replace(/_/g, "/")
+    const data = JSON.parse(
+      decodeBase64url(payload)
     );
 
-    const data = JSON.parse(decoded);
-
-    return data.role === "admin" && data.exp > Date.now();
+    return (
+      data.role === "admin" &&
+      data.exp > Date.now()
+    );
 
   } catch {
     return false;
   }
 }
 
+// ADMIN LOGIN RATE LIMIT
+async function checkLoginLimit(request, env) {
+  const ip =
+    request.headers.get("CF-Connecting-IP") ||
+    "shared-fallback";
+
+  // वास्तविक IP database में save नहीं होगी।
+  const hash = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(
+      ip + env.ADMIN_TOKEN_SECRET
+    )
+  );
+
+  const clientKey = Array.from(
+    new Uint8Array(hash)
+  )
+    .map(byte =>
+      byte.toString(16).padStart(2, "0")
+    )
+    .join("");
+
+  const now = Date.now();
+
+  const result = await env.DB.prepare(`
+    INSERT INTO admin_login_limits (
+      client_key,
+      attempts,
+      window_start
+    )
+    VALUES (?, 1, ?)
+
+    ON CONFLICT(client_key)
+    DO UPDATE SET
+
+      attempts = CASE
+        WHEN window_start <= ? THEN 1
+        ELSE MIN(attempts + 1, 6)
+      END,
+
+      window_start = CASE
+        WHEN window_start <= ? THEN ?
+        ELSE window_start
+      END
+
+    RETURNING attempts
+  `).bind(
+    clientKey,
+    now,
+    now - LOGIN_WINDOW,
+    now - LOGIN_WINDOW,
+    now
+  ).first();
+
+  return result.attempts <= MAX_LOGIN_ATTEMPTS;
+}
+
+// CHECK ADMIN AUTHORIZATION
 async function isAdmin(request, env) {
-  const auth = request.headers.get("Authorization") || "";
-  const token = auth.replace(/^Bearer\s+/i, "");
+  const auth =
+    request.headers.get("Authorization") || "";
 
-  if (!env.ADMIN_TOKEN_SECRET || !token) return false;
+  if (!/^Bearer\s+/i.test(auth)) {
+    return false;
+  }
 
-  return await verifyToken(token, env.ADMIN_TOKEN_SECRET);
+  const token = auth.replace(
+    /^Bearer\s+/i,
+    ""
+  );
+
+  if (!env.ADMIN_TOKEN_SECRET || !token) {
+    return false;
+  }
+
+  return await verifyToken(
+    token,
+    env.ADMIN_TOKEN_SECRET
+  );
+}
+
+// VALIDATE ORDER UUID
+function validOrderId(id) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+    .test(id);
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const origin = request.headers.get("Origin") || "";
+
+    const origin =
+      request.headers.get("Origin") || "";
 
     if (request.method === "OPTIONS") {
-      return withCors(new Response(null, { status: 204 }), origin);
+      return withCors(
+        new Response(null, { status: 204 }),
+        origin
+      );
     }
 
     let result;
 
     try {
 
+      // ================================
       // CREATE ORDER
+      // ================================
+
       if (
         url.pathname === "/api/order" &&
         request.method === "POST"
       ) {
-        if (origin && origin !== ALLOWED_ORIGIN) {
+        if (
+          origin &&
+          origin !== ALLOWED_ORIGIN
+        ) {
           result = response({
             success: false,
             message: "Origin not allowed."
@@ -148,16 +280,25 @@ export default {
 
           const name = clean(data.name, 100);
           const email = clean(data.email, 150);
-          const business = clean(data.business, 100);
+          const business = clean(
+            data.business, 100
+          );
           const type = clean(data.type, 100);
-          const budget = clean(data.budget, 100);
-          const deadline = clean(data.deadline, 100);
-          const requirements = clean(data.requirements, 2000);
+          const budget = clean(
+            data.budget, 100
+          );
+          const deadline = clean(
+            data.deadline, 100
+          );
+          const requirements = clean(
+            data.requirements, 2000
+          );
 
           if (
             !name ||
             !requirements ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+              .test(email)
           ) {
             result = response({
               success: false,
@@ -195,66 +336,108 @@ export default {
             result = response({
               success: true,
               orderId: id,
-              message: "आपका ऑर्डर सफलतापूर्वक प्राप्त हो गया।"
+              message:
+                "आपका ऑर्डर सफलतापूर्वक प्राप्त हो गया।"
             });
           }
         }
 
+      // ================================
       // PUBLIC ORDER TRACKING
+      // ================================
+
       } else if (
         url.pathname.startsWith("/api/track/") &&
         request.method === "GET"
       ) {
         const id = clean(
-          decodeURIComponent(url.pathname.slice(12)),
+          decodeURIComponent(
+            url.pathname.slice(
+              "/api/track/".length
+            )
+          ),
           80
         );
 
-        const order = await env.DB.prepare(`
-          SELECT id, status, created_at
-          FROM orders
-          WHERE id = ?
-        `).bind(id).first();
+        if (!validOrderId(id)) {
+          result = response({
+            success: false,
+            message: "सही Order ID दर्ज करें।"
+          }, 400);
 
-        result = order
-          ? response({ success: true, order })
-          : response({
-              success: false,
-              message: "Order नहीं मिला।"
-            }, 404);
+        } else {
+          const order = await env.DB.prepare(`
+            SELECT id, status, created_at
+            FROM orders
+            WHERE id = ?
+          `).bind(id).first();
 
+          result = order
+            ? response({
+                success: true,
+                order
+              })
+            : response({
+                success: false,
+                message: "Order नहीं मिला।"
+              }, 404);
+        }
+
+      // ================================
       // ADMIN LOGIN
+      // ================================
+
       } else if (
         url.pathname === "/api/admin/login" &&
         request.method === "POST"
       ) {
-        const data = await request.json();
-
-        if (!env.ADMIN_PASSWORD || !env.ADMIN_TOKEN_SECRET) {
-          result = response({
-            success: false,
-            message: "Admin secrets configure नहीं हैं।"
-          }, 503);
-
-        } else if (
-          typeof data.password !== "string" ||
-          data.password !== env.ADMIN_PASSWORD
+        if (
+          !env.ADMIN_PASSWORD ||
+          !env.ADMIN_TOKEN_SECRET
         ) {
           result = response({
             success: false,
-            message: "गलत पासवर्ड।"
-          }, 401);
+            message:
+              "Admin secrets configure नहीं हैं।"
+          }, 503);
+
+        } else if (
+          !await checkLoginLimit(request, env)
+        ) {
+          result = response({
+            success: false,
+            message:
+              "बहुत अधिक login attempts। 15 मिनट बाद प्रयास करें।"
+          }, 429);
 
         } else {
-          const token = await createToken(env.ADMIN_TOKEN_SECRET);
+          const data = await request.json();
 
-          result = response({
-            success: true,
-            token
-          });
+          if (
+            typeof data.password !== "string" ||
+            data.password !== env.ADMIN_PASSWORD
+          ) {
+            result = response({
+              success: false,
+              message: "गलत पासवर्ड।"
+            }, 401);
+
+          } else {
+            const token = await createToken(
+              env.ADMIN_TOKEN_SECRET
+            );
+
+            result = response({
+              success: true,
+              token
+            });
+          }
         }
 
+      // ================================
       // ADMIN ORDER LIST
+      // ================================
+
       } else if (
         url.pathname === "/api/admin/orders" &&
         request.method === "GET"
@@ -266,12 +449,13 @@ export default {
           }, 401);
 
         } else {
-          const { results } = await env.DB.prepare(`
-            SELECT *
-            FROM orders
-            ORDER BY created_at DESC
-            LIMIT 500
-          `).all();
+          const { results } =
+            await env.DB.prepare(`
+              SELECT *
+              FROM orders
+              ORDER BY created_at DESC
+              LIMIT 500
+            `).all();
 
           result = response({
             success: true,
@@ -279,9 +463,14 @@ export default {
           });
         }
 
+      // ================================
       // UPDATE ORDER STATUS
+      // ================================
+
       } else if (
-        url.pathname.startsWith("/api/admin/orders/") &&
+        url.pathname.startsWith(
+          "/api/admin/orders/"
+        ) &&
         request.method === "PATCH"
       ) {
         if (!await isAdmin(request, env)) {
@@ -293,35 +482,54 @@ export default {
         } else {
           const id = clean(
             decodeURIComponent(
-              url.pathname.slice("/api/admin/orders/".length)
+              url.pathname.slice(
+                "/api/admin/orders/".length
+              )
             ),
             80
           );
 
           const data = await request.json();
-          const status = clean(data.status, 30);
 
-          if (!STATUSES.includes(status)) {
+          const status = clean(
+            data.status, 30
+          );
+
+          if (!validOrderId(id)) {
+            result = response({
+              success: false,
+              message: "Invalid Order ID."
+            }, 400);
+
+          } else if (!STATUSES.includes(status)) {
             result = response({
               success: false,
               message: "Invalid status."
             }, 400);
 
           } else {
-            const updated = await env.DB.prepare(`
-              UPDATE orders
-              SET status = ?
-              WHERE id = ?
-            `).bind(status, id).run();
+            const updated =
+              await env.DB.prepare(`
+                UPDATE orders
+                SET status = ?
+                WHERE id = ?
+              `).bind(status, id).run();
 
             result = updated.meta.changes > 0
-              ? response({ success: true })
+              ? response({
+                  success: true,
+                  message: "Order status updated."
+                })
               : response({
                   success: false,
                   message: "Order नहीं मिला।"
                 }, 404);
           }
         }
+
+      // ================================
+      // UNKNOWN ROUTE
+      // ================================
 
       } else {
         result = response({
@@ -331,11 +539,15 @@ export default {
       }
 
     } catch (error) {
-      console.error("SM WebCraft API error:", error);
+      console.error(
+        "SM WebCraft API error:",
+        error
+      );
 
       result = response({
         success: false,
-        message: "Server error. कृपया बाद में प्रयास करें।"
+        message:
+          "Server error. कृपया बाद में प्रयास करें।"
       }, 500);
     }
 
