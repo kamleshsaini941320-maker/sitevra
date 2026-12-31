@@ -7,16 +7,19 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#f1f5ef;
  color:#203127;
  font-family:Arial,sans-serif;
 }
+
 .wrap{
  width:min(1100px,94%);
  margin:35px auto;
 }
+
 .card{
  background:white;
  padding:22px;
@@ -24,13 +27,16 @@ body{
  margin:15px 0;
  border:1px solid #dce8dc;
 }
+
 input,select{
  padding:12px;
  border:1px solid #dce5dc;
  border-radius:9px;
  width:100%;
  margin:6px 0;
+ font:inherit;
 }
+
 button{
  background:#397653;
  color:white;
@@ -40,37 +46,102 @@ button{
  cursor:pointer;
  font-weight:bold;
 }
-button:disabled{opacity:.5}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:12px;
 }
+
 .stat{
  background:#e6f1e5;
  padding:18px;
  border-radius:12px;
 }
+
 .stat b{
  display:block;
  font-size:28px;
 }
+
 .hidden{display:none}
-.tablewrap{overflow-x:auto}
+
+.tablewrap{
+ overflow-x:auto;
+}
+
 table{
  width:100%;
  min-width:750px;
  border-collapse:collapse;
 }
+
 td,th{
  padding:12px;
  border-bottom:1px solid #e1e8e1;
  text-align:left;
  vertical-align:top;
 }
+
+td{
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+
 small{color:#66756a}
+
+.message{
+ padding:10px;
+ border-radius:8px;
+ margin-top:10px;
+}
+
+.message:empty{display:none}
+
+.error{
+ background:#fff0ee;
+ color:#a32116;
+}
+
+.success{
+ background:#e6f1e5;
+ color:#245c38;
+}
+
+.actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+
+.actions input{
+ flex:1;
+ min-width:180px;
+}
+
+.secondary{
+ background:#e6f1e5;
+ color:#203127;
+}
+
 @media(max-width:600px){
- .stats{grid-template-columns:1fr}
+ .stats{
+  grid-template-columns:1fr;
+ }
+
+ .wrap{
+  margin:20px auto;
+ }
+
+ .card{
+  padding:16px;
+ }
 }
 </style>
 </head>
@@ -92,12 +163,15 @@ small{color:#66756a}
  id="password"
  type="password"
  placeholder="Admin Password"
+ autocomplete="current-password"
  required
 >
 
-<button type="submit">Login</button>
+<button type="submit" id="loginBtn">
+ Login
+</button>
 
-<p id="loginMessage"></p>
+<p id="loginMessage" class="message" role="status"></p>
 
 </form>
 
@@ -108,7 +182,7 @@ small{color:#66756a}
 <div class="stats">
 
 <div class="stat">
-Total Orders
+Loaded Orders
 <b id="total">0</b>
 </div>
 
@@ -128,18 +202,24 @@ Completed
 
 <h2>Orders</h2>
 
-<div style="display:flex;gap:10px;flex-wrap:wrap">
+<div class="actions">
 
 <input
  id="search"
- placeholder="Search Orders"
+ placeholder="Search by name, email or order ID"
 >
 
-<button onclick="loadOrders()">Refresh</button>
+<button id="refreshBtn">
+ Refresh
+</button>
 
-<button onclick="logout()">Logout</button>
+<button class="secondary" id="logoutBtn">
+ Logout
+</button>
 
 </div>
+
+<p id="dashboardMessage" class="message" role="status"></p>
 
 <div class="tablewrap">
 
@@ -170,59 +250,150 @@ Completed
 
 <script>
 
-const API =
-"https://sm-webcraft.kamleshsaini941320.workers.dev";
+// Same-domain API
+const API = "";
 
-let token =
-sessionStorage.getItem("smwc_admin") || "";
+let token = sessionStorage.getItem("smwc_admin") || "";
 
 let allOrders = [];
 
-async function api(path, options={}) {
+const loginBox = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
 
- const response = await fetch(API + path, {
-  ...options,
-  headers:{
-   "Content-Type":"application/json",
-   ...(token ? {
-    Authorization:"Bearer " + token
-   } : {}),
-   ...(options.headers || {})
-  }
- });
+function showMessage(element, message, type="error"){
 
- const data = await response.json();
+ element.textContent = message;
+ element.className = "message " + type;
+
+}
+
+function showLogin(){
+
+ loginBox.classList.remove("hidden");
+ dashboard.classList.add("hidden");
+
+}
+
+function showDashboard(){
+
+ loginBox.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+
+}
+
+async function api(path, options={}){
+
+ let response;
+
+ try{
+
+  response = await fetch(API + path, {
+
+   ...options,
+
+   headers:{
+
+    "Content-Type":"application/json",
+
+    ...(token ? {
+     Authorization:"Bearer " + token
+    } : {}),
+
+    ...(options.headers || {})
+
+   }
+
+  });
+
+ }catch{
+
+  throw new Error(
+   "API se connection nahi ban raha. Cloudflare deployment check karein."
+  );
+
+ }
+
+ let data;
+
+ try{
+
+  data = await response.json();
+
+ }catch{
+
+  throw new Error(
+   "API response invalid hai. Cloudflare Pages Functions check karein."
+  );
+
+ }
 
  if(response.status === 401){
-  logout();
-  throw new Error("Session expired. Login again.");
+
+  if(path !== "/api/admin/login"){
+
+   logout(false);
+
+   showMessage(
+    loginMessage,
+    "Session expired. Dobara login karein."
+   );
+
+  }
+
+  throw new Error(
+   data.message || "Password galat hai."
+  );
+
  }
 
  if(!response.ok || data.success === false){
-  throw new Error(data.message || "Request failed");
+
+  throw new Error(
+   data.message || "Request failed."
+  );
+
  }
 
  return data;
+
 }
 
-document
-.getElementById("loginForm")
+// ADMIN LOGIN
+
+document.getElementById("loginForm")
 .addEventListener("submit", async e => {
 
  e.preventDefault();
 
- const password =
- document.getElementById("password").value;
+ const password = document.getElementById("password");
+ const button = document.getElementById("loginBtn");
+
+ button.disabled = true;
+ button.textContent = "Logging in...";
+ loginMessage.textContent = "";
 
  try{
 
   const data = await api(
+
    "/api/admin/login",
+
    {
     method:"POST",
-    body:JSON.stringify({password})
+    body:JSON.stringify({
+     password:password.value
+    })
    }
+
   );
+
+  if(!data.token){
+
+   throw new Error("Server se login token nahi mila.");
+
+  }
 
   token = data.token;
 
@@ -231,94 +402,154 @@ document
    token
   );
 
-  document.getElementById("login")
-  .classList.add("hidden");
+  password.value = "";
 
-  document.getElementById("dashboard")
-  .classList.remove("hidden");
-
-  document.getElementById("password").value = "";
+  showDashboard();
 
   await loadOrders();
 
  }catch(error){
 
-  document.getElementById("loginMessage")
-  .textContent = error.message;
+  showMessage(loginMessage,error.message);
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "Login";
 
  }
 
 });
 
+// LOAD ORDERS
+
 async function loadOrders(){
+
+ if(!token){
+
+  showLogin();
+  return;
+
+ }
+
+ const refresh = document.getElementById("refreshBtn");
+
+ refresh.disabled = true;
+ dashboardMessage.textContent = "";
 
  try{
 
-  const data = await api(
-   "/api/admin/orders"
-  );
+  const data = await api("/api/admin/orders");
 
-  allOrders = data.orders || [];
+  allOrders = Array.isArray(data.orders)
+   ? data.orders
+   : [];
 
   document.getElementById("total")
-  .textContent = allOrders.length;
+   .textContent = allOrders.length;
 
   document.getElementById("new")
-  .textContent = allOrders.filter(
-   x => x.status === "New"
-  ).length;
+   .textContent = allOrders.filter(
+    order => order.status === "New"
+   ).length;
 
   document.getElementById("completed")
-  .textContent = allOrders.filter(
-   x => x.status === "Completed"
-  ).length;
+   .textContent = allOrders.filter(
+    order => order.status === "Completed"
+   ).length;
 
   renderOrders();
 
  }catch(error){
 
-  alert(error.message);
+  if(token){
+
+   showMessage(
+    dashboardMessage,
+    error.message
+   );
+
+  }
+
+ }finally{
+
+  refresh.disabled = false;
 
  }
 
 }
 
+// RENDER ORDERS
+
 function renderOrders(){
 
- const query =
- document.getElementById("search")
- .value.toLowerCase();
+ const query = document
+  .getElementById("search")
+  .value
+  .trim()
+  .toLowerCase();
 
- const tbody =
- document.getElementById("orders");
+ const tbody = document.getElementById("orders");
 
- tbody.innerHTML = "";
+ tbody.replaceChildren();
 
- allOrders
- .filter(order => {
+ const filtered = allOrders.filter(order => {
 
-  return (
-   order.name +
-   order.email +
+  return [
+   order.name,
+   order.email,
    order.id
-  ).toLowerCase().includes(query);
+  ]
+  .filter(Boolean)
+  .join(" ")
+  .toLowerCase()
+  .includes(query);
 
- })
- .forEach(order => {
+ });
+
+ if(filtered.length === 0){
+
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+
+  td.colSpan = 6;
+  td.textContent = "No orders found.";
+
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+
+  return;
+
+ }
+
+ filtered.forEach(order => {
 
   const tr = document.createElement("tr");
 
   function cell(value){
 
    const td = document.createElement("td");
+
    td.textContent = value || "—";
+
    tr.appendChild(td);
 
   }
 
   cell(order.id);
-  cell(order.name + "\n" + order.email);
-  cell(order.business + "\n" + order.type);
+
+  cell(
+   [order.name,order.email]
+   .filter(Boolean)
+   .join("\n")
+  );
+
+  cell(
+   [order.business,order.type]
+   .filter(Boolean)
+   .join("\n")
+  );
+
   cell(order.requirements);
   cell(order.status);
 
@@ -335,8 +566,10 @@ function renderOrders(){
   ].forEach(status => {
 
    const option = document.createElement("option");
+
    option.value = status;
    option.textContent = status;
+
    select.appendChild(option);
 
   });
@@ -350,29 +583,48 @@ function renderOrders(){
   button.onclick = async () => {
 
    button.disabled = true;
+   button.textContent = "Saving...";
 
    try{
 
     await api(
+
      "/api/admin/orders/" +
      encodeURIComponent(order.id),
+
      {
       method:"PATCH",
+
       body:JSON.stringify({
        status:select.value
       })
      }
+
     );
 
     await loadOrders();
 
+    showMessage(
+     dashboardMessage,
+     "Order status updated successfully.",
+     "success"
+    );
+
    }catch(error){
 
-    alert(error.message);
+    if(token){
+
+     showMessage(
+      dashboardMessage,
+      error.message
+     );
+
+    }
 
    }finally{
 
     button.disabled = false;
+    button.textContent = "Save";
 
    }
 
@@ -380,38 +632,53 @@ function renderOrders(){
 
   td.append(select,button);
   tr.appendChild(td);
-
   tbody.appendChild(tr);
 
  });
 
 }
 
+// SEARCH
+
 document.getElementById("search")
 .addEventListener("input",renderOrders);
 
-function logout(){
+// REFRESH
+
+document.getElementById("refreshBtn")
+.addEventListener("click",loadOrders);
+
+// LOGOUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click",() => logout(true));
+
+function logout(clearMessage=true){
 
  token = "";
+ allOrders = [];
 
  sessionStorage.removeItem("smwc_admin");
 
- document.getElementById("dashboard")
- .classList.add("hidden");
+ document.getElementById("password").value = "";
 
- document.getElementById("login")
- .classList.remove("hidden");
+ if(clearMessage){
+
+  loginMessage.textContent = "";
+
+ }
+
+ dashboardMessage.textContent = "";
+
+ showLogin();
 
 }
 
+// EXISTING SESSION
+
 if(token){
 
- document.getElementById("login")
- .classList.add("hidden");
-
- document.getElementById("dashboard")
- .classList.remove("hidden");
-
+ showDashboard();
  loadOrders();
 
 }
