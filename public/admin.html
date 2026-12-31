@@ -1,75 +1,201 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SM WebCraft Admin</title>
+<meta name="theme-color" content="#11152d">
+
+<title>Sitevra | Admin Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
 
+:root{
+ --bg:#f5f5fb;
+ --white:#fff;
+ --navy:#171a35;
+ --purple:#7157dc;
+ --purple-light:#eeeaff;
+ --text:#252742;
+ --muted:#85879d;
+ --border:#e9e8f2;
+ --green:#198754;
+ --red:#dc3545;
+}
+
 body{
  margin:0;
- background:#f1f5ef;
- color:#203127;
- font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+}
+
+button,input,select{font:inherit}
+
+button{
+ border:0;
+ cursor:pointer;
+ font-weight:600;
+}
+
+button:disabled{
+ opacity:.55;
+ cursor:not-allowed;
 }
 
 .wrap{
- width:min(1100px,94%);
+ width:min(1250px,94%);
  margin:35px auto;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.logo{
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ border-radius:14px;
+ background:linear-gradient(135deg,#7157dc,#a18aff);
+ color:white;
+ font-size:23px;
+ font-weight:800;
+}
+
+.brand h1{
+ margin:0;
+ font-size:25px;
+}
+
+.brand p{
+ margin:4px 0 0;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:28px;
+}
+
+.badge{
+ background:var(--purple-light);
+ color:var(--purple);
+ padding:8px 13px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
 }
 
 .card{
  background:white;
- padding:22px;
- border-radius:16px;
- margin:15px 0;
- border:1px solid #dce8dc;
+ padding:24px;
+ border:1px solid var(--border);
+ border-radius:18px;
+ margin:18px 0;
+ box-shadow:0 5px 22px rgba(30,25,80,.035);
 }
 
-input,select{
- padding:12px;
- border:1px solid #dce5dc;
- border-radius:9px;
+.login-card{
+ max-width:430px;
+ margin:75px auto;
+}
+
+.login-card h2{
+ margin-top:0;
+}
+
+.input{
  width:100%;
- margin:6px 0;
- font:inherit;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ margin:8px 0 16px;
+ outline:none;
 }
 
-button{
- background:#397653;
+.input:focus,select:focus{
+ border-color:var(--purple);
+}
+
+.primary{
+ background:var(--purple);
  color:white;
- border:0;
- padding:11px 17px;
- border-radius:9px;
- cursor:pointer;
- font-weight:bold;
+ padding:13px 19px;
+ border-radius:10px;
 }
 
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
+.primary:hover{
+ background:#6046c9;
+}
+
+.full{
+ width:100%;
 }
 
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:12px;
+ gap:16px;
 }
 
 .stat{
- background:#e6f1e5;
- padding:18px;
- border-radius:12px;
+ padding:22px;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+}
+
+.stat span{
+ color:var(--muted);
+ font-size:13px;
 }
 
 .stat b{
  display:block;
- font-size:28px;
+ margin-top:10px;
+ font-size:30px;
 }
 
-.hidden{display:none}
+.stat:first-child b{color:var(--purple)}
+.stat:nth-child(2) b{color:#e69b35}
+.stat:nth-child(3) b{color:var(--green)}
+
+.actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:18px 0;
+}
+
+.actions input{
+ flex:1;
+ min-width:200px;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;
+}
+
+.secondary{
+ background:#f0eff7;
+ color:var(--text);
+ padding:12px 17px;
+ border-radius:10px;
+}
+
+.logout{
+ background:#fff0f0;
+ color:var(--red);
+ padding:12px 17px;
+ border-radius:10px;
+}
 
 .tablewrap{
  overflow-x:auto;
@@ -77,71 +203,79 @@ button:disabled{
 
 table{
  width:100%;
- min-width:750px;
+ min-width:850px;
  border-collapse:collapse;
 }
 
+th{
+ color:var(--muted);
+ font-size:12px;
+ text-transform:uppercase;
+ letter-spacing:.5px;
+}
+
 td,th{
- padding:12px;
- border-bottom:1px solid #e1e8e1;
  text-align:left;
+ padding:15px 12px;
+ border-bottom:1px solid var(--border);
  vertical-align:top;
 }
 
 td{
  white-space:pre-line;
  overflow-wrap:anywhere;
+ font-size:13px;
 }
 
-small{color:#66756a}
+td select{
+ padding:9px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ margin-bottom:7px;
+ width:100%;
+}
+
+td button{
+ padding:9px 14px;
+ background:var(--purple);
+ color:white;
+ border-radius:8px;
+}
 
 .message{
- padding:10px;
- border-radius:8px;
- margin-top:10px;
+ padding:11px;
+ border-radius:9px;
+ margin-top:12px;
 }
 
 .message:empty{display:none}
 
 .error{
- background:#fff0ee;
- color:#a32116;
+ background:#fff0ef;
+ color:#b42318;
 }
 
 .success{
- background:#e6f1e5;
- color:#245c38;
+ background:#e9f8ef;
+ color:#198754;
 }
 
-.actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- align-items:center;
+.hidden{display:none!important}
+
+.footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ margin:35px 0;
 }
 
-.actions input{
- flex:1;
- min-width:180px;
-}
-
-.secondary{
- background:#e6f1e5;
- color:#203127;
-}
-
-@media(max-width:600px){
- .stats{
-  grid-template-columns:1fr;
- }
-
- .wrap{
-  margin:20px auto;
- }
-
- .card{
-  padding:16px;
- }
+@media(max-width:650px){
+ .wrap{margin:20px auto}
+ .top{align-items:flex-start}
+ .stats{grid-template-columns:1fr}
+ .card{padding:17px}
+ .login-card{margin:45px auto}
+ .brand h1{font-size:21px}
 }
 </style>
 </head>
@@ -150,167 +284,199 @@ small{color:#66756a}
 
 <div class="wrap">
 
-<h1>SM WebCraft Admin</h1>
-<p>Order Management Dashboard</p>
+<header class="top">
 
-<div class="card" id="login">
+ <div class="brand">
+  <div class="logo">S</div>
+  <div>
+   <h1>Sitevra</h1>
+   <p>Admin Management System</p>
+  </div>
+ </div>
 
-<h2>Admin Login</h2>
+ <span class="badge">ADMIN PANEL</span>
 
-<form id="loginForm">
+</header>
 
-<input
- id="password"
- type="password"
- placeholder="Admin Password"
- autocomplete="current-password"
- required
->
+<!-- LOGIN -->
 
-<button type="submit" id="loginBtn">
- Login
-</button>
+<div class="card login-card" id="login">
 
-<p id="loginMessage" class="message" role="status"></p>
+ <h2>Welcome Back</h2>
+ <p style="color:var(--muted)">
+  Login to manage your Sitevra orders.
+ </p>
 
-</form>
+ <form id="loginForm">
+
+  <label for="password">Admin Password</label>
+
+  <input
+   class="input"
+   id="password"
+   type="password"
+   placeholder="Enter admin password"
+   autocomplete="current-password"
+   required
+  >
+
+  <button
+   class="primary full"
+   type="submit"
+   id="loginBtn"
+  >
+   Login to Dashboard
+  </button>
+
+  <p id="loginMessage" class="message" role="status"></p>
+
+ </form>
 
 </div>
+
+<!-- DASHBOARD -->
 
 <div id="dashboard" class="hidden">
 
-<div class="stats">
+ <h2>Dashboard Overview</h2>
+ <p style="color:var(--muted)">
+  Manage customer projects and orders.
+ </p>
 
-<div class="stat">
-Loaded Orders
-<b id="total">0</b>
+ <div class="stats">
+
+  <div class="stat">
+   <span>Total Loaded Orders</span>
+   <b id="total">0</b>
+  </div>
+
+  <div class="stat">
+   <span>New Orders</span>
+   <b id="new">0</b>
+  </div>
+
+  <div class="stat">
+   <span>Completed Orders</span>
+   <b id="completed">0</b>
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>Customer Orders</h2>
+
+  <div class="actions">
+
+   <input
+    id="search"
+    placeholder="Search name, email or order ID..."
+   >
+
+   <button
+    class="primary"
+    id="refreshBtn"
+   >
+    Refresh
+   </button>
+
+   <button
+    class="logout"
+    id="logoutBtn"
+   >
+    Logout
+   </button>
+
+  </div>
+
+  <p id="dashboardMessage" class="message" role="status"></p>
+
+  <div class="tablewrap">
+
+   <table>
+
+    <thead>
+     <tr>
+      <th>Order ID</th>
+      <th>Customer</th>
+      <th>Project</th>
+      <th>Requirements</th>
+      <th>Status</th>
+      <th>Update</th>
+     </tr>
+    </thead>
+
+    <tbody id="orders"></tbody>
+
+   </table>
+
+  </div>
+
+ </div>
+
 </div>
 
-<div class="stat">
-New Orders
-<b id="new">0</b>
-</div>
-
-<div class="stat">
-Completed
-<b id="completed">0</b>
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>Orders</h2>
-
-<div class="actions">
-
-<input
- id="search"
- placeholder="Search by name, email or order ID"
->
-
-<button id="refreshBtn">
- Refresh
-</button>
-
-<button class="secondary" id="logoutBtn">
- Logout
-</button>
-
-</div>
-
-<p id="dashboardMessage" class="message" role="status"></p>
-
-<div class="tablewrap">
-
-<table>
-
-<thead>
-<tr>
-<th>Order ID</th>
-<th>Customer</th>
-<th>Project</th>
-<th>Requirements</th>
-<th>Status</th>
-<th>Update</th>
-</tr>
-</thead>
-
-<tbody id="orders"></tbody>
-
-</table>
-
-</div>
-
-</div>
-
-</div>
+<footer class="footer">
+ © 2026 Sitevra. All rights reserved.
+</footer>
 
 </div>
 
 <script>
 
-// Same-domain API
+// SAME DOMAIN API
 const API = "";
 
+// Keep old session key for existing sessions
 let token = sessionStorage.getItem("smwc_admin") || "";
 
 let allOrders = [];
 
 const loginBox = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
-const loginMessage = document.getElementById("loginMessage");
-const dashboardMessage = document.getElementById("dashboardMessage");
 
-function showMessage(element, message, type="error"){
+const loginMessage =
+ document.getElementById("loginMessage");
 
+const dashboardMessage =
+ document.getElementById("dashboardMessage");
+
+function showMessage(element,message,type="error"){
  element.textContent = message;
  element.className = "message " + type;
-
 }
 
 function showLogin(){
-
  loginBox.classList.remove("hidden");
  dashboard.classList.add("hidden");
-
 }
 
 function showDashboard(){
-
  loginBox.classList.add("hidden");
  dashboard.classList.remove("hidden");
-
 }
 
-async function api(path, options={}){
+async function api(path,options={}){
 
- let response;
+ let res;
 
  try{
 
-  response = await fetch(API + path, {
-
+  res = await fetch(API + path,{
    ...options,
-
    headers:{
-
     "Content-Type":"application/json",
-
     ...(token ? {
      Authorization:"Bearer " + token
     } : {}),
-
     ...(options.headers || {})
-
    }
-
   });
 
  }catch{
 
   throw new Error(
-   "API se connection nahi ban raha. Cloudflare deployment check karein."
+   "API connection failed. Check deployment."
   );
 
  }
@@ -318,81 +484,68 @@ async function api(path, options={}){
  let data;
 
  try{
-
-  data = await response.json();
-
+  data = await res.json();
  }catch{
-
-  throw new Error(
-   "API response invalid hai. Cloudflare Pages Functions check karein."
-  );
-
+  throw new Error("Invalid API response.");
  }
 
- if(response.status === 401){
+ if(res.status === 401){
 
   if(path !== "/api/admin/login"){
-
    logout(false);
-
    showMessage(
     loginMessage,
-    "Session expired. Dobara login karein."
+    "Session expired. Please login again."
    );
-
   }
 
   throw new Error(
-   data.message || "Password galat hai."
+   data.message || "Unauthorized."
   );
 
  }
 
- if(!response.ok || data.success === false){
-
+ if(!res.ok || data.success === false){
   throw new Error(
    data.message || "Request failed."
   );
-
  }
 
  return data;
-
 }
 
-// ADMIN LOGIN
+// LOGIN
 
 document.getElementById("loginForm")
-.addEventListener("submit", async e => {
+.addEventListener("submit",async e=>{
 
  e.preventDefault();
 
- const password = document.getElementById("password");
- const button = document.getElementById("loginBtn");
+ const password =
+  document.getElementById("password");
+
+ const button =
+  document.getElementById("loginBtn");
 
  button.disabled = true;
  button.textContent = "Logging in...";
+
  loginMessage.textContent = "";
 
  try{
 
   const data = await api(
-
    "/api/admin/login",
-
    {
     method:"POST",
     body:JSON.stringify({
      password:password.value
     })
    }
-
   );
 
   if(!data.token){
-
-   throw new Error("Server se login token nahi mila.");
-
+   throw new Error("Login token missing.");
   }
 
   token = data.token;
@@ -410,12 +563,15 @@ document.getElementById("loginForm")
 
  }catch(error){
 
-  showMessage(loginMessage,error.message);
+  showMessage(
+   loginMessage,
+   error.message
+  );
 
  }finally{
 
   button.disabled = false;
-  button.textContent = "Login";
+  button.textContent = "Login to Dashboard";
 
  }
 
@@ -426,20 +582,21 @@ document.getElementById("loginForm")
 async function loadOrders(){
 
  if(!token){
-
   showLogin();
   return;
-
  }
 
- const refresh = document.getElementById("refreshBtn");
+ const refresh =
+  document.getElementById("refreshBtn");
 
  refresh.disabled = true;
  dashboardMessage.textContent = "";
 
  try{
 
-  const data = await api("/api/admin/orders");
+  const data = await api(
+   "/api/admin/orders"
+  );
 
   allOrders = Array.isArray(data.orders)
    ? data.orders
@@ -450,12 +607,12 @@ async function loadOrders(){
 
   document.getElementById("new")
    .textContent = allOrders.filter(
-    order => order.status === "New"
+    o=>o.status==="New"
    ).length;
 
   document.getElementById("completed")
    .textContent = allOrders.filter(
-    order => order.status === "Completed"
+    o=>o.status==="Completed"
    ).length;
 
   renderOrders();
@@ -463,12 +620,10 @@ async function loadOrders(){
  }catch(error){
 
   if(token){
-
    showMessage(
     dashboardMessage,
     error.message
    );
-
   }
 
  }finally{
@@ -483,17 +638,16 @@ async function loadOrders(){
 
 function renderOrders(){
 
- const query = document
-  .getElementById("search")
-  .value
-  .trim()
-  .toLowerCase();
+ const query =
+  document.getElementById("search")
+  .value.trim().toLowerCase();
 
- const tbody = document.getElementById("orders");
+ const tbody =
+  document.getElementById("orders");
 
  tbody.replaceChildren();
 
- const filtered = allOrders.filter(order => {
+ const filtered = allOrders.filter(order=>{
 
   return [
    order.name,
@@ -507,31 +661,28 @@ function renderOrders(){
 
  });
 
- if(filtered.length === 0){
+ if(filtered.length===0){
 
-  const tr = document.createElement("tr");
-  const td = document.createElement("td");
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");
 
-  td.colSpan = 6;
-  td.textContent = "No orders found.";
+  td.colSpan=6;
+  td.textContent="No orders found.";
 
   tr.appendChild(td);
   tbody.appendChild(tr);
 
   return;
-
  }
 
- filtered.forEach(order => {
+ filtered.forEach(order=>{
 
-  const tr = document.createElement("tr");
+  const tr=document.createElement("tr");
 
   function cell(value){
 
-   const td = document.createElement("td");
-
-   td.textContent = value || "—";
-
+   const td=document.createElement("td");
+   td.textContent=value||"—";
    tr.appendChild(td);
 
   }
@@ -553,9 +704,9 @@ function renderOrders(){
   cell(order.requirements);
   cell(order.status);
 
-  const td = document.createElement("td");
+  const td=document.createElement("td");
 
-  const select = document.createElement("select");
+  const select=document.createElement("select");
 
   [
    "New",
@@ -563,43 +714,38 @@ function renderOrders(){
    "On Hold",
    "Completed",
    "Cancelled"
-  ].forEach(status => {
+  ].forEach(status=>{
 
-   const option = document.createElement("option");
+   const option=document.createElement("option");
 
-   option.value = status;
-   option.textContent = status;
+   option.value=status;
+   option.textContent=status;
 
    select.appendChild(option);
 
   });
 
-  select.value = order.status;
+  select.value=order.status;
 
-  const button = document.createElement("button");
+  const button=document.createElement("button");
 
-  button.textContent = "Save";
+  button.textContent="Save";
 
-  button.onclick = async () => {
+  button.onclick=async()=>{
 
-   button.disabled = true;
-   button.textContent = "Saving...";
+   button.disabled=true;
+   button.textContent="Saving...";
 
    try{
 
     await api(
-
-     "/api/admin/orders/" +
-     encodeURIComponent(order.id),
-
+     "/api/admin/orders/"+encodeURIComponent(order.id),
      {
       method:"PATCH",
-
       body:JSON.stringify({
        status:select.value
       })
      }
-
     );
 
     await loadOrders();
@@ -613,18 +759,16 @@ function renderOrders(){
    }catch(error){
 
     if(token){
-
      showMessage(
       dashboardMessage,
       error.message
      );
-
     }
 
    }finally{
 
-    button.disabled = false;
-    button.textContent = "Save";
+    button.disabled=false;
+    button.textContent="Save";
 
    }
 
@@ -651,24 +795,22 @@ document.getElementById("refreshBtn")
 // LOGOUT
 
 document.getElementById("logoutBtn")
-.addEventListener("click",() => logout(true));
+.addEventListener("click",()=>logout(true));
 
 function logout(clearMessage=true){
 
- token = "";
- allOrders = [];
+ token="";
+ allOrders=[];
 
  sessionStorage.removeItem("smwc_admin");
 
- document.getElementById("password").value = "";
+ document.getElementById("password").value="";
 
  if(clearMessage){
-
-  loginMessage.textContent = "";
-
+  loginMessage.textContent="";
  }
 
- dashboardMessage.textContent = "";
+ dashboardMessage.textContent="";
 
  showLogin();
 
@@ -677,10 +819,8 @@ function logout(clearMessage=true){
 // EXISTING SESSION
 
 if(token){
-
  showDashboard();
  loadOrders();
-
 }
 
 </script>
