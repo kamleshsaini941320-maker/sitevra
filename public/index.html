@@ -117,6 +117,12 @@
     .footer-copy{margin:4px 0;color:var(--muted);font-size:11px}
     .footer-links{display:flex;flex-wrap:wrap;gap:10px 17px;max-width:540px;font-size:11px;font-weight:650;color:var(--muted)}
     .footer-links a:hover{color:var(--brand)}
+    .announcement-bar{padding:8px 15px;text-align:center;background:linear-gradient(90deg,#6554d9,#9676f2);color:#fff;font-size:12px;font-weight:700}
+    .footer-social{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--brand);font-weight:700}
+    .cms-extra-section[hidden]{display:none!important}
+    .project-link{position:relative;z-index:2;display:inline-block;margin-top:12px;color:var(--brand);font-size:12px;font-weight:800}
+    .project-image{width:100%;height:110px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+    .faq-item{padding:15px 0;border-bottom:1px solid var(--line)}.faq-item summary{cursor:pointer;font-weight:750}.faq-item p{color:var(--muted);font-size:13px}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
     .reveal.visible{opacity:1;transform:translateY(0)}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
@@ -157,6 +163,7 @@
   </style>
 </head>
 <body>
+<div id="announcementBar" class="announcement-bar" hidden></div>
 <header class="site-header">
   <div class="wrap nav">
     <a class="logo" href="#" aria-label="Sitevra home">
@@ -290,11 +297,26 @@
       </div>
     </div>
   </section>
+
+  <section id="about" class="cms-extra-section">
+    <div class="wrap"><div class="section-head"><div><span class="section-kicker" id="aboutKicker">ABOUT SITEVRA</span><h2 id="aboutTitle">Digital work with purpose.</h2></div><p id="aboutDescription">We help businesses and creators build a clear, useful and professional presence online.</p></div></div>
+  </section>
+  <section id="why" class="cms-extra-section">
+    <div class="wrap"><div class="section-head"><div><span class="section-kicker" id="whyKicker">WHY SITEVRA</span><h2 id="whyTitle">A thoughtful approach to every project.</h2></div></div><div class="grid" id="whyGrid"></div></div>
+  </section>
+  <section id="testimonials" class="cms-extra-section" hidden>
+    <div class="wrap"><div class="section-head"><div><span class="section-kicker" id="testimonialKicker">CLIENT FEEDBACK</span><h2 id="testimonialTitle">What people say.</h2></div></div><div class="grid" id="testimonialGrid"></div></div>
+  </section>
+  <section id="faqs" class="cms-extra-section">
+    <div class="wrap"><div class="section-head"><div><span class="section-kicker" id="faqKicker">FAQ</span><h2 id="faqTitle">Frequently asked questions.</h2></div></div><div id="faqList"></div></div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap footer-inner">
     <div><div class="footer-brand">Site<span>vra</span></div><p class="footer-copy">Building digital experiences for growing businesses.</p><small class="footer-copy">© <span id="year"></span> Sitevra. All rights reserved.</small></div>
+    <div class="footer-social" id="footerSocial"></div>
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="#services">Services</a><a href="#portfolio">Work</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/admin.html">Admin</a>
     </nav>
@@ -307,6 +329,62 @@
 
   document.getElementById("year").textContent =
     new Date().getFullYear();
+
+  // SITEVRA CMS: public, read-only published content
+  const CMS_DEFAULT = {"site":{"name":"Sitevra","tagline":"Build Digital. Build Future.","footerText":"Building digital experiences for growing businesses.","announcement":"","contactEmail":"","contactPhone":"","social":{"instagram":"","facebook":"","youtube":"","linkedin":"","x":"","whatsapp":""}},"hero":{"eyebrow":"DIGITAL DEVELOPMENT STUDIO","title":"We build websites that move your","highlight":"business forward.","description":"Modern, responsive websites and practical digital solutions that help your business look credible, connect with customers and grow online.","primaryText":"Start a Project","secondaryText":"Explore Our Work","visualTitle":"Digital, made purposeful.","visualDescription":"Thoughtful design. Reliable development. A better experience for your customers.","visualTags":["Business Websites","Landing Pages","Custom Solutions"]},"trust":[{"title":"Responsive First","text":"Mobile to desktop"},{"title":"Purposeful Design","text":"Clear and easy to use"},{"title":"Project Clarity","text":"Scope before development"}],"services":{"kicker":"WHAT WE DO","title":"Digital solutions for real goals.","description":"Everything starts with understanding what your business needs and what your visitors should be able to do.","items":[{"title":"Business Websites","description":"Professional websites that introduce your business, services and contact information with clarity.","icon":"01"},{"title":"Landing Pages","description":"Focused pages for a product, service or campaign, designed around a clear visitor action.","icon":"02"},{"title":"Custom Web Solutions","description":"Interactive features and tailored web experiences built around your project requirements.","icon":"03"}]},"projects":{"kicker":"SELECTED PROJECTS","title":"Ideas, shaped for the web.","description":"A selection of digital experiences Sitevra has created.","note":"Add your completed projects here. Only publish work you are authorised to display.","items":[{"title":"Business Website","category":"WEB DESIGN","description":"Modern business web experience.","url":"","image":"","published":true},{"title":"Personal Portfolio","category":"PERSONAL BRANDING","description":"Professional personal profile.","url":"","image":"","published":true},{"title":"Product Landing Page","category":"PRODUCT DESIGN","description":"Product-focused website design.","url":"","image":"","published":true}]},"pricing":{"kicker":"PROJECT OPTIONS","title":"Clear scope. Custom quote.","description":"Pricing depends on pages, features, content and integrations. Share your requirements for an accurate estimate.","items":[{"tag":"START SIMPLE","name":"Starter","price":"Custom Quote","description":"A focused website for a personal profile, small business or single service.","button":"Discuss Project"},{"tag":"BUSINESS PRESENCE","name":"Business","price":"Custom Quote","description":"A multi-section business website with the essential information customers need.","button":"Discuss Project"},{"tag":"TAILORED BUILD","name":"Advanced","price":"Custom Quote","description":"Custom functionality and interactive web solutions based on an agreed scope.","button":"Discuss Project"}]},"process":{"kicker":"HOW WE WORK","title":"A simple, transparent process.","description":"You know what happens next, from the first enquiry to project delivery.","items":[{"title":"Understand","description":"We learn about your goals and requirements."},{"title":"Plan","description":"We confirm scope, timeline and estimate."},{"title":"Build","description":"We design, develop and review the website."},{"title":"Deliver","description":"We complete agreed checks and handover."}]},"contact":{"kicker":"LET'S CREATE","title":"Tell us what you're building.","description":"Share a few project details. Sitevra can review your enquiry and follow up about the next steps.","cardTitle":"Have an idea? Let's make it real.","cardDescription":"Tell us what your website should do, who it is for and what matters most to your business.","points":["Clear project requirements","Scope-based estimate","Responsive website approach"],"notice":"Your information will be submitted to Sitevra for handling your project enquiry. Do not enter passwords or sensitive personal information."},"about":{"kicker":"ABOUT SITEVRA","title":"Digital work with purpose.","description":"We help businesses and creators build a clear, useful and professional presence online."},"why":{"kicker":"WHY SITEVRA","title":"A thoughtful approach to every project.","items":[{"title":"Clear communication","description":"Understand the scope and next steps before development begins."},{"title":"Responsive by design","description":"Layouts designed to work across mobile, tablet and desktop."},{"title":"Built around your goals","description":"Practical features selected for your real project needs."}]},"testimonials":{"kicker":"CLIENT FEEDBACK","title":"What people say.","items":[]},"faqs":{"kicker":"FAQ","title":"Frequently asked questions.","items":[{"question":"Are domain and hosting included?","answer":"Domain and hosting costs are discussed separately according to your requirements."},{"question":"Will my website work on mobile?","answer":"Yes. Responsive layouts are part of our website development approach."},{"question":"How is the project price decided?","answer":"The estimate depends on pages, functionality, content and integrations."}]}};
+  const safeText = (el, value) => { if (el) el.textContent = value == null ? "" : String(value); };
+  function safeUrl(value) {
+    try { const u = new URL(String(value || ""), location.origin); return (u.protocol === "https:" || u.protocol === "http:") ? u.href : ""; }
+    catch { return ""; }
+  }
+  function setLink(el, url) { const href = safeUrl(url); if (el && href) { el.href = href; el.target = "_blank"; el.rel = "noopener noreferrer"; } }
+  function renderCards(container, items, kind) {
+    if (!container) return; container.replaceChildren();
+    (Array.isArray(items) ? items : []).forEach((item, i) => {
+      if (item.published === false) return;
+      const card = document.createElement("article"); card.className = "card reveal";
+      if (kind === "project") card.classList.add("portfolio-card");
+      if (kind === "price") card.classList.add("price-card");
+      if (kind === "price" && i === 1) card.classList.add("featured");
+      if (kind === "project" && item.image && safeUrl(item.image)) { const img=document.createElement("img"); img.className="project-image"; img.src=safeUrl(item.image); img.alt=item.title || "Project preview"; img.loading="lazy"; card.appendChild(img); }
+      const tag = document.createElement("span"); tag.className = kind === "price" ? "feature-tag" : "portfolio-label"; tag.textContent = kind === "price" ? (item.tag || "PACKAGE") : (item.category || "PROJECT"); card.appendChild(tag);
+      const h=document.createElement("h3"); h.textContent=item.title || item.name || ""; card.appendChild(h);
+      if (kind === "price") { const price=document.createElement("div"); price.className="price"; price.textContent=item.price || "Custom Quote"; card.appendChild(price); }
+      const p=document.createElement("p"); p.textContent=item.description || ""; card.appendChild(p);
+      if (kind === "price") { const a=document.createElement("a"); a.className="btn"; a.href="#contact"; a.textContent=(item.button || "Discuss Project")+" →"; card.appendChild(a); }
+      if (kind === "project" && item.url && safeUrl(item.url)) { const a=document.createElement("a"); a.className="project-link"; a.textContent="Visit project ↗"; setLink(a,item.url); card.appendChild(a); }
+      container.appendChild(card);
+    });
+  }
+  function applySiteContent(c) {
+    if (!c || typeof c !== "object") return;
+    const s=c.site||{}, h=c.hero||{};
+    document.title=(s.name||"Sitevra")+" | Website Development & Digital Solutions";
+    safeText(document.querySelector(".logo-name"), s.name || "Sitevra");
+    safeText(document.querySelector(".hero .eyebrow"), h.eyebrow);
+    const heroTitle=document.querySelector(".hero h1"); if(heroTitle){heroTitle.replaceChildren(document.createTextNode(h.title || "")); const span=document.createElement("span"); span.className="gradient-text"; span.textContent=h.highlight || ""; if(h.highlight) heroTitle.appendChild(document.createTextNode(" ")); if(h.highlight) heroTitle.appendChild(span);}
+    safeText(document.querySelector(".hero .lead"), h.description);
+    const heroButtons=document.querySelectorAll(".hero-actions a"); if(heroButtons[0]) safeText(heroButtons[0],(h.primaryText||"Start a Project")+" →"); if(heroButtons[1]) safeText(heroButtons[1],h.secondaryText||"Explore Our Work");
+    safeText(document.querySelector(".hero-note span"), "— "+(s.tagline||"Build Digital. Build Future."));
+    safeText(document.querySelector(".visual-content h2"),h.visualTitle); safeText(document.querySelector(".visual-content p"),h.visualDescription);
+    const tags=document.querySelector(".visual-tags"); if(tags){tags.replaceChildren();(h.visualTags||[]).forEach(t=>{const x=document.createElement("span");x.textContent=t;tags.appendChild(x);});}
+    const trust=document.querySelectorAll(".trust-item"); (c.trust||[]).forEach((x,i)=>{if(trust[i]){trust[i].replaceChildren();const b=document.createElement("strong");b.textContent=x.title||"";trust[i].append(b,document.createTextNode(x.text||""));}});
+    const sec=(obj,kicker,title,desc,sectionId)=>{const root=document.querySelector(sectionId);if(!root)return;const kick=root.querySelector(".section-kicker");const head=root.querySelector("h2");const para=root.querySelector(".section-head p");safeText(kick,obj.kicker);safeText(head,obj.title);if(para)safeText(para,obj.description);};
+    sec(c.services||{},"","","","#services"); sec(c.projects||{},"","","","#portfolio"); sec(c.pricing||{},"","","","#pricing"); sec(c.process||{},"","","","#process"); sec(c.contact||{},"","","","#contact");
+    const services=document.querySelector("#services .grid"); renderCards(services,(c.services||{}).items,"service");
+    const projects=document.querySelector("#portfolio .grid"); renderCards(projects,(c.projects||{}).items,"project"); const note=document.querySelector(".portfolio-note"); if(note)safeText(note,(c.projects||{}).note||"");
+    renderCards(document.querySelector("#pricing .grid"),(c.pricing||{}).items,"price");
+    const process=document.querySelector("#process .process"); if(process){process.replaceChildren();((c.process||{}).items||[]).forEach((x,i)=>{const a=document.createElement("article");a.className="process-step";const n=document.createElement("span");n.className="step-no";n.textContent="STEP "+String(i+1).padStart(2,"0");const t=document.createElement("h3");t.textContent=x.title||"";const p=document.createElement("p");p.textContent=x.description||"";a.append(n,t,p);process.appendChild(a);});}
+    safeText(document.getElementById("aboutKicker"),(c.about||{}).kicker);safeText(document.getElementById("aboutTitle"),(c.about||{}).title);safeText(document.getElementById("aboutDescription"),(c.about||{}).description);
+    safeText(document.getElementById("whyKicker"),(c.why||{}).kicker);safeText(document.getElementById("whyTitle"),(c.why||{}).title);renderCards(document.getElementById("whyGrid"),(c.why||{}).items,"service");
+    const ts=c.testimonials||{}, tsec=document.getElementById("testimonials"); safeText(document.getElementById("testimonialKicker"),ts.kicker);safeText(document.getElementById("testimonialTitle"),ts.title);renderCards(document.getElementById("testimonialGrid"),ts.items,"service");if(tsec)tsec.hidden=!(ts.items||[]).length;
+    const fs=c.faqs||{};safeText(document.getElementById("faqKicker"),fs.kicker);safeText(document.getElementById("faqTitle"),fs.title);const fl=document.getElementById("faqList");if(fl){fl.replaceChildren();(fs.items||[]).forEach(x=>{const d=document.createElement("details");d.className="faq-item";const sm=document.createElement("summary");sm.textContent=x.question||"";const p=document.createElement("p");p.textContent=x.answer||"";d.append(sm,p);fl.appendChild(d);});}
+    const ci=c.contact||{};safeText(document.querySelector(".contact-intro h3"),ci.cardTitle);safeText(document.querySelector(".contact-intro p"),ci.cardDescription);const points=document.querySelector(".contact-points");if(points){points.replaceChildren();(ci.points||[]).forEach(x=>{const z=document.createElement("span");z.textContent="✓ "+x;points.appendChild(z);});}safeText(document.querySelector("#orderForm .notice"),ci.notice);
+    safeText(document.querySelector(".footer-copy"),s.footerText);const ann=document.getElementById("announcementBar");if(ann){safeText(ann,s.announcement);ann.hidden=!(s.announcement||"").trim();}
+    const social=document.getElementById("footerSocial");if(social){social.replaceChildren();Object.entries(s.social||{}).forEach(([k,v])=>{const href=safeUrl(v);if(href){const a=document.createElement("a");a.textContent=k[0].toUpperCase()+k.slice(1);setLink(a,href);social.appendChild(a);}});}
+  }
+  async function loadSiteContent(){try{const r=await fetch(API+"/api/site-content",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d.success&&d.content)applySiteContent(d.content);}catch(e){console.warn("CMS content could not load; showing built-in content.",e);}}
+  loadSiteContent();
 
   // THEME
   function toggleTheme() {
