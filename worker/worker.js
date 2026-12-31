@@ -27,7 +27,7 @@ function withCors(res, origin) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set(
       "Access-Control-Allow-Methods",
-      "GET, POST, PATCH, OPTIONS"
+      "GET, POST, PATCH, PUT, OPTIONS"
     );
     headers.set(
       "Access-Control-Allow-Headers",
@@ -159,7 +159,6 @@ async function checkLoginLimit(request, env) {
     request.headers.get("CF-Connecting-IP") ||
     "shared-fallback";
 
-  // वास्तविक IP database में save नहीं होगी।
   const hash = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(
@@ -258,9 +257,9 @@ export default {
 
     try {
 
-      // ================================
+      // =================================
       // CREATE ORDER
-      // ================================
+      // =================================
 
       if (
         url.pathname === "/api/order" &&
@@ -280,25 +279,16 @@ export default {
 
           const name = clean(data.name, 100);
           const email = clean(data.email, 150);
-          const business = clean(
-            data.business, 100
-          );
+          const business = clean(data.business, 100);
           const type = clean(data.type, 100);
-          const budget = clean(
-            data.budget, 100
-          );
-          const deadline = clean(
-            data.deadline, 100
-          );
-          const requirements = clean(
-            data.requirements, 2000
-          );
+          const budget = clean(data.budget, 100);
+          const deadline = clean(data.deadline, 100);
+          const requirements = clean(data.requirements, 2000);
 
           if (
             !name ||
             !requirements ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
-              .test(email)
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
           ) {
             result = response({
               success: false,
@@ -342,9 +332,9 @@ export default {
           }
         }
 
-      // ================================
+      // =================================
       // PUBLIC ORDER TRACKING
-      // ================================
+      // =================================
 
       } else if (
         url.pathname.startsWith("/api/track/") &&
@@ -383,9 +373,9 @@ export default {
               }, 404);
         }
 
-      // ================================
+      // =================================
       // ADMIN LOGIN
-      // ================================
+      // =================================
 
       } else if (
         url.pathname === "/api/admin/login" &&
@@ -434,9 +424,154 @@ export default {
           }
         }
 
-      // ================================
+      // =================================
+      // PUBLIC WEBSITE CONTENT
+      // =================================
+
+      } else if (
+        url.pathname === "/api/site-content" &&
+        request.method === "GET"
+      ) {
+        const row = await env.DB.prepare(
+          "SELECT content_json FROM site_content WHERE id = 1"
+        ).first();
+
+        let content = null;
+
+        if (row && row.content_json) {
+          try {
+            content = JSON.parse(row.content_json);
+          } catch {
+            content = null;
+          }
+        }
+
+        result = response({
+          success: true,
+          content
+        });
+
+      // =================================
+      // ADMIN: READ WEBSITE CONTENT
+      // =================================
+
+      } else if (
+        url.pathname === "/api/admin/site-content" &&
+        request.method === "GET"
+      ) {
+        if (!await isAdmin(request, env)) {
+          result = response({
+            success: false,
+            message: "Unauthorized"
+          }, 401);
+
+        } else {
+          const row = await env.DB.prepare(
+            "SELECT content_json, updated_at FROM site_content WHERE id = 1"
+          ).first();
+
+          let content = null;
+
+          if (row && row.content_json) {
+            try {
+              content = JSON.parse(row.content_json);
+            } catch {
+              content = null;
+            }
+          }
+
+          result = response({
+            success: true,
+            content,
+            updatedAt: row?.updated_at || null
+          });
+        }
+
+      // =================================
+      // ADMIN: SAVE WEBSITE CONTENT
+      // =================================
+
+      } else if (
+        url.pathname === "/api/admin/site-content" &&
+        request.method === "PUT"
+      ) {
+        if (!await isAdmin(request, env)) {
+          result = response({
+            success: false,
+            message: "Unauthorized"
+          }, 401);
+
+        } else {
+          const raw = await request.text();
+
+          if (raw.length > 60000) {
+            result = response({
+              success: false,
+              message: "Content too large. Maximum 60 KB."
+            }, 413);
+
+          } else {
+            let body;
+
+            try {
+              body = JSON.parse(raw);
+            } catch {
+              body = null;
+            }
+
+            const content = body && body.content;
+
+            if (
+              !content ||
+              typeof content !== "object" ||
+              Array.isArray(content)
+            ) {
+              result = response({
+                success: false,
+                message: "Valid content object required."
+              }, 400);
+
+            } else {
+              const serialized = JSON.stringify(content);
+
+              if (serialized.length > 50000) {
+                result = response({
+                  success: false,
+                  message: "Website content exceeds 50 KB."
+                }, 413);
+
+              } else {
+                const now = new Date().toISOString();
+
+                await env.DB.prepare(`
+                  INSERT INTO site_content (
+                    id,
+                    content_json,
+                    updated_at
+                  )
+                  VALUES (1, ?, ?)
+
+                  ON CONFLICT(id) DO UPDATE SET
+                    content_json = excluded.content_json,
+                    updated_at = excluded.updated_at
+                `).bind(
+                  serialized,
+                  now
+                ).run();
+
+                result = response({
+                  success: true,
+                  message:
+                    "Website content saved. Refresh the homepage to see changes."
+                });
+              }
+            }
+          }
+        }
+
+      // =================================
       // ADMIN ORDER LIST
-      // ================================
+      // =================================
 
       } else if (
         url.pathname === "/api/admin/orders" &&
@@ -463,14 +598,12 @@ export default {
           });
         }
 
-      // ================================
+      // =================================
       // UPDATE ORDER STATUS
-      // ================================
+      // =================================
 
       } else if (
-        url.pathname.startsWith(
-          "/api/admin/orders/"
-        ) &&
+        url.pathname.startsWith("/api/admin/orders/") &&
         request.method === "PATCH"
       ) {
         if (!await isAdmin(request, env)) {
@@ -491,9 +624,7 @@ export default {
 
           const data = await request.json();
 
-          const status = clean(
-            data.status, 30
-          );
+          const status = clean(data.status, 30);
 
           if (!validOrderId(id)) {
             result = response({
@@ -527,9 +658,9 @@ export default {
           }
         }
 
-      // ================================
+      // =================================
       // UNKNOWN ROUTE
-      // ================================
+      // =================================
 
       } else {
         result = response({
@@ -540,7 +671,7 @@ export default {
 
     } catch (error) {
       console.error(
-        "SM WebCraft API error:",
+        "Sitevra API error:",
         error
       );
 
