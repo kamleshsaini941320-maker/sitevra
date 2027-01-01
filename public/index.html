@@ -397,7 +397,13 @@
       *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
 
-  </style>
+  
+    .projects-spotlight{padding:38px 0}
+    .projects-spotlight-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;border:1px solid rgba(200,241,105,.22);border-radius:22px;background:radial-gradient(circle at 85% 15%,rgba(200,241,105,.13),transparent 34%),linear-gradient(120deg,#171e1a,#111713)}
+    .projects-spotlight-inner h2{margin:8px 0;font-size:clamp(25px,3.2vw,38px)}
+    .projects-spotlight-inner p{margin:0;color:var(--muted);max-width:540px}
+    @media(max-width:650px){.projects-spotlight-inner{align-items:flex-start;flex-direction:column;padding:24px}.projects-spotlight-inner .btn{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 <div id="announcementBar" class="announcement-bar" hidden></div>
@@ -408,7 +414,7 @@
     </a>
     <div class="nav-right">
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#services">Services</a><a href="#portfolio">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a>
+        <a href="#services">Services</a><a href="/projects.html">Projects</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a>
       </nav>
       <div class="nav-actions">
         <a class="btn nav-cta" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
@@ -427,7 +433,7 @@
       <p class="lead">Modern, responsive websites and practical digital solutions that help your business look credible, connect with customers and grow online.</p>
       <div class="hero-actions">
         <a class="btn" href="#contact">Start a Project <span aria-hidden="true">→</span></a>
-        <a class="btn btn-quiet" href="#portfolio">Explore Our Work</a>
+        <a class="btn btn-quiet" href="/projects.html">Explore Projects ↗</a>
       </div>
       <div class="hero-note"><strong>Sitevra</strong><span>— Build Digital. Build Future.</span></div>
     </div>
@@ -468,18 +474,18 @@
     </div>
   </section>
 
-  <section id="portfolio">
+  <section id="portfolio" class="projects-spotlight">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="section-kicker">SELECTED CONCEPTS</span><h2>Ideas, shaped for the web.</h2></div><p>A preview of the kinds of digital experiences Sitevra can develop.</p></div>
-      <div class="grid">
-        <article class="card portfolio-card reveal"><span class="portfolio-label">WEB DESIGN</span><h3>Business Website</h3><p>Modern business web experience.</p></article>
-        <article class="card portfolio-card reveal"><span class="portfolio-label">PERSONAL BRANDING</span><h3>Personal Portfolio</h3><p>Professional personal profile.</p></article>
-        <article class="card portfolio-card reveal"><span class="portfolio-label">PRODUCT DESIGN</span><h3>Product Landing Page</h3><p>Product-focused website design.</p></article>
+      <div class="projects-spotlight-inner reveal">
+        <div>
+          <span class="section-kicker">OUR WORK · LIVE SHOWCASE</span>
+          <h2>Explore the websites we've built.</h2>
+          <p>See project previews, explore the design and open each published website.</p>
+        </div>
+        <a class="btn" href="/projects.html">Explore Projects <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="portfolio-note">These are illustrative project concepts, not claimed client projects.</p>
     </div>
   </section>
-
   <section id="pricing">
     <div class="wrap">
       <div class="section-head reveal"><div><span class="section-kicker">PROJECT OPTIONS</span><h2>Clear scope. Custom quote.</h2></div><p>Pricing depends on pages, features, content and integrations. Share your requirements for an accurate estimate.</p></div>
@@ -561,7 +567,7 @@
     <div><div class="footer-brand">Site<span>vra</span></div><p class="footer-copy">Building digital experiences for growing businesses.</p><small class="footer-copy">© <span id="year"></span> Sitevra. All rights reserved.</small></div>
     <div class="footer-social" id="footerSocial"></div>
     <nav class="footer-links" aria-label="Footer navigation">
-      <a href="#services">Services</a><a href="#portfolio">Work</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/admin.html">Admin</a>
+      <a href="#services">Services</a><a href="/projects.html">Projects</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/admin.html">Admin</a>
     </nav>
   </div>
 </footer>
