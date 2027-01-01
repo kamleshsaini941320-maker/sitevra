@@ -502,6 +502,42 @@ max-height:400px;
 overflow:auto;
 }
 
+/* SOCIAL MEDIA */
+
+#socialFields .field{
+background:#fcfbff;
+border:1px solid var(--border);
+padding:16px;
+border-radius:12px;
+transition:.2s;
+}
+
+#socialFields .field:focus-within{
+border-color:var(--purple);
+box-shadow:0 4px 15px rgba(113,87,220,.08);
+}
+
+#socialFields .field label{
+font-size:13px;
+margin-bottom:10px;
+}
+
+.social-hint{
+display:block;
+color:var(--muted);
+font-size:11px;
+margin-top:7px;
+line-height:1.5;
+}
+
+.social-preview{
+display:block;
+font-size:10px;
+color:var(--purple);
+margin-top:8px;
+overflow-wrap:anywhere;
+}
+
 /* LOGIN */
 
 .login-wrap{
@@ -549,9 +585,7 @@ padding:20px;
 }
 
 @media(max-width:760px){
-.sidebar{
-transform:translateX(-100%);
-}
+.sidebar{transform:translateX(-100%)}
 .sidebar.open{transform:translateX(0)}
 .main{margin-left:0}
 .menu-toggle{display:block}
@@ -567,6 +601,8 @@ transform:translateX(-100%);
 .stat{padding:14px}
 .stat b{font-size:24px}
 .search{max-width:none;width:100%}
+#socialFields{grid-template-columns:1fr}
+#socialFields .field{padding:13px}
 }
 </style>
 </head>
@@ -720,7 +756,7 @@ Login to Dashboard
 <h2 style="font-size:17px;margin:0 0 5px">Recent Orders</h2>
 <p class="muted">हाल ही में प्राप्त ग्राहक अनुरोध।</p>
 </div>
-<button class="secondary" onclick="navigate('orders')">
+<button class="secondary" id="viewOrdersBtn">
 View All Orders →
 </button>
 </div>
@@ -848,23 +884,23 @@ placeholder="Search name, email or order ID...">
 
 <div class="page-heading">
 <div>
-<h1>Social Media Links</h1>
-<p class="muted">Sitevra की वेबसाइट पर दिखने वाले Social Links अपडेट करें।</p>
+<h1>Social Media Profiles</h1>
+<p class="muted">अपने सोशल मीडिया अकाउंट के Username और Handle मैनेज करें।</p>
 </div>
 </div>
 
 <div class="card">
 
-<h2 style="font-size:17px">Social Media Profiles</h2>
+<h2 style="font-size:17px;margin-top:0">Connect Your Social Profiles</h2>
 
-<p class="muted" style="margin-bottom:20px">
-पूरा Profile URL दर्ज करें।
+<p class="muted" style="margin-bottom:22px">
+पूरा URL डालने की जरूरत नहीं है। केवल Username या Handle डालें।
 </p>
 
 <div class="fields" id="socialFields"></div>
 
 <div class="cms-actions">
-<button class="primary" id="saveSocialBtn">Save Social Links</button>
+<button class="primary" id="saveSocialBtn">Save Social Profiles</button>
 </div>
 
 <p id="socialMessage" class="message"></p>
@@ -904,6 +940,7 @@ async function api(path,options={}){
 let response;
 
 try{
+
 response=await fetch(API+path,{
 ...options,
 headers:{
@@ -912,8 +949,11 @@ headers:{
 ...(options.headers||{})
 }
 });
+
 }catch(error){
+
 throw new Error("API से संपर्क नहीं हो पाया। Deployment जाँचें।");
+
 }
 
 let data;
@@ -942,7 +982,7 @@ const PAGE_TITLES={
 overview:"Dashboard Overview",
 orders:"Customer Orders",
 cms:"Website Content Manager",
-social:"Social Media Links"
+social:"Social Media Profiles"
 };
 
 function navigate(page){
@@ -977,6 +1017,8 @@ btn.addEventListener("click",()=>navigate(btn.dataset.page));
 $("menuToggle").onclick=()=>{
 $("sidebar").classList.toggle("open");
 };
+
+$("viewOrdersBtn").onclick=()=>navigate("orders");
 
 /* LOGIN */
 
@@ -1062,6 +1104,7 @@ return;
 }
 
 $("refreshBtn").disabled=true;
+$("overviewRefresh").disabled=true;
 
 try{
 
@@ -1073,6 +1116,8 @@ updateStats();
 renderOrders();
 renderRecentOrders();
 
+message($("dashboardMessage"),"Orders updated.","success");
+
 }catch(error){
 
 message($("dashboardMessage"),error.message);
@@ -1080,6 +1125,7 @@ message($("dashboardMessage"),error.message);
 }finally{
 
 $("refreshBtn").disabled=false;
+$("overviewRefresh").disabled=false;
 
 }
 
@@ -1123,8 +1169,8 @@ const tr=document.createElement("tr");
 
 const values=[
 [order.name,order.email].filter(Boolean).join("\n"),
-[o.business,o.type].filter(Boolean).join("\n"),
-o.budget||"—"
+[order.business,order.type].filter(Boolean).join("\n"),
+order.budget||"—"
 ];
 
 values.forEach(value=>{
@@ -1472,12 +1518,12 @@ footerText:"Footer Text",
 announcement:"Announcement Bar",
 contactEmail:"ईमेल",
 contactPhone:"फोन नंबर",
-instagram:"Instagram लिंक",
-facebook:"Facebook लिंक",
-youtube:"YouTube लिंक",
-linkedin:"LinkedIn लिंक",
-x:"X लिंक",
-whatsapp:"WhatsApp लिंक",
+instagram:"Instagram Username",
+facebook:"Facebook Username",
+youtube:"YouTube Username",
+linkedin:"LinkedIn Username",
+x:"X Username",
+whatsapp:"WhatsApp Number",
 eyebrow:"छोटा शीर्षक",
 title:"मुख्य शीर्षक",
 highlight:"हाइलाइट टेक्स्ट",
@@ -1898,7 +1944,132 @@ $("previewBox").classList.remove("hidden");
 
 };
 
-/* SOCIAL LINKS */
+/* SOCIAL MEDIA USERNAME MANAGER */
+
+const SOCIAL_PLATFORMS={
+
+instagram:{
+name:"Instagram",
+prefix:"https://www.instagram.com/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+facebook:{
+name:"Facebook",
+prefix:"https://www.facebook.com/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+youtube:{
+name:"YouTube",
+prefix:"https://www.youtube.com/@",
+placeholder:"@sitevra",
+hint:"Example: @sitevra"
+},
+
+linkedin:{
+name:"LinkedIn",
+prefix:"https://www.linkedin.com/in/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+x:{
+name:"X",
+prefix:"https://x.com/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+whatsapp:{
+name:"WhatsApp",
+prefix:"https://wa.me/",
+placeholder:"919876543210",
+hint:"Country Code सहित नंबर डालें।"
+}
+
+};
+
+/* EXTRACT USERNAME FROM OLD URL */
+
+function extractSocialUsername(key,value){
+
+if(!value)return "";
+
+value=String(value).trim();
+
+try{
+
+if(value.startsWith("http")){
+
+const url=new URL(value);
+
+if(key==="youtube"){
+
+return url.pathname
+.replace(/^\/@/,"")
+.replace(/^\/+/,"")
+.split("/")[0];
+
+}
+
+if(key==="whatsapp"){
+
+return url.pathname.replace(/\D/g,"");
+
+}
+
+return url.pathname
+.replace(/^\/+/,"")
+.replace(/\/+$/,"")
+.split("/")[0]
+.replace(/^@/,"");
+
+}
+
+}catch(error){}
+
+if(key==="whatsapp"){
+return value.replace(/\D/g,"");
+}
+
+return value.replace(/^@/,"");
+
+}
+
+/* GENERATE PROFILE URL */
+
+function createSocialUrl(key,value){
+
+value=String(value||"").trim();
+
+if(!value)return "";
+
+if(key==="whatsapp"){
+
+return SOCIAL_PLATFORMS[key].prefix+
+value.replace(/\D/g,"");
+
+}
+
+value=extractSocialUsername(key,value);
+value=value.replace(/^@/,"");
+
+if(!value)return "";
+
+if(key==="youtube"){
+
+return "https://www.youtube.com/@"+value;
+
+}
+
+return SOCIAL_PLATFORMS[key].prefix+value;
+
+}
+
+/* RENDER SOCIAL INPUTS */
 
 function renderSocial(){
 
@@ -1908,37 +2079,58 @@ root.replaceChildren();
 
 if(!cmsContent)return;
 
+if(!cmsContent.site){
+cmsContent.site={};
+}
+
 if(!cmsContent.site.social){
 cmsContent.site.social={};
 }
 
-[
-"instagram",
-"facebook",
-"youtube",
-"linkedin",
-"x",
-"whatsapp"
-].forEach(key=>{
+Object.entries(SOCIAL_PLATFORMS).forEach(([key,platform])=>{
 
 const field=document.createElement("div");
 field.className="field";
 
 const lab=document.createElement("label");
-lab.textContent=label(key);
+lab.textContent=platform.name+" Username";
 
 const input=document.createElement("input");
 
 input.className="input";
-input.type="url";
-input.placeholder="https://...";
-input.value=cmsContent.site.social[key]||"";
+input.type="text";
+input.autocomplete="off";
+input.placeholder=platform.placeholder;
 
-input.oninput=()=>{
-cmsContent.site.social[key]=input.value;
-};
+input.value=extractSocialUsername(
+key,
+cmsContent.site.social[key]||""
+);
 
-field.append(lab,input);
+const hint=document.createElement("small");
+hint.className="social-hint";
+hint.textContent=platform.hint;
+
+const preview=document.createElement("small");
+preview.className="social-preview";
+
+function updatePreview(){
+
+const url=createSocialUrl(key,input.value);
+
+preview.textContent=url?
+"Profile: "+url:
+"Profile URL यहाँ दिखाई देगा।";
+
+cmsContent.site.social[key]=input.value.trim();
+
+}
+
+input.addEventListener("input",updatePreview);
+
+updatePreview();
+
+field.append(lab,input,hint,preview);
 
 root.appendChild(field);
 
@@ -1946,34 +2138,63 @@ root.appendChild(field);
 
 }
 
+/* SAVE SOCIAL PROFILES */
+
 $("saveSocialBtn").onclick=async()=>{
 
 if(!cmsContent)return;
 
-$("saveSocialBtn").disabled=true;
+const button=$("saveSocialBtn");
+
+button.disabled=true;
+button.textContent="Saving...";
 
 try{
 
+const social=cmsContent.site.social||{};
+
+const finalSocial={};
+
+Object.keys(SOCIAL_PLATFORMS).forEach(key=>{
+
+finalSocial[key]=createSocialUrl(
+key,
+social[key]
+);
+
+});
+
+cmsContent.site.social=finalSocial;
+
 const result=await api("/api/admin/site-content",{
+
 method:"PUT",
+
 body:JSON.stringify({
 content:cmsContent
 })
+
 });
 
 message(
 $("socialMessage"),
-result.message||"Social Links सेव हो गए।",
+result.message||"Social Profiles successfully saved!",
 "success"
 );
 
+renderSocial();
+
 }catch(error){
 
-message($("socialMessage"),error.message);
+message(
+$("socialMessage"),
+error.message
+);
 
 }finally{
 
-$("saveSocialBtn").disabled=false;
+button.disabled=false;
+button.textContent="Save Social Profiles";
 
 }
 
