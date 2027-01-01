@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN = "https://sm-webcraft.pages.dev";
+const ALLOWED_ORIGIN = "https://site-vra.pages.dev";
 
 const STATUSES = [
   "New",
