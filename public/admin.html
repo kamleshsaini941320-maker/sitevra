@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1123,7 +1122,7 @@ allOrders.slice(0,5).forEach(order=>{
 const tr=document.createElement("tr");
 
 const values=[
-[o.name,order.email].filter(Boolean).join("\n"),
+[order.name,order.email].filter(Boolean).join("\n"),
 [o.business,o.type].filter(Boolean).join("\n"),
 o.budget||"—"
 ];
@@ -1511,7 +1510,7 @@ role:"भूमिका"
 function label(key){
 return LABELS[key]||
 key.replace(/([A-Z])/g," $1")
-.replace(/^./char=>char.toUpperCase());
+.replace(/^./,char=>char.toUpperCase());
 }
 
 /* CMS DATA HELPERS */
