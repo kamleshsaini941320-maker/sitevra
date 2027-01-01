@@ -1,4 +1,4 @@
-const WORKER_URL = "https://sm-webcraft.sm-webcraftdev.workers.dev";
+const WORKER_URL = "https://sitevra-api.sm-webcraftdev.workers.dev";
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
