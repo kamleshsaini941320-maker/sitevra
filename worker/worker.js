@@ -159,6 +159,7 @@ async function checkLoginLimit(request, env) {
     request.headers.get("CF-Connecting-IP") ||
     "shared-fallback";
 
+  // वास्तविक IP database में save नहीं होगी।
   const hash = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(
@@ -257,9 +258,9 @@ export default {
 
     try {
 
-      // =================================
+      // ================================
       // CREATE ORDER
-      // =================================
+      // ================================
 
       if (
         url.pathname === "/api/order" &&
@@ -279,16 +280,25 @@ export default {
 
           const name = clean(data.name, 100);
           const email = clean(data.email, 150);
-          const business = clean(data.business, 100);
+          const business = clean(
+            data.business, 100
+          );
           const type = clean(data.type, 100);
-          const budget = clean(data.budget, 100);
-          const deadline = clean(data.deadline, 100);
-          const requirements = clean(data.requirements, 2000);
+          const budget = clean(
+            data.budget, 100
+          );
+          const deadline = clean(
+            data.deadline, 100
+          );
+          const requirements = clean(
+            data.requirements, 2000
+          );
 
           if (
             !name ||
             !requirements ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+              .test(email)
           ) {
             result = response({
               success: false,
@@ -332,9 +342,9 @@ export default {
           }
         }
 
-      // =================================
+      // ================================
       // PUBLIC ORDER TRACKING
-      // =================================
+      // ================================
 
       } else if (
         url.pathname.startsWith("/api/track/") &&
@@ -373,9 +383,9 @@ export default {
               }, 404);
         }
 
-      // =================================
+      // ================================
       // ADMIN LOGIN
-      // =================================
+      // ================================
 
       } else if (
         url.pathname === "/api/admin/login" &&
@@ -424,10 +434,84 @@ export default {
           }
         }
 
-      // =================================
-      // PUBLIC WEBSITE CONTENT
-      // =================================
+      // ================================
+      // ADMIN: UPLOAD PROJECT IMAGE TO GITHUB
+      // Images are committed under public/uploads/projects and served by Pages.
+      // Required Worker secret: GITHUB_TOKEN. Optional vars: GITHUB_OWNER,
+      // GITHUB_REPO, GITHUB_BRANCH (defaults are Sitevra repo + main).
+      // ================================
+      } else if (
+        url.pathname === "/api/admin/project-images" &&
+        request.method === "POST"
+      ) {
+        if (!await isAdmin(request, env)) {
+          result = response({ success: false, message: "Unauthorized. कृपया दोबारा login करें।" }, 401);
+        } else if (!env.GITHUB_TOKEN) {
+          result = response({ success: false, message: "Worker में GITHUB_TOKEN secret सेट नहीं है।" }, 503);
+        } else {
+          const length = Number(request.headers.get("Content-Length") || 0);
+          if (length > 4 * 1024 * 1024 + 100000) {
+            result = response({ success: false, message: "Image अधिकतम 4 MB की हो सकती है।" }, 413);
+          } else {
+            const form = await request.formData();
+            const file = form.get("image");
+            const allowed = new Map([
+              ["image/jpeg", "jpg"], ["image/png", "png"],
+              ["image/webp", "webp"], ["image/gif", "gif"]
+            ]);
+            if (!(file instanceof File) || !allowed.has(file.type)) {
+              result = response({ success: false, message: "केवल JPG, PNG, WEBP या GIF image upload करें।" }, 400);
+            } else if (file.size < 1 || file.size > 4 * 1024 * 1024) {
+              result = response({ success: false, message: "Image 1 byte से 4 MB के बीच होनी चाहिए।" }, 413);
+            } else {
+              const owner = clean(env.GITHUB_OWNER || "kamleshsaini941320-maker", 80);
+              const repo = clean(env.GITHUB_REPO || "sitevra", 100);
+              const branch = clean(env.GITHUB_BRANCH || "main", 100);
+              const ext = allowed.get(file.type);
+              const key = crypto.randomUUID() + "." + ext;
+              const path = "public/uploads/projects/" + key;
+              const bytes = new Uint8Array(await file.arrayBuffer());
+              let binary = "";
+              for (let i = 0; i < bytes.length; i += 0x8000) {
+                binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+              }
+              const encoded = btoa(binary);
+              const gh = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+                method: "PUT",
+                headers: {
+                  "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "Content-Type": "application/json",
+                  "User-Agent": "Sitevra-Admin-Image-Uploader"
+                },
+                body: JSON.stringify({
+                  message: "Add Sitevra project image " + key,
+                  content: encoded,
+                  branch
+                })
+              });
+              if (!gh.ok) {
+                const detail = await gh.text();
+                console.error("GitHub image upload failed", gh.status, detail.slice(0, 500));
+                result = response({ success: false, message: gh.status === 401 || gh.status === 403
+                  ? "GitHub token या repository permission सही नहीं है।"
+                  : gh.status === 404 ? "Repository या branch नहीं मिला। GITHUB_OWNER, GITHUB_REPO और GITHUB_BRANCH जाँचें।"
+                  : "GitHub पर image upload नहीं हो पाई। Token permission और repository settings जाँचें।" }, 502);
+              } else {
+                result = response({
+                  success: true,
+                  url: `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`,
+                  message: "Image GitHub repository में upload हो गई। अब Save Project दबाएँ।"
+                });
+              }
+            }
+          }
+        }
 
+      // ================================
+      // PUBLIC WEBSITE CONTENT (published read only)
+      // ================================
       } else if (
         url.pathname === "/api/site-content" &&
         request.method === "GET"
@@ -435,143 +519,75 @@ export default {
         const row = await env.DB.prepare(
           "SELECT content_json FROM site_content WHERE id = 1"
         ).first();
-
         let content = null;
-
         if (row && row.content_json) {
-          try {
-            content = JSON.parse(row.content_json);
-          } catch {
-            content = null;
-          }
+          try { content = JSON.parse(row.content_json); }
+          catch { content = null; }
         }
+        result = response({ success: true, content });
 
-        result = response({
-          success: true,
-          content
-        });
-
-      // =================================
+      // ================================
       // ADMIN: READ WEBSITE CONTENT
-      // =================================
-
+      // ================================
       } else if (
         url.pathname === "/api/admin/site-content" &&
         request.method === "GET"
       ) {
         if (!await isAdmin(request, env)) {
-          result = response({
-            success: false,
-            message: "Unauthorized"
-          }, 401);
-
+          result = response({ success: false, message: "Unauthorized" }, 401);
         } else {
           const row = await env.DB.prepare(
             "SELECT content_json, updated_at FROM site_content WHERE id = 1"
           ).first();
-
           let content = null;
-
           if (row && row.content_json) {
-            try {
-              content = JSON.parse(row.content_json);
-            } catch {
-              content = null;
-            }
+            try { content = JSON.parse(row.content_json); } catch { content = null; }
           }
-
-          result = response({
-            success: true,
-            content,
-            updatedAt: row?.updated_at || null
-          });
+          result = response({ success: true, content, updatedAt: row?.updated_at || null });
         }
 
-      // =================================
+      // ================================
       // ADMIN: SAVE WEBSITE CONTENT
-      // =================================
-
+      // ================================
       } else if (
         url.pathname === "/api/admin/site-content" &&
         request.method === "PUT"
       ) {
         if (!await isAdmin(request, env)) {
-          result = response({
-            success: false,
-            message: "Unauthorized"
-          }, 401);
-
+          result = response({ success: false, message: "Unauthorized" }, 401);
         } else {
           const raw = await request.text();
-
           if (raw.length > 60000) {
-            result = response({
-              success: false,
-              message: "Content too large. Maximum 60 KB."
-            }, 413);
-
+            result = response({ success: false, message: "Content too large. Maximum 60 KB." }, 413);
           } else {
             let body;
-
-            try {
-              body = JSON.parse(raw);
-            } catch {
-              body = null;
-            }
-
+            try { body = JSON.parse(raw); }
+            catch { body = null; }
             const content = body && body.content;
-
-            if (
-              !content ||
-              typeof content !== "object" ||
-              Array.isArray(content)
-            ) {
-              result = response({
-                success: false,
-                message: "Valid content object required."
-              }, 400);
-
+            if (!content || typeof content !== "object" || Array.isArray(content)) {
+              result = response({ success: false, message: "Valid content object required." }, 400);
             } else {
               const serialized = JSON.stringify(content);
-
               if (serialized.length > 50000) {
-                result = response({
-                  success: false,
-                  message: "Website content exceeds 50 KB."
-                }, 413);
-
+                result = response({ success: false, message: "Website content exceeds 50 KB." }, 413);
               } else {
                 const now = new Date().toISOString();
-
                 await env.DB.prepare(`
-                  INSERT INTO site_content (
-                    id,
-                    content_json,
-                    updated_at
-                  )
+                  INSERT INTO site_content (id, content_json, updated_at)
                   VALUES (1, ?, ?)
-
                   ON CONFLICT(id) DO UPDATE SET
                     content_json = excluded.content_json,
                     updated_at = excluded.updated_at
-                `).bind(
-                  serialized,
-                  now
-                ).run();
-
-                result = response({
-                  success: true,
-                  message:
-                    "Website content saved. Refresh the homepage to see changes."
-                });
+                `).bind(serialized, now).run();
+                result = response({ success: true, message: "Website content saved. Refresh the homepage to see changes." });
               }
             }
           }
         }
 
-      // =================================
+      // ================================
       // ADMIN ORDER LIST
-      // =================================
+      // ================================
 
       } else if (
         url.pathname === "/api/admin/orders" &&
@@ -598,12 +614,14 @@ export default {
           });
         }
 
-      // =================================
+      // ================================
       // UPDATE ORDER STATUS
-      // =================================
+      // ================================
 
       } else if (
-        url.pathname.startsWith("/api/admin/orders/") &&
+        url.pathname.startsWith(
+          "/api/admin/orders/"
+        ) &&
         request.method === "PATCH"
       ) {
         if (!await isAdmin(request, env)) {
@@ -624,7 +642,9 @@ export default {
 
           const data = await request.json();
 
-          const status = clean(data.status, 30);
+          const status = clean(
+            data.status, 30
+          );
 
           if (!validOrderId(id)) {
             result = response({
@@ -658,9 +678,9 @@ export default {
           }
         }
 
-      // =================================
+      // ================================
       // UNKNOWN ROUTE
-      // =================================
+      // ================================
 
       } else {
         result = response({
@@ -671,7 +691,7 @@ export default {
 
     } catch (error) {
       console.error(
-        "Sitevra API error:",
+        "SM WebCraft API error:",
         error
       );
 
