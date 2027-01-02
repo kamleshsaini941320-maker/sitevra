@@ -1,61 +1,59 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152f">
+<title>Sitevra | Admin Dashboard</title>
 
-\<html lang="en">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1">
-\<meta name="theme-color" content="#17152f">
-\<title>Sitevra | Admin Dashboard\</title>
+<style>
+*{box-sizing:border-box}
 
-\<style>
-\*{box-sizing\:border-box}
-
-\:root{
-\--bg:#f5f5fa;
-\--white:#fff;
-\--navy:#17152f;
-\--purple:#7157dc;
-\--purple-light:#f0edff;
-\--text:#25243b;
-\--muted:#85849a;
-\--border:#e9e7f1;
-\--green:#198754;
-\--red:#dc3545;
-\--orange:#d58a24;
-\--shadow:0 5px 25px rgba(30,25,70,.05);
+:root{
+--bg:#f5f5fa;
+--white:#fff;
+--navy:#17152f;
+--purple:#7157dc;
+--purple-light:#f0edff;
+--text:#25243b;
+--muted:#85849a;
+--border:#e9e7f1;
+--green:#198754;
+--red:#dc3545;
+--orange:#d58a24;
+--shadow:0 5px 25px rgba(30,25,70,.05);
 }
 
 body{
 margin:0;
-background\:var(--bg);
-color\:var(--text);
-font-family\:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
 }
 
-button,input,textarea,select{font\:inherit}
-button{border:0;cursor\:pointer;font-weight:600}
-button\:disabled{opacity:.55;cursor\:not-allowed}
-.hidden{display\:none!important}
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer;font-weight:600}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none!important}
 
 .layout{min-height:100vh}
 
 .sidebar{
 width:250px;
-position\:fixed;
+position:fixed;
 inset:0 auto 0 0;
-background\:var(--navy);
-color\:white;
+background:var(--navy);
+color:white;
 padding:23px 15px;
-display\:flex;
-flex-direction\:column;
+display:flex;
+flex-direction:column;
 z-index:30;
 transition:.25s;
-overflow-y\:auto;
 }
 
 .brand{
-display\:flex;
-align-items\:center;
+display:flex;
+align-items:center;
 gap:12px;
 padding:0 8px 28px;
 }
@@ -64,12 +62,12 @@ padding:0 8px 28px;
 width:44px;
 height:44px;
 border-radius:13px;
-background\:linear-gradient(135deg,#7157dc,#a38df5);
-display\:grid;
-place-items\:center;
+background:linear-gradient(135deg,#7157dc,#a38df5);
+display:grid;
+place-items:center;
 font-size:23px;
-font-weight\:bold;
-color\:white;
+font-weight:bold;
+color:white;
 }
 
 .brand h2{font-size:20px;margin:0}
@@ -77,7 +75,7 @@ color\:white;
 
 .nav-label{
 font-size:10px;
-font-weight\:bold;
+font-weight:bold;
 letter-spacing:1.5px;
 color:#8985a8;
 padding:16px 11px 8px;
@@ -85,32 +83,32 @@ padding:16px 11px 8px;
 
 .navbtn{
 width:100%;
-display\:flex;
-align-items\:center;
+display:flex;
+align-items:center;
 gap:12px;
 padding:12px;
 margin:3px 0;
 border-radius:9px;
-background\:transparent;
+background:transparent;
 color:#c9c6db;
-text-align\:left;
+text-align:left;
 font-size:13px;
 transition:.2s;
 }
 
-.navbtn\:hover,.navbtn.active{
+.navbtn:hover,.navbtn.active{
 background:#302a55;
-color\:white;
+color:white;
 }
 
 .navicon{
 width:22px;
-text-align\:center;
+text-align:center;
 font-size:17px;
 }
 
 .sidebar-bottom{
-margin-top\:auto;
+margin-top:auto;
 border-top:1px solid #35304e;
 padding-top:15px;
 }
@@ -129,13 +127,13 @@ min-height:100vh;
 
 .topbar{
 height:72px;
-background\:white;
+background:white;
 border-bottom:1px solid var(--border);
-display\:flex;
-align-items\:center;
-justify-content\:space-between;
+display:flex;
+align-items:center;
+justify-content:space-between;
 padding:0 28px;
-position\:sticky;
+position:sticky;
 top:0;
 z-index:20;
 }
@@ -143,22 +141,22 @@ z-index:20;
 .topbar h2{font-size:17px;margin:0}
 
 .top-right{
-display\:flex;
-align-items\:center;
+display:flex;
+align-items:center;
 gap:12px;
 }
 
 .admin-badge{
-background\:var(--purple-light);
-color\:var(--purple);
+background:var(--purple-light);
+color:var(--purple);
 padding:9px 13px;
 border-radius:30px;
 font-size:11px;
-font-weight\:bold;
+font-weight:bold;
 }
 
 .menu-toggle{
-display\:none;
+display:none;
 background:#f0eff7;
 padding:9px 12px;
 border-radius:8px;
@@ -166,16 +164,16 @@ border-radius:8px;
 
 .content{
 max-width:1500px;
-margin\:auto;
+margin:auto;
 padding:28px;
 }
 
 .page-heading{
-display\:flex;
-justify-content\:space-between;
-align-items\:center;
+display:flex;
+justify-content:space-between;
+align-items:center;
 gap:14px;
-flex-wrap\:wrap;
+flex-wrap:wrap;
 margin-bottom:23px;
 }
 
@@ -185,92 +183,92 @@ margin:0 0 7px;
 }
 
 .muted{
-color\:var(--muted);
+color:var(--muted);
 font-size:12px;
 line-height:1.7;
 margin:0;
 }
 
 .card{
-background\:white;
+background:white;
 border:1px solid var(--border);
 border-radius:15px;
 padding:21px;
 margin-bottom:19px;
-box-shadow\:var(--shadow);
+box-shadow:var(--shadow);
 }
 
 .stats{
-display\:grid;
-grid-template-columns\:repeat(4,1fr);
+display:grid;
+grid-template-columns:repeat(4,1fr);
 gap:14px;
 margin-bottom:22px;
 }
 
 .stat{
-background\:white;
+background:white;
 border:1px solid var(--border);
 border-radius:14px;
 padding:19px;
-box-shadow\:var(--shadow);
+box-shadow:var(--shadow);
 }
 
 .stat-top{
-display\:flex;
-justify-content\:space-between;
-align-items\:center;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
 .stat-icon{
 width:38px;
 height:38px;
-display\:grid;
-place-items\:center;
+display:grid;
+place-items:center;
 border-radius:11px;
-background\:var(--purple-light);
-color\:var(--purple);
+background:var(--purple-light);
+color:var(--purple);
 font-size:17px;
 }
 
-.stat span{font-size:12px;color\:var(--muted)}
-.stat b{display\:block;font-size:28px;margin:12px 0 5px}
-.stat small{font-size:10px;color\:var(--muted)}
+.stat span{font-size:12px;color:var(--muted)}
+.stat b{display:block;font-size:28px;margin:12px 0 5px}
+.stat small{font-size:10px;color:var(--muted)}
 
 .primary{
-background\:var(--purple);
-color\:white;
+background:var(--purple);
+color:white;
 padding:11px 16px;
 border-radius:9px;
 }
 
-.primary\:hover{background:#6046c9}
+.primary:hover{background:#6046c9}
 
 .secondary{
 background:#f0eff7;
-color\:var(--text);
+color:var(--text);
 padding:10px 14px;
 border-radius:9px;
 }
 
 .danger{
 background:#fff0f0;
-color\:var(--red);
+color:var(--red);
 padding:9px 12px;
 border-radius:8px;
 }
 
 .logout{
 background:#fff0f0;
-color\:var(--red);
+color:var(--red);
 padding:10px 14px;
 border-radius:9px;
 }
 
 .actions{
-display\:flex;
-align-items\:center;
+display:flex;
+align-items:center;
 gap:9px;
-flex-wrap\:wrap;
+flex-wrap:wrap;
 }
 
 .input,select,textarea{
@@ -278,13 +276,13 @@ width:100%;
 padding:11px 12px;
 border:1px solid var(--border);
 border-radius:9px;
-background\:white;
-color\:var(--text);
-outline\:none;
+background:white;
+color:var(--text);
+outline:none;
 }
 
-.input\:focus,select\:focus,textarea\:focus{
-border-color\:var(--purple);
+.input:focus,select:focus,textarea:focus{
+border-color:var(--purple);
 }
 
 .search{
@@ -292,40 +290,40 @@ max-width:320px;
 min-width:220px;
 }
 
-.tablewrap{overflow-x\:auto}
+.tablewrap{overflow-x:auto}
 
 table{
 width:100%;
 min-width:950px;
-border-collapse\:collapse;
+border-collapse:collapse;
 }
 
 th,td{
-text-align\:left;
+text-align:left;
 padding:13px 12px;
 border-bottom:1px solid var(--border);
 font-size:12px;
-vertical-align\:top;
+vertical-align:top;
 }
 
 th{
 font-size:10px;
-color\:var(--muted);
-text-transform\:uppercase;
+color:var(--muted);
+text-transform:uppercase;
 letter-spacing:.7px;
 }
 
 td{
-white-space\:pre-line;
-overflow-wrap\:anywhere;
+white-space:pre-line;
+overflow-wrap:anywhere;
 }
 
 .status{
-display\:inline-block;
+display:inline-block;
 padding:6px 9px;
 border-radius:20px;
 font-size:10px;
-font-weight\:bold;
+font-weight:bold;
 background:#f0eff7;
 }
 
@@ -336,7 +334,7 @@ background:#f0eff7;
 .status.On-Hold{background:#fff3e7;color:#b46c1c}
 
 .order-actions{
-display\:flex;
+display:flex;
 gap:6px;
 min-width:170px;
 }
@@ -353,9 +351,9 @@ font-size:11px;
 }
 
 .empty{
-text-align\:center;
+text-align:center;
 padding:35px;
-color\:var(--muted);
+color:var(--muted);
 }
 
 .message{
@@ -365,60 +363,60 @@ font-size:12px;
 margin-top:12px;
 }
 
-.message\:empty{display\:none}
+.message:empty{display:none}
 .error{background:#fff0ef;color:#b42318}
 .success{background:#e9f8ef;color:#168653}
 
-/\* CMS \*/
+/* CMS */
 
 .cms-layout{
-display\:grid;
+display:grid;
 grid-template-columns:205px minmax(0,1fr);
 gap:17px;
 }
 
 .cms-nav{
-background\:white;
+background:white;
 border:1px solid var(--border);
 border-radius:13px;
 padding:10px;
-height\:max-content;
+height:max-content;
 }
 
 .cms-nav button{
-display\:block;
+display:block;
 width:100%;
 padding:11px 10px;
-text-align\:left;
+text-align:left;
 border-radius:8px;
-background\:transparent;
-color\:var(--text);
+background:transparent;
+color:var(--text);
 font-size:12px;
 margin:2px 0;
 }
 
 .cms-nav button.active,
-.cms-nav button\:hover{
-background\:var(--purple-light);
-color\:var(--purple);
+.cms-nav button:hover{
+background:var(--purple-light);
+color:var(--purple);
 }
 
 .cms-main{min-width:0}
 
 .cms-title{
-display\:flex;
-justify-content\:space-between;
-align-items\:center;
+display:flex;
+justify-content:space-between;
+align-items:center;
 gap:12px;
-flex-wrap\:wrap;
+flex-wrap:wrap;
 margin-bottom:18px;
 }
 
 .cms-title h2{font-size:19px;margin:0 0 6px}
 
 .fields{
-display\:grid;
-grid-template-columns\:repeat(2,minmax(0,1fr));
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:14px;
 }
 
@@ -426,15 +424,15 @@ gap:14px;
 .field.full{grid-column:1/-1}
 
 .field label{
-display\:block;
+display:block;
 font-size:12px;
-font-weight\:bold;
+font-weight:bold;
 margin-bottom:7px;
 }
 
 .field textarea{
 min-height:85px;
-resize\:vertical;
+resize:vertical;
 }
 
 .nested-box{
@@ -459,9 +457,9 @@ background:#fcfbff;
 }
 
 .list-head{
-display\:flex;
-justify-content\:space-between;
-align-items\:center;
+display:flex;
+justify-content:space-between;
+align-items:center;
 gap:10px;
 margin-bottom:13px;
 }
@@ -469,25 +467,25 @@ margin-bottom:13px;
 .list-head strong{font-size:12px}
 
 .add-btn{
-background\:var(--purple-light);
-color\:var(--purple);
+background:var(--purple-light);
+color:var(--purple);
 padding:10px 13px;
 border-radius:8px;
 font-size:12px;
 }
 
 .field-check{
-display\:flex;
-align-items\:center;
+display:flex;
+align-items:center;
 gap:9px;
 }
 
-.field-check input{width\:auto}
+.field-check input{width:auto}
 
 .cms-actions{
-display\:flex;
+display:flex;
 gap:9px;
-flex-wrap\:wrap;
+flex-wrap:wrap;
 margin-top:20px;
 }
 
@@ -496,146 +494,17 @@ background:#f7f6fc;
 border:1px solid var(--border);
 padding:15px;
 border-radius:10px;
-white-space\:pre-wrap;
-overflow-wrap\:anywhere;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
 font-size:12px;
 margin-top:15px;
 max-height:400px;
-overflow\:auto;
+overflow:auto;
 }
 
-/\* PROJECT MANAGEMENT \*/
+/* SOCIAL MEDIA */
 
-.project-toolbar{
-display\:flex;
-justify-content\:space-between;
-align-items\:center;
-gap:12px;
-flex-wrap\:wrap;
-margin-bottom:18px;
-}
-
-.project-grid{
-display\:grid;
-grid-template-columns\:repeat(3,minmax(0,1fr));
-gap:16px;
-}
-
-.project-card{
-border:1px solid var(--border);
-border-radius:13px;
-overflow\:hidden;
-background:#fff;
-min-width:0;
-}
-
-.project-image{
-height:165px;
-background:#f0eff7;
-display\:grid;
-place-items\:center;
-overflow\:hidden;
-color\:var(--muted);
-font-size:12px;
-}
-
-.project-image img{
-width:100%;
-height:100%;
-object-fit\:cover;
-}
-
-.project-body{padding:15px}
-
-.project-body h3{
-font-size:15px;
-margin:0 0 7px;
-overflow-wrap\:anywhere;
-}
-
-.project-category{
-font-size:10px;
-font-weight\:bold;
-letter-spacing:.7px;
-color\:var(--purple);
-margin-bottom:9px;
-}
-
-.project-description{
-font-size:12px;
-line-height:1.6;
-color\:var(--muted);
-min-height:38px;
-overflow-wrap\:anywhere;
-}
-
-.project-status{
-display\:inline-block;
-padding:5px 9px;
-border-radius:20px;
-font-size:10px;
-font-weight\:bold;
-margin:8px 0 12px;
-}
-
-.project-status.published{
-background:#e5f7ed;
-color:#168653;
-}
-
-.project-status.draft{
-background:#fff3dc;
-color:#ad741b;
-}
-
-.project-actions{
-display\:flex;
-gap:7px;
-flex-wrap\:wrap;
-}
-
-.project-actions button{
-font-size:11px;
-padding:8px 10px;
-}
-
-.project-form{
-display\:grid;
-grid-template-columns\:repeat(2,minmax(0,1fr));
-gap:14px;
-}
-
-.project-form .field.full{grid-column:1/-1}
-
-.project-image-preview{
-width:100%;
-height:190px;
-border:1px dashed var(--border);
-border-radius:10px;
-background:#f8f7fc;
-display\:grid;
-place-items\:center;
-overflow\:hidden;
-color\:var(--muted);
-font-size:12px;
-}
-
-.project-image-preview img{
-width:100%;
-height:100%;
-object-fit\:contain;
-}
-
-.project-form-actions{
-display\:flex;
-gap:9px;
-flex-wrap\:wrap;
-margin-top:18px;
-}
-
-/\* SOCIAL MEDIA \*/
-
-\#socialFields .field{
+#socialFields .field{
 background:#fcfbff;
 border:1px solid var(--border);
 padding:16px;
@@ -643,465 +512,1862 @@ border-radius:12px;
 transition:.2s;
 }
 
-\#socialFields .field\:focus-within{
-border-color\:var(--purple);
+#socialFields .field:focus-within{
+border-color:var(--purple);
 box-shadow:0 4px 15px rgba(113,87,220,.08);
 }
 
-\#socialFields .field label{
+#socialFields .field label{
 font-size:13px;
 margin-bottom:10px;
 }
 
 .social-hint{
-display\:block;
-color\:var(--muted);
+display:block;
+color:var(--muted);
 font-size:11px;
 margin-top:7px;
 line-height:1.5;
 }
 
 .social-preview{
-display\:block;
+display:block;
 font-size:10px;
-color\:var(--purple);
+color:var(--purple);
 margin-top:8px;
-overflow-wrap\:anywhere;
+overflow-wrap:anywhere;
 }
 
-/\* LOGIN \*/
+
+/* PROJECT MANAGEMENT */
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project-card{border:1px solid var(--border);border-radius:13px;padding:16px;background:#fff}
+.project-card h3{font-size:15px;margin:0 0 7px}
+.project-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0}
+.project-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.project-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.project-actions button{font-size:11px;padding:8px 11px;border-radius:8px}
+.project-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.project-form .field.full{grid-column:1/-1}
+.project-form label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+.project-form textarea{min-height:85px}
+.project-status{font-size:10px;font-weight:bold;padding:5px 9px;border-radius:20px;background:#e5f7ed;color:#168653}
+.project-status.draft{background:#fff3dc;color:#ad741b}
+@media(max-width:760px){.project-grid,.project-form{grid-template-columns:1fr}.project-form .field.full{grid-column:auto}}
+
+/* LOGIN */
 
 .login-wrap{
-min-height\:calc(100vh - 72px);
-display\:grid;
-place-items\:center;
+min-height:calc(100vh - 72px);
+display:grid;
+place-items:center;
 padding:25px;
 }
 
 .login-card{
-width\:min(420px,100%);
-background\:white;
+width:min(420px,100%);
+background:white;
 border:1px solid var(--border);
 border-radius:18px;
 padding:30px;
-box-shadow\:var(--shadow);
+box-shadow:var(--shadow);
 }
 
 .login-logo{
 width:55px;
 height:55px;
 border-radius:15px;
-background\:linear-gradient(135deg,#7157dc,#a38df5);
-color\:white;
-display\:grid;
-place-items\:center;
+background:linear-gradient(135deg,#7157dc,#a38df5);
+color:white;
+display:grid;
+place-items:center;
 font-size:27px;
-font-weight\:bold;
+font-weight:bold;
 margin-bottom:20px;
 }
 
 .login-card h1{font-size:24px;margin:0 0 8px}
-.login-card label{display\:block;font-size:12px;font-weight\:bold;margin:22px 0 8px}
+.login-card label{display:block;font-size:12px;font-weight:bold;margin:22px 0 8px}
 .login-card button{margin-top:14px;width:100%}
 
 .footer{
-text-align\:center;
-color\:var(--muted);
+text-align:center;
+color:var(--muted);
 font-size:11px;
 padding:20px;
 }
 
 @media(max-width:1050px){
-.stats{grid-template-columns\:repeat(2,1fr)}
-.project-grid{grid-template-columns\:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:760px){
-.sidebar{transform\:translateX(-100%)}
-.sidebar.open{transform\:translateX(0)}
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
 .main{margin-left:0}
-.menu-toggle{display\:block}
+.menu-toggle{display:block}
 .topbar{height:65px;padding:0 14px}
 .content{padding:18px 13px}
 .cms-layout{grid-template-columns:1fr}
-.cms-nav{display\:flex;overflow-x\:auto;gap:4px}
-.cms-nav button{white-space\:nowrap;width\:auto}
+.cms-nav{display:flex;overflow-x:auto;gap:4px}
+.cms-nav button{white-space:nowrap;width:auto}
 .fields{grid-template-columns:1fr}
-.field.full{grid-column\:auto}
+.field.full{grid-column:auto}
 .card{padding:15px}
 .page-heading h1{font-size:21px}
 .stat{padding:14px}
 .stat b{font-size:24px}
-.search{max-width\:none;width:100%}
-\#socialFields{grid-template-columns:1fr}
-\#socialFields .field{padding:13px}
-.project-grid{grid-template-columns:1fr}
-.project-form{grid-template-columns:1fr}
-.project-form .field.full{grid-column\:auto}
+.search{max-width:none;width:100%}
+#socialFields{grid-template-columns:1fr}
+#socialFields .field{padding:13px}
 }
-\</style>
-
-\</head>
-
-\<body>
-\<div class="layout">
-
-\<aside class="sidebar" id="sidebar">
-
-\<div class="brand">
-\<div class="logo">S\</div>
-\<div>
-\<h2>Sitevra\</h2>
-\<p>ADMIN MANAGEMENT\</p>
-\</div>
-\</div>
-
-\<div class="nav-label">MAIN MENU\</div>
-
-\<button class="navbtn active" data-page="overview">
-\<span class="navicon">▦\</span>Overview
-\</button>
-
-\<button class="navbtn" data-page="orders">
-\<span class="navicon">▤\</span>Customer Orders
-\</button>
-
-\<div class="nav-label">WEBSITE MANAGEMENT\</div>
-
-\<button class="navbtn" data-page="cms">
-\<span class="navicon">✎\</span>Website Content
-\</button>
-
-\<button class="navbtn" data-page="projects">
-\<span class="navicon">▧\</span>Projects Management
-\</button>
-
-\<button class="navbtn" data-page="social">
-\<span class="navicon">◎\</span>Social Links
-\</button>
-
-\<div class="sidebar-bottom">
-\<p>Sitevra Admin Panel\<br>Build Digital. Build Future.\</p>
-\<button class="navbtn" id="sideLogout">
-\<span class="navicon">↪\</span>Logout
-\</button>
-\</div>
-
-\</aside>
-
-\<main class="main">
-
-\<header class="topbar">
-\<div class="top-right">
-\<button class="menu-toggle" id="menuToggle">☰\</button>
-\<h2 id="topTitle">Dashboard Overview\</h2>
-\</div>
-\<div class="top-right">
-\<span class="admin-badge">● ADMIN\</span>
-\</div>
-\</header>
-
-\<section id="loginSection" class="login-wrap">
-\<div class="login-card">
-\<div class="login-logo">S\</div>
-\<h1>Welcome Back\</h1>
-\<p class="muted">अपने Sitevra Admin Dashboard में लॉगिन करें।\</p>
-
-\<form id="loginForm">
-\<label>Admin Password\</label>
-\<input class="input" id="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
-\<button class="primary" id="loginBtn">Login to Dashboard\</button>
-\<p class="message" id="loginMessage">\</p>
-\</form>
-\</div>
-\</section>
-
-\<div id="app" class="hidden">
-\<div class="content">
-
-\<!-- OVERVIEW -->
-
-\<section class="page" id="page-overview">
-
-\<div class="page-heading">
-\<div>
-\<h1>Dashboard Overview\</h1>
-\<p class="muted">अपने प्रोजेक्ट और वेबसाइट गतिविधियों का सारांश देखें।\</p>
-\</div>
-\<button class="secondary" id="overviewRefresh">↻ Refresh Data\</button>
-\</div>
-
-\<div class="stats">
-
-\<div class="stat">
-\<div class="stat-top">\<span>Total Orders\</span>\<div class="stat-icon">▤\</div>\</div>
-\<b id="total">0\</b>
-\<small>कुल प्राप्त ऑर्डर\</small>
-\</div>
-
-\<div class="stat">
-\<div class="stat-top">\<span>New Orders\</span>\<div class="stat-icon">✦\</div>\</div>
-\<b id="new">0\</b>
-\<small>नए प्रोजेक्ट अनुरोध\</small>
-\</div>
-
-\<div class="stat">
-\<div class="stat-top">\<span>In Progress\</span>\<div class="stat-icon">◷\</div>\</div>
-\<b id="progress">0\</b>
-\<small>चल रहे प्रोजेक्ट\</small>
-\</div>
-
-\<div class="stat">
-\<div class="stat-top">\<span>Completed\</span>\<div class="stat-icon">✓\</div>\</div>
-\<b id="completed">0\</b>
-\<small>पूरे किए गए ऑर्डर\</small>
-\</div>
-
-\</div>
-
-\<div class="card">
-\<div class="page-heading">
-\<div>
-\<h2 style="font-size:17px;margin:0 0 5px">Recent Orders\</h2>
-\<p class="muted">हाल ही में प्राप्त ग्राहक अनुरोध।\</p>
-\</div>
-\<button class="secondary" id="viewOrdersBtn">View All Orders →\</button>
-\</div>
-
-\<div class="tablewrap">
-\<table>
-\<thead>
-\<tr>\<th>Customer\</th>\<th>Project\</th>\<th>Budget\</th>\<th>Status\</th>\</tr>
-\</thead>
-\<tbody id="recentOrders">\</tbody>
-\</table>
-\</div>
-\</div>
-
-\</section>
-
-\<!-- ORDERS -->
-
-\<section class="page hidden" id="page-orders">
-
-\<div class="page-heading">
-\<div>
-\<h1>Customer Orders\</h1>
-\<p class="muted">ग्राहकों के प्रोजेक्ट अनुरोध मैनेज करें।\</p>
-\</div>
-\<button class="secondary" id="refreshBtn">↻ Refresh\</button>
-\</div>
-
-\<div class="card">
-
-\<div class="actions" style="margin-bottom:18px">
-\<input class="input search" id="search" placeholder="Search name, email or order ID...">
-\<select class="input" id="statusFilter" style="max-width:180px">
-\<option value="">All Statuses\</option>
-\<option>New\</option>
-\<option>In Progress\</option>
-\<option>On Hold\</option>
-\<option>Completed\</option>
-\<option>Cancelled\</option>
-\</select>
-\</div>
-
-\<p id="dashboardMessage" class="message">\</p>
-
-\<div class="tablewrap">
-\<table>
-\<thead>
-\<tr>
-\<th>Order ID\</th>\<th>Customer\</th>\<th>Project\</th>\<th>Budget\</th>\<th>Deadline\</th>\<th>Requirements\</th>\<th>Status / Update\</th>
-\</tr>
-\</thead>
-\<tbody id="orders">\</tbody>
-\</table>
-\</div>
-
-\</div>
-\</section>
-
-\<!-- CMS -->
-
-\<section class="page hidden" id="page-cms">
-
-\<div class="page-heading">
-\<div>
-\<h1>Website Content Manager\</h1>
-\<p class="muted">अपनी वेबसाइट की जानकारी बिना कोड लिखे अपडेट करें।\</p>
-\</div>
-\<div class="actions">
-\<button class="secondary" id="loadCmsBtn">↻ Reload\</button>
-\<button class="primary" id="saveCmsBtn">Save Changes\</button>
-\</div>
-\</div>
-
-\<div class="cms-layout">
-\<nav class="cms-nav" id="cmsNav">\</nav>
-
-\<div class="cms-main">
-\<div class="card">
-\<div class="cms-title">
-\<div>
-\<h2 id="sectionTitle">मुख्य जानकारी\</h2>
-\<p class="muted" id="sectionDescription">\</p>
-\</div>
-\</div>
-
-\<div id="editorFields">\</div>
-
-\<div class="cms-actions">
-\<button class="secondary" id="previewBtn">Preview Data\</button>
-\<button class="primary" id="saveSectionBtn">Save Changes\</button>
-\</div>
-
-\<div class="preview hidden" id="previewBox">\</div>
-\<p id="cmsMessage" class="message">\</p>
-\</div>
-\</div>
-\</div>
-\</section>
-
-\<!-- PROJECT MANAGEMENT -->
-
-\<section class="page hidden" id="page-projects">
-
-\<div class="page-heading">
-\<div>
-\<h1>Projects Management\</h1>
-\<p class="muted">अपनी वेबसाइट के Explore Projects सेक्शन में दिखने वाले प्रोजेक्ट मैनेज करें।\</p>
-\</div>
-\<button class="primary" id="addProjectBtn">＋ Add New Project\</button>
-\</div>
-
-\<div class="card">
-
-\<div class="project-toolbar">
-\<div>
-\<h2 style="font-size:17px;margin:0 0 5px">Your Projects\</h2>
-\<p class="muted">यहाँ किए गए बदलाव Website Content में भी सेव होंगे।\</p>
-\</div>
-
-\<div class="actions">
-\<select id="projectFilter" class="input" style="width\:auto;min-width:145px">
-\<option value="all">All Projects\</option>
-\<option value="published">Published\</option>
-\<option value="draft">Drafts\</option>
-\</select>
-\<button class="secondary" id="reloadProjectsBtn">↻ Reload\</button>
-\</div>
-\</div>
-
-\<div id="projectGrid" class="project-grid">\</div>
-\<div id="projectEmpty" class="empty hidden">अभी कोई प्रोजेक्ट नहीं है। नया प्रोजेक्ट जोड़ें।\</div>
-\<p id="projectMessage" class="message">\</p>
-
-\</div>
-
-\<!-- PROJECT EDITOR -->
-
-\<div class="card hidden" id="projectEditor">
-
-\<div class="cms-title">
-\<div>
-\<h2 id="projectEditorTitle">Add New Project\</h2>
-\<p class="muted">प्रोजेक्ट की जानकारी भरें और सेव करें।\</p>
-\</div>
-\<button class="secondary" id="closeProjectEditor">✕ Close\</button>
-\</div>
-
-\<form id="projectForm">
-
-\<div class="project-form">
-
-\<div class="field">
-\<label for="projectTitle">Project Title \*\</label>
-\<input class="input" id="projectTitle" required maxlength="120" placeholder="Example: Business Website">
-\</div>
-
-\<div class="field">
-\<label for="projectCategory">Category\</label>
-\<input class="input" id="projectCategory" maxlength="80" placeholder="Example: WEB DESIGN">
-\</div>
-
-\<div class="field full">
-\<label for="projectDescription">Project Description\</label>
-\<textarea class="input" id="projectDescription" maxlength="1000" placeholder="इस प्रोजेक्ट के बारे में जानकारी लिखें।">\</textarea>
-\</div>
-
-\<div class="field full">
-\<label for="projectUrl">Website / Live Project URL\</label>
-\<input class="input" id="projectUrl" type="url" placeholder="[https://example.com](https://example.com)">
-\</div>
-
-\<div class="field full">
-\<label for="projectImage">Project Image URL\</label>
-\<input class="input" id="projectImage" type="url" placeholder="[https://example.com/project-image.jpg](https://example.com/project-image.jpg)">
-\<p class="muted" style="margin-top:6px">यहाँ सार्वजनिक रूप से उपलब्ध image URL डालें। यह फ़ॉर्म image file upload नहीं करता।\</p>
-\</div>
-
-\<div class="field full">
-\<label>Image Preview\</label>
-\<div class="project-image-preview" id="projectImagePreview">
-Image preview यहाँ दिखाई देगा।
-\</div>
-\</div>
-
-\<div class="field full">
-\<label class="field-check">
-\<input type="checkbox" id="projectPublished" checked>
-वेबसाइट पर यह प्रोजेक्ट Publish करें
-\</label>
-\</div>
-
-\</div>
-
-\<div class="project-form-actions">
-\<button class="primary" type="submit" id="saveProjectBtn">Save Project\</button>
-\<button class="secondary" type="button" id="cancelProjectBtn">Cancel\</button>
-\</div>
-
-\<p id="projectFormMessage" class="message">\</p>
-
-\</form>
-\</div>
-
-\</section>
-
-\<!-- SOCIAL LINKS -->
-
-\<section class="page hidden" id="page-social">
-
-\<div class="page-heading">
-\<div>
-\<h1>Social Media Profiles\</h1>
-\<p class="muted">अपने सोशल मीडिया अकाउंट के Username और Handle मैनेज करें।\</p>
-\</div>
-\</div>
-
-\<div class="card">
-\<h2 style="font-size:17px;margin-top:0">Connect Your Social Profiles\</h2>
-\<p class="muted" style="margin-bottom:22px">पूरा URL डालने की जरूरत नहीं है। केवल Username या Handle डालें।\</p>
-
-\<div class="fields" id="socialFields">\</div>
-
-\<div class="cms-actions">
-\<button class="primary" id="saveSocialBtn">Save Social Profiles\</button>
-\</div>
-
-\<p id="socialMessage" class="message">\</p>
-\</div>
-
-\</section>
-
-\</div>
-\</div>
-
-\<footer class="footer">© 2027 Sitevra. All rights reserved.\</footer>
-
-\</main> \</div>
-
-\<script> "use strict";  const API="";  let token=sessionStorage.getItem("smwc_admin")||""; let allOrders=[]; let cmsContent=null; let currentSection="site"; let editingProjectIndex=-1;  const $=id=>document.getElementById(id);  function message(el,text,type="error"){ el.textContent=text; el.className="message "+type; }  function clone(value){ return JSON.parse(JSON.stringify(value)); }  function escapeHTML(value){ return String(value??"").replace(/[&<>"']/g,char=>({ "&":"\&amp;", "<":"\&lt;", ">":"\&gt;", '"':"\&quot;", "'":"\&#039;" })[char]); }  async function api(path,options={}){  let response;  try{ response=await fetch(API+path,{ ...options, headers:{ "Content-Type":"application/json", ...(token?{Authorization:"Bearer "+token}:{}), ...(options.headers||{}) } }); }catch(error){ throw new Error("API से संपर्क नहीं हो पाया। Deployment जाँचें।"); }  let data;  try{ data=await response.json(); }catch(error){ throw new Error("API का उत्तर JSON में नहीं मिला।"); }  if(response.status===401&&path!=="/api/admin/login"){ logout(); throw new Error("Session समाप्त हो गया। दोबारा Login करें।"); }  if(!response.ok||data.success===false){ throw new Error(data.message||"Request failed."); }  return data; }  /\* NAVIGATION \*/  const PAGE_TITLES={ overview:"Dashboard Overview", orders:"Customer Orders", cms:"Website Content Manager", projects:"Projects Management", social:"Social Media Profiles" };  function navigate(page){  document.querySelectorAll(".page").forEach(section=>{ section.classList.add("hidden"); });  $("page-"+page).classList.remove("hidden");  document.querySelectorAll(".navbtn[data-page]").forEach(btn=>{ btn.classList.toggle("active",btn.dataset.page===page); });  $("topTitle").textContent=PAGE_TITLES[page]||"Dashboard"; $("sidebar").classList.remove("open");  if(page==="cms"&&!cmsContent)loadCms(); if(page==="projects")loadProjects(); if(page==="social")renderSocial();  }  document.querySelectorAll(".navbtn[data-page]").forEach(btn=>{ btn.addEventListener("click",()=>navigate(btn.dataset.page)); });  $("menuToggle").onclick=()=>{ $("sidebar").classList.toggle("open"); };  $("viewOrdersBtn").onclick=()=>navigate("orders");  /\* LOGIN \*/  function showLogin(){ $("loginSection").classList.remove("hidden"); $("app").classList.add("hidden"); }  function showApp(){ $("loginSection").classList.add("hidden"); $("app").classList.remove("hidden"); }  $("loginForm").addEventListener("submit",async event=>{  event.preventDefault();  $("loginBtn").disabled=true; $("loginBtn").textContent="Logging in...";  try{  const data=await api("/api/admin/login",{ method:"POST", body\:JSON.stringify({password:$("password").value}) });  if(!data.token)throw new Error("Login token नहीं मिला।");  token=data.token; sessionStorage.setItem("smwc_admin",token);  $("password").value=""; showApp(); navigate("overview"); await loadOrders();  }catch(error){ message($("loginMessage"),error.message); }finally{ $("loginBtn").disabled=false; $("loginBtn").textContent="Login to Dashboard"; }  });  /\* LOGOUT \*/  function logout(){  token=""; allOrders=[]; cmsContent=null; sessionStorage.removeItem("smwc_admin"); $("password").value=""; showLogin();  }  $("sideLogout").onclick=logout;  /\* ORDER MANAGEMENT \*/  async function loadOrders(){  if(!token){showLogin();return;}  $("refreshBtn").disabled=true; $("overviewRefresh").disabled=true;  try{  const data=await api("/api/admin/orders"); allOrders=Array.isArray(data.orders)?data.orders:[];  updateStats(); renderOrders(); renderRecentOrders();  message($("dashboardMessage"),"Orders updated.","success");  }catch(error){ message($("dashboardMessage"),error.message); }finally{ $("refreshBtn").disabled=false; $("overviewRefresh").disabled=false; }  }  function updateStats(){  $("total").textContent=allOrders.length; $("new").textContent=allOrders.filter(order=>order.status==="New").length; $("progress").textContent=allOrders.filter(order=>order.status==="In Progress").length; $("completed").textContent=allOrders.filter(order=>order.status==="Completed").length;  }  function statusBadge(status){  const span=document.createElement("span"); span.className="status "+String(status||"New").replaceAll(" ","-"); span.textContent=status||"New"; return span;  }  function renderRecentOrders(){  const root=$("recentOrders"); root.replaceChildren();  allOrders.slice(0,5).forEach(order=>{  const tr=document.createElement("tr");  [ [order.name,order.email].filter(Boolean).join("\n"), [order.business,order.type].filter(Boolean).join("\n"), order.budget||"—" ].forEach(value=>{ const td=document.createElement("td"); td.textContent=value; tr.appendChild(td); });  const statusCell=document.createElement("td"); statusCell.appendChild(statusBadge(order.status)); tr.appendChild(statusCell);  root.appendChild(tr);  });  if(!allOrders.length){ const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=4; td.className="empty"; td.textContent="अभी कोई ऑर्डर नहीं है।"; tr.appendChild(td); root.appendChild(tr); }  }  function renderOrders(){  const query=$("search").value.trim().toLowerCase(); const status=$("statusFilter").value; const tbody=$("orders");  tbody.replaceChildren();  const list=allOrders.filter(order=>{  const searchable=[ order.name,order.email,order.id,order.business,order.type ].join(" ").toLowerCase();  return searchable.includes(query)&&(!status||order.status===status);  });  if(!list.length){ const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=7; td.className="empty"; td.textContent="कोई ऑर्डर नहीं मिला।"; tr.appendChild(td); tbody.appendChild(tr); return; }  list.forEach(order=>{  const tr=document.createElement("tr");  function cell(value){ const td=document.createElement("td"); td.textContent=value||"—"; tr.appendChild(td); }  cell(order.id); cell([order.name,order.email].filter(Boolean).join("\n")); cell([order.business,order.type].filter(Boolean).join("\n")); cell(order.budget); cell(order.deadline); cell(order.requirements);  const td=document.createElement("td"); const wrap=document.createElement("div"); wrap.className="order-actions";  const select=document.createElement("select");  ["New","In Progress","On Hold","Completed","Cancelled"].forEach(status=>{ const option=document.createElement("option"); option.value=status; option.textContent=status; select.appendChild(option); });  select.value=order.status||"New";  const button=document.createElement("button"); button.className="primary"; button.textContent="Save";  button.onclick=async()=>{  button.disabled=true;  try{  await api("/api/admin/orders/"+encodeURIComponent(order.id),{ method:"PATCH", body\:JSON.stringify({status\:select.value}) });  message($("dashboardMessage"),"Order status successfully updated.","success"); await loadOrders();  }catch(error){ message($("dashboardMessage"),error.message); }finally{ button.disabled=false; }  };  wrap.append(select,button); td.appendChild(wrap); tr.appendChild(td); tbody.appendChild(tr);  });  }  $("search").addEventListener("input",renderOrders); $("statusFilter").addEventListener("change",renderOrders); $("refreshBtn").onclick=loadOrders; $("overviewRefresh").onclick=loadOrders;  /\* DEFAULT CMS CONTENT \*/  const DEFAULT_CONTENT={  site:{ name:"Sitevra", tagline:"Build Digital. Build Future.", footerText:"Building digital experiences for growing businesses.", announcement:"", contactEmail:"", contactPhone:"", social:{ instagram:"", facebook:"", youtube:"", linkedin:"", x:"", whatsapp:"" } },  hero:{ eyebrow:"DIGITAL DEVELOPMENT STUDIO", title:"We build websites that move your", highlight:"business forward.", description:"Modern, responsive websites and practical digital solutions that help your business look credible, connect with customers and grow online.", primaryText:"Start a Project", secondaryText:"Explore Our Work", visualTitle:"Digital, made purposeful.", visualDescription:"Thoughtful design. Reliable development. A better experience for your customers.", visualTags:["Business Websites","Landing Pages","Custom Solutions"] },  trust:[ {title:"Responsive First",text:"Mobile to desktop"}, {title:"Purposeful Design",text:"Clear and easy to use"}, {title:"Project Clarity",text:"Scope before development"} ],  services:{ kicker:"WHAT WE DO", title:"Digital solutions for real goals.", description:"Everything starts with understanding what your business needs and what your visitors should be able to do.", items:[ {title:"Business Websites",description:"Professional websites that introduce your business, services and contact information with clarity.",icon:"01"}, {title:"Landing Pages",description:"Focused pages for a product, service or campaign, designed around a clear visitor action.",icon:"02"}, {title:"Custom Web Solutions",description:"Interactive features and tailored web experiences built around your project requirements.",icon:"03"} ] },  projects:{ kicker:"SELECTED PROJECTS", title:"Ideas, shaped for the web.", description:"A selection of digital experiences Sitevra has created.", note:"Add your completed projects here. Only publish work you are authorised to display.", items:[] },  pricing:{ kicker:"PROJECT OPTIONS", title:"Clear scope. Custom quote.", description:"Pricing depends on pages, features, content and integrations. Share your requirements for an accurate estimate.", items:[ {tag:"START SIMPLE",name:"Starter",price:"Custom Quote",description:"A focused website for a personal profile, small business or single service.",button:"Discuss Project"}, {tag:"BUSINESS PRESENCE",name:"Business",price:"Custom Quote",description:"A multi-section business website with the essential information customers need.",button:"Discuss Project"}, {tag:"TAILORED BUILD",name:"Advanced",price:"Custom Quote",description:"Custom functionality and interactive web solutions based on an agreed scope.",button:"Discuss Project"} ] },  process:{ kicker:"HOW WE WORK", title:"A simple, transparent process.", description:"You know what happens next, from the first enquiry to project delivery.", items:[ {title:"Understand",description:"We learn about your goals and requirements."}, {title:"Plan",description:"We confirm scope, timeline and estimate."}, {title:"Build",description:"We design, develop and review the website."}, {title:"Deliver",description:"We complete agreed checks and handover."} ] },  contact:{ kicker:"LET'S CREATE", title:"Tell us what you're building.", description:"Share a few project details. Sitevra can review your enquiry and follow up about the next steps.", cardTitle:"Have an idea? Let's make it real.", cardDescription:"Tell us what your website should do, who it is for and what matters most to your business.", points:["Clear project requirements","Scope-based estimate","Responsive website approach"], notice:"Your information will be submitted to Sitevra for handling your project enquiry. Do not enter passwords or sensitive personal information." },  about:{ kicker:"ABOUT SITEVRA", title:"Digital work with purpose.", description:"We help businesses and creators build a clear, useful and professional presence online." },  why:{ kicker:"WHY SITEVRA", title:"A thoughtful approach to every project.", items:[ {title:"Clear communication",description:"Understand the scope and next steps before development begins."}, {title:"Responsive by design",description:"Layouts designed to work across mobile, tablet and desktop."}, {title:"Built around your goals",description:"Practical features selected for your real project needs."} ] },  testimonials:{ kicker:"CLIENT FEEDBACK", title:"What people say.", items:[] },  faqs:{ kicker:"FAQ", title:"Frequently asked questions.", items:[ {question:"Are domain and hosting included?",answer:"Domain and hosting costs are discussed separately according to your requirements."}, {question:"Will my website work on mobile?",answer:"Yes. Responsive layouts are part of our website development approach."}, {question:"How is the project price decided?",answer:"The estimate depends on pages, functionality, content and integrations."} ] }  };  /\* MERGE CMS DATA WITH DEFAULTS \*/  function mergeDefaults(defaultValue,storedValue){  if(Array.isArray(defaultValue)){ return Array.isArray(storedValue)?storedValue\:clone(defaultValue); }  if(defaultValue&&typeof defaultValue==="object"){  const result={};  Object.keys(defaultValue).forEach(key=>{ result[key]=mergeDefaults( defaultValue[key], storedValue&&typeof storedValue==="object"?storedValue[key]\:undefined ); });  if(storedValue&&typeof storedValue==="object"){ Object.keys(storedValue).forEach(key=>{ if(!(key in result))result[key]=storedValue[key]; }); }  return result;  }  return storedValue===undefined?defaultValue\:storedValue;  }  /\* CMS SECTIONS \*/  const SECTIONS=[ ["site","मुख्य जानकारी","वेबसाइट का नाम, टैगलाइन और संपर्क जानकारी"], ["hero","होमपेज","मुख्य हेडिंग, विवरण और बटन"], ["trust","Trust Points","होमपेज पर दिखने वाले छोटे फायदे"], ["services","Services","अपनी सेवाएँ जोड़ें और बदलें"], ["projects","Projects","प्रोजेक्ट, फोटो और लिंक मैनेज करें"], ["pricing","Pricing","प्लान और कीमतें बदलें"], ["process","काम करने का तरीका","काम के चरण बदलें"], ["about","About","हमारे बारे में जानकारी"], ["why","Why Sitevra","Sitevra की खूबियाँ"], ["testimonials","Testimonials","ग्राहकों की प्रतिक्रियाएँ"], ["faqs","FAQs","अक्सर पूछे जाने वाले सवाल"], ["contact","Contact","संपर्क सेक्शन की जानकारी"] ];  const LABELS={ name:"वेबसाइट का नाम", tagline:"टैगलाइन", footerText:"Footer Text", announcement:"Announcement Bar", contactEmail:"ईमेल", contactPhone:"फोन नंबर", instagram:"Instagram Username", facebook:"Facebook Username", youtube:"YouTube Username", linkedin:"LinkedIn Username", x:"X Username", whatsapp:"WhatsApp Number", eyebrow:"छोटा शीर्षक", title:"मुख्य शीर्षक", highlight:"हाइलाइट टेक्स्ट", description:"विवरण", primaryText:"मुख्य बटन", secondaryText:"दूसरा बटन", visualTitle:"Visual Title", visualDescription:"Visual Description", visualTags:"Visual Tags", kicker:"छोटा सेक्शन शीर्षक", note:"नोट", category:"श्रेणी", url:"प्रोजेक्ट लिंक", image:"फोटो लिंक", published:"वेबसाइट पर दिखाएँ", tag:"प्लान टैग", price:"कीमत", button:"बटन टेक्स्ट", question:"सवाल", answer:"जवाब", icon:"आइकन नंबर", cardTitle:"कार्ड शीर्षक", cardDescription:"कार्ड विवरण", points:"मुख्य बिंदु", notice:"सूचना", text:"विवरण", role:"भूमिका" };  function label(key){ return LABELS[key]||key.replace(/([A-Z])/g," $1").replace(/^./,char=>char.toUpperCase()); }  function setValue(path,value){  const parts=path.split("."); let object=cmsContent;  for(let i=0;i\<parts.length-1;i++){ object=object[parts[i]]; }  object[parts[parts.length-1]]=value;  }  function makeField(key,value,path){  const wrap=document.createElement("div"); wrap.className="field";  const lab=document.createElement("label"); lab.textContent=label(key); wrap.appendChild(lab);  if(typeof value==="boolean"){  const row=document.createElement("label"); row\.className="field-check";  const input=document.createElement("input"); input.type="checkbox"; input.checked=value;  input.onchange=()=>setValue(path,input.checked);  row\.append(input,document.createTextNode("हाँ, इसे दिखाएँ")); wrap.appendChild(row); return wrap;  }  let input;  if(Array.isArray(value)){  input=document.createElement("textarea"); input.value=value.join("\n"); input.oninput=()=>setValue(path,input.value.split("\n"));  }else{  input=document.createElement(String(value??"").length>85?"textarea":"input"); input.value=value??""; input.oninput=()=>setValue(path,input.value);  }  wrap.appendChild(input); return wrap;  }  function renderObject(object,path,container){  const grid=document.createElement("div"); grid.className="fields";  Object.entries(object).forEach(([key,value])=>{  const currentPath=path+"."+key;  if(Array.isArray(value)&&value.some(item=>item&&typeof item==="object")){  const box=document.createElement("div"); box.className="field full";  const heading=document.createElement("h3"); heading.textContent=label(key); box.appendChild(heading);  renderList(value,currentPath,box); grid.appendChild(box);  }else if(value&&typeof value==="object"&&!Array.isArray(value)){  const box=document.createElement("div"); box.className="field full nested-box";  const heading=document.createElement("h3"); heading.textContent=label(key); box.appendChild(heading);  renderObject(value,currentPath,box); grid.appendChild(box);  }else{  grid.appendChild(makeField(key,value,currentPath));  }  });  container.appendChild(grid);  }  function renderList(items,path,container){  items.forEach((item,index)=>{  const box=document.createElement("div"); box.className="list-item";  const head=document.createElement("div"); head.className="list-head";  const title=document.createElement("strong"); title.textContent="आइटम "+(index+1);  const remove=document.createElement("button"); remove.className="danger"; remove.type="button"; remove.textContent="हटाएँ";  remove.onclick=()=>{  if(confirm("क्या आप यह आइटम हटाना चाहते हैं?")){ items.splice(index,1); renderEditor(); }  };  head.append(title,remove); box.appendChild(head);  if(item&&typeof item==="object"){ renderObject(item,path+"."+index,box); }else{  const input=document.createElement("input"); input.className="input"; input.value=item??""; input.oninput=()=>items[index]=input.value; box.appendChild(input);  }  container.appendChild(box);  });  const add=document.createElement("button"); add.type="button"; add.className="add-btn"; add.textContent="+ नया आइटम जोड़ें";  add.onclick=()=>{  let template={};  if(items.length&&typeof items[0]==="object"){  Object.keys(items[0]).forEach(key=>{ template[key]=typeof items[0][key]==="boolean"?true:""; });  }else if(path==="testimonials.items"){ template={name:"",role:"",text:""}; }else if(path==="trust"){ template={title:"",text:""}; }else if(path==="faqs.items"){ template={question:"",answer:""}; }else{ template={title:"",description:""}; }  items.push(template); renderEditor();  };  container.appendChild(add);  }  function renderEditor(){  const root=$("editorFields"); root.replaceChildren();  if(!cmsContent)return;  const section=cmsContent[currentSection];  if(Array.isArray(section)){ renderList(section,currentSection,root); }else if(section&&typeof section==="object"){ renderObject(section,currentSection,root); }  }  function renderNav(){  const nav=$("cmsNav"); nav.replaceChildren();  SECTIONS.forEach(([id,title,description])=>{  const button=document.createElement("button"); button.textContent=title; button.className=id===currentSection?"active":"";  button.onclick=()=>{  currentSection=id; renderNav();  const section=SECTIONS.find(item=>item[0]===id);  $("sectionTitle").textContent=section[1]; $("sectionDescription").textContent=section[2];  $("previewBox").classList.add("hidden"); renderEditor();  };  nav.appendChild(button);  });  }  /\* LOAD CMS \*/  async function loadCms(){  if(!token)return;  $("loadCmsBtn").disabled=true;  try{  const data=await api("/api/admin/site-content");  cmsContent=mergeDefaults( DEFAULT_CONTENT, data.content||{} );  renderNav();  const section=SECTIONS.find(item=>item[0]===currentSection); $("sectionTitle").textContent=section[1]; $("sectionDescription").textContent=section[2];  renderEditor();  message( $("cmsMessage"), data.content?"वेबसाइट की जानकारी लोड हो गई।":"डिफ़ॉल्ट जानकारी लोड हुई।", "success" );  }catch(error){ message($("cmsMessage"),error.message); }finally{ $("loadCmsBtn").disabled=false; }  }  /\* SAVE CMS \*/  async function saveCms(){  if(!cmsContent)return;  $("saveCmsBtn").disabled=true; $("saveSectionBtn").disabled=true;  try{  const result=await api("/api/admin/site-content",{ method:"PUT", body\:JSON.stringify({content\:cmsContent}) });  message( $("cmsMessage"), result.message||"वेबसाइट की जानकारी सेव हो गई।", "success" );  }catch(error){ message($("cmsMessage"),error.message); }finally{ $("saveCmsBtn").disabled=false; $("saveSectionBtn").disabled=false; }  }  $("loadCmsBtn").onclick=loadCms; $("saveCmsBtn").onclick=saveCms; $("saveSectionBtn").onclick=saveCms;  $("previewBtn").onclick=()=>{  if(!cmsContent)return;  $("previewBox").textContent=JSON.stringify(cmsContent,null,2); $("previewBox").classList.remove("hidden");  };  /\* PROJECT MANAGEMENT \*/  function ensureProjects(){  if(!cmsContent){ cmsContent=clone(DEFAULT_CONTENT); }  if(!cmsContent.projects||typeof cmsContent.projects!=="object"){ cmsContent.projects=clone(DEFAULT_CONTENT.projects); }  if(!Array.isArray(cmsContent.projects.items)){ cmsContent.projects.items=[]; }  return cmsContent.projects.items;  }  async function loadProjects(){  if(!token)return;  try{  if(!cmsContent){  const data=await api("/api/admin/site-content"); cmsContent=mergeDefaults(DEFAULT_CONTENT,data.content||{});  }  renderProjects();  }catch(error){ message($("projectMessage"),error.message); }  }  function renderProjects(){  const items=ensureProjects(); const root=$("projectGrid");  root.replaceChildren();  const filter=$("projectFilter").value;  const filtered=items .map((project,index)=>({project,index})) .filter(({project})=>{ if(filter==="published")return project.published!==false; if(filter==="draft")return project.published===false; return true; });  $("projectEmpty").classList.toggle("hidden",filtered.length!==0);  filtered.forEach(({project,index})=>{  const card=document.createElement("article"); card.className="project-card";  const imageBox=document.createElement("div"); imageBox.className="project-image";  if(project.image){  const img=document.createElement("img"); img.src=project.image; img.alt=project.title||"Project image"; img.loading="lazy";  img.onerror=()=>{ imageBox.textContent="Image could not be loaded"; };  imageBox.appendChild(img);  }else{ imageBox.textContent="No project image"; }  const body=document.createElement("div"); body.className="project-body";  const category=document.createElement("div"); category.className="project-category"; category.textContent=project.category||"PROJECT";  const title=document.createElement("h3"); title.textContent=project.title||"Untitled Project";  const description=document.createElement("p"); description.className="project-description"; description.textContent=project.description||"No description added.";  const status=document.createElement("span"); status.className="project-status "+(project.published===false?"draft":"published"); status.textContent=project.published===false?"DRAFT":"PUBLISHED";  const actions=document.createElement("div"); actions.className="project-actions";  const edit=document.createElement("button"); edit.className="secondary"; edit.textContent="Edit"; edit.onclick=()=>openProjectEditor(index);  const toggle=document.createElement("button"); toggle.className="secondary"; toggle.textContent=project.published===false?"Publish":"Unpublish";  toggle.onclick=async()=>{  project.published=project.published===false; await saveProjectData("Project visibility updated.");  };  const remove=document.createElement("button"); remove.className="danger"; remove.textContent="Delete";  remove.onclick=async()=>{  if(!confirm("क्या आप इस प्रोजेक्ट को हटाना चाहते हैं?"))return;  items.splice(index,1);  await saveProjectData("Project deleted successfully.");  };  actions.append(edit,toggle,remove);  body.append(category,title,description,status,actions); card.append(imageBox,body); root.appendChild(card);  });  }  function openProjectEditor(index=-1){  ensureProjects();  editingProjectIndex=index;  const project=index>=0 ?cmsContent.projects.items[index] :{title:"",category:"",description:"",url:"",image:"",published\:true};  $("projectEditorTitle").textContent=index>=0?"Edit Project":"Add New Project";  $("projectTitle").value=project.title||""; $("projectCategory").value=project.category||""; $("projectDescription").value=project.description||""; $("projectUrl").value=project.url||""; $("projectImage").value=project.image||""; $("projectPublished").checked=project.published!==false;  updateProjectImagePreview();  $("projectFormMessage").textContent=""; $("projectEditor").classList.remove("hidden");  $("projectEditor").scrollIntoView({behavior:"smooth",block:"start"});  }  function closeProjectEditor(){ $("projectEditor").classList.add("hidden"); $("projectForm").reset(); editingProjectIndex=-1; $("projectImagePreview").textContent="Image preview यहाँ दिखाई देगा।"; }  function updateProjectImagePreview(){  const url=$("projectImage").value.trim(); const root=$("projectImagePreview");  root.replaceChildren();  if(!url){ root.textContent="Image preview यहाँ दिखाई देगा।"; return; }  const img=document.createElement("img"); img.src=url; img.alt="Project preview";  img.onerror=()=>{ root.textContent="Image URL लोड नहीं हो पाया। URL जाँचें।"; };  root.appendChild(img);  }  $("projectImage").addEventListener("input",updateProjectImagePreview);  $("addProjectBtn").onclick=()=>openProjectEditor(); $("closeProjectEditor").onclick=closeProjectEditor; $("cancelProjectBtn").onclick=closeProjectEditor;  $("projectFilter").onchange=renderProjects; $("reloadProjectsBtn").onclick=loadProjects;  async function saveProjectData(successText){  const buttons=[ $("addProjectBtn"), $("reloadProjectsBtn") ];  buttons.forEach(button=>button.disabled=true);  try{  const result=await api("/api/admin/site-content",{ method:"PUT", body\:JSON.stringify({content\:cmsContent}) });  renderProjects();  message( $("projectMessage"), result.message||successText, "success" );  return true;  }catch(error){  message($("projectMessage"),error.message); return false;  }finally{  buttons.forEach(button=>button.disabled=false);  }  }  $("projectForm").addEventListener("submit",async event=>{  event.preventDefault();  const title=$("projectTitle").value.trim();  if(!title){ message($("projectFormMessage"),"Project Title आवश्यक है।"); return; }  const url=$("projectUrl").value.trim(); const image=$("projectImage").value.trim();  if(url&&!/^https?:\\/\\//i.test(url)){ message($("projectFormMessage"),"Website URL https\:// से शुरू होना चाहिए।"); return; }  if(image&&!/^https?:\\/\\//i.test(image)){ message($("projectFormMessage"),"Image URL https\:// से शुरू होना चाहिए।"); return; }  const project={ title, category:$("projectCategory").value.trim(), description:$("projectDescription").value.trim(), url, image, published:$("projectPublished").checked };  const items=ensureProjects();  if(editingProjectIndex>=0&&items[editingProjectIndex]){ items[editingProjectIndex]=project; }else{ items.push(project); }  $("saveProjectBtn").disabled=true; $("saveProjectBtn").textContent="Saving...";  const saved=await saveProjectData("Project saved successfully.");  if(saved){ closeProjectEditor(); }else{ message($("projectFormMessage"),"Project सेव नहीं हुआ। कृपया दोबारा कोशिश करें।"); }  $("saveProjectBtn").disabled=false; $("saveProjectBtn").textContent="Save Project";  });  /\* SOCIAL MEDIA USERNAME MANAGER \*/  const SOCIAL_PLATFORMS={  instagram:{ name:"Instagram", prefix:"[https://www.instagram.com/](https://www.instagram.com/)", placeholder:"sitevra", hint:"Example: sitevra" },  facebook:{ name:"Facebook", prefix:"[https://www.facebook.com/](https://www.facebook.com/)", placeholder:"sitevra", hint:"Example: sitevra" },  youtube:{ name:"YouTube", prefix:"[https://www.youtube.com/@](https://www.youtube.com/@)", placeholder:"@sitevra", hint:"Example: @sitevra" },  linkedin:{ name:"LinkedIn", prefix:"[https://www.linkedin.com/in/](https://www.linkedin.com/in/)", placeholder:"sitevra", hint:"Example: sitevra" },  x:{ name:"X", prefix:"[https://x.com/](https://x.com/)", placeholder:"sitevra", hint:"Example: sitevra" },  whatsapp:{ name:"WhatsApp", prefix:"[https://wa.me/](https://wa.me/)", placeholder:"919876543210", hint:"Country Code सहित नंबर डालें।" }  };  function extractSocialUsername(key,value){  if(!value)return "";  value=String(value).trim();  try{  if(value.startsWith("http")){  const url=new URL(value);  if(key==="youtube"){ return url.pathname.replace(/^\\/@/,"").replace(/^\\/+/,"").split("/")[0]; }  if(key==="whatsapp"){ return url.pathname.replace(/\D/g,""); }  return url.pathname.replace(/^\\/+/,"").replace(/\\/+$/,"").split("/")[0].replace(/^@/,"");  }  }catch(error){}  if(key==="whatsapp")return value.replace(/\D/g,"");  return value.replace(/^@/,"");  }  function createSocialUrl(key,value){  value=String(value||"").trim();  if(!value)return "";  if(key==="whatsapp"){ return SOCIAL_PLATFORMS[key].prefix+value.replace(/\D/g,""); }  value=extractSocialUsername(key,value).replace(/^@/,"");  if(!value)return "";  if(key==="youtube"){ return "[https://www.youtube.com/@](https://www.youtube.com/@)"+value; }  return SOCIAL_PLATFORMS[key].prefix+value;  }  function renderSocial(){  const root=$("socialFields"); root.replaceChildren();  if(!cmsContent)return;  if(!cmsContent.site)cmsContent.site={}; if(!cmsContent.site.social)cmsContent.site.social={};  Object.entries(SOCIAL_PLATFORMS).forEach(([key,platform])=>{  const field=document.createElement("div"); field.className="field";  const lab=document.createElement("label"); lab.textContent=platform.name+" Username";  const input=document.createElement("input"); input.className="input"; input.type="text"; input.autocomplete="off"; input.placeholder=platform.placeholder;  input.value=extractSocialUsername( key, cmsContent.site.social[key]||"" );  const hint=document.createElement("small"); hint.className="social-hint"; hint.textContent=platform.hint;  const preview=document.createElement("small"); preview\.className="social-preview";  function updatePreview(){  const url=createSocialUrl(key,input.value);  preview\.textContent=url?"Profile: "+url:"Profile URL यहाँ दिखाई देगा।"; cmsContent.site.social[key]=input.value.trim();  }  input.addEventListener("input",updatePreview); updatePreview();  field.append(lab,input,hint,preview); root.appendChild(field);  });  }  $("saveSocialBtn").onclick=async()=>{  if(!cmsContent)return;  const button=$("saveSocialBtn"); button.disabled=true; button.textContent="Saving...";  try{  const social=cmsContent.site.social||{}; const finalSocial={};  Object.keys(SOCIAL_PLATFORMS).forEach(key=>{ finalSocial[key]=createSocialUrl(key,social[key]); });  cmsContent.site.social=finalSocial;  const result=await api("/api/admin/site-content",{ method:"PUT", body\:JSON.stringify({content\:cmsContent}) });  message( $("socialMessage"), result.message||"Social Profiles successfully saved!", "success" );  renderSocial();  }catch(error){  message($("socialMessage"),error.message);  }finally{  button.disabled=false; button.textContent="Save Social Profiles";  }  };  /\* INITIALIZE \*/  if(token){  showApp(); navigate("overview"); loadOrders();  }else{  showLogin();  }  \</script>
-
-\</body> \</html>
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+<div class="logo">S</div>
+<div>
+<h2>Sitevra</h2>
+<p>ADMIN MANAGEMENT</p>
+</div>
+</div>
+
+<div class="nav-label">MAIN MENU</div>
+
+<button class="navbtn active" data-page="overview">
+<span class="navicon">▦</span>Overview
+</button>
+
+<button class="navbtn" data-page="orders">
+<span class="navicon">▤</span>Customer Orders
+</button>
+
+<button class="navbtn" data-page="projects">
+<span class="navicon">◇</span>Projects Management
+</button>
+
+<div class="nav-label">WEBSITE MANAGEMENT</div>
+
+<button class="navbtn" data-page="cms">
+<span class="navicon">✎</span>Website Content
+</button>
+
+<button class="navbtn" data-page="social">
+<span class="navicon">◎</span>Social Links
+</button>
+
+<div class="sidebar-bottom">
+<p>Sitevra Admin Panel<br>Build Digital. Build Future.</p>
+<button class="navbtn" id="sideLogout">
+<span class="navicon">↪</span>Logout
+</button>
+</div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div class="top-right">
+<button class="menu-toggle" id="menuToggle">☰</button>
+<h2 id="topTitle">Dashboard Overview</h2>
+</div>
+<div class="top-right">
+<span class="admin-badge">● ADMIN</span>
+</div>
+</header>
+
+<!-- LOGIN -->
+
+<section id="loginSection" class="login-wrap">
+
+<div class="login-card">
+<div class="login-logo">S</div>
+
+<h1>Welcome Back</h1>
+<p class="muted">अपने Sitevra Admin Dashboard में लॉगिन करें।</p>
+
+<form id="loginForm">
+<label>Admin Password</label>
+<input
+class="input"
+id="password"
+type="password"
+autocomplete="current-password"
+required
+placeholder="Enter admin password">
+
+<button class="primary" id="loginBtn">
+Login to Dashboard
+</button>
+
+<p class="message" id="loginMessage"></p>
+</form>
+</div>
+
+</section>
+
+<!-- DASHBOARD APP -->
+
+<div id="app" class="hidden">
+<div class="content">
+
+<!-- OVERVIEW -->
+
+<section class="page" id="page-overview">
+
+<div class="page-heading">
+<div>
+<h1>Dashboard Overview</h1>
+<p class="muted">अपने प्रोजेक्ट और वेबसाइट गतिविधियों का सारांश देखें।</p>
+</div>
+<button class="secondary" id="overviewRefresh">↻ Refresh Data</button>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-top">
+<span>Total Orders</span>
+<div class="stat-icon">▤</div>
+</div>
+<b id="total">0</b>
+<small>कुल प्राप्त ऑर्डर</small>
+</div>
+
+<div class="stat">
+<div class="stat-top">
+<span>New Orders</span>
+<div class="stat-icon">✦</div>
+</div>
+<b id="new">0</b>
+<small>नए प्रोजेक्ट अनुरोध</small>
+</div>
+
+<div class="stat">
+<div class="stat-top">
+<span>In Progress</span>
+<div class="stat-icon">◷</div>
+</div>
+<b id="progress">0</b>
+<small>चल रहे प्रोजेक्ट</small>
+</div>
+
+<div class="stat">
+<div class="stat-top">
+<span>Completed</span>
+<div class="stat-icon">✓</div>
+</div>
+<b id="completed">0</b>
+<small>पूरे किए गए ऑर्डर</small>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="page-heading">
+<div>
+<h2 style="font-size:17px;margin:0 0 5px">Recent Orders</h2>
+<p class="muted">हाल ही में प्राप्त ग्राहक अनुरोध।</p>
+</div>
+<button class="secondary" id="viewOrdersBtn">
+View All Orders →
+</button>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Customer</th>
+<th>Project</th>
+<th>Budget</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="recentOrders"></tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+<!-- ORDERS -->
+
+<section class="page hidden" id="page-orders">
+
+<div class="page-heading">
+<div>
+<h1>Customer Orders</h1>
+<p class="muted">ग्राहकों के प्रोजेक्ट अनुरोध मैनेज करें।</p>
+</div>
+<button class="secondary" id="refreshBtn">↻ Refresh</button>
+</div>
+
+<div class="card">
+
+<div class="actions" style="margin-bottom:18px">
+
+<input
+class="input search"
+id="search"
+placeholder="Search name, email or order ID...">
+
+<select class="input" id="statusFilter" style="max-width:180px">
+<option value="">All Statuses</option>
+<option>New</option>
+<option>In Progress</option>
+<option>On Hold</option>
+<option>Completed</option>
+<option>Cancelled</option>
+</select>
+
+</div>
+
+<p id="dashboardMessage" class="message"></p>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Project</th>
+<th>Budget</th>
+<th>Deadline</th>
+<th>Requirements</th>
+<th>Status / Update</th>
+</tr>
+</thead>
+<tbody id="orders"></tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECT MANAGEMENT -->
+<section class="page hidden" id="page-projects">
+<div class="page-heading">
+ <div><h1>Projects Management</h1><p class="muted">अपने प्रोजेक्ट जोड़ें, एडिट करें और वेबसाइट पर Publish या Draft रखें।</p></div>
+ <button class="primary" id="addProjectBtn">+ Add Project</button>
+</div>
+<div class="card hidden" id="projectEditorCard">
+ <div class="cms-title"><div><h2 id="projectFormTitle">नया प्रोजेक्ट</h2><p class="muted">प्रोजेक्ट की जानकारी भरें।</p></div></div>
+ <form id="projectForm" class="project-form">
+  <div class="field"><label>Project Title *</label><input class="input" id="projectTitle" required maxlength="120"></div>
+  <div class="field"><label>Category</label><input class="input" id="projectCategory" maxlength="80"></div>
+  <div class="field full"><label>Description</label><textarea class="input" id="projectDescription" maxlength="1000"></textarea></div>
+  <div class="field"><label>Project URL</label><input class="input" id="projectUrl" type="url" placeholder="https://example.com"></div>
+  <div class="field"><label>Image URL</label><input class="input" id="projectImage" type="url" placeholder="https://..."></div>
+  <div class="field"><label>Visibility</label><select class="input" id="projectPublished"><option value="true">Published</option><option value="false">Draft</option></select></div>
+  <div class="field full actions"><button class="primary" type="submit" id="saveProjectBtn">Save Project</button><button class="secondary" type="button" id="cancelProjectBtn">Cancel</button></div>
+ </form>
+ <p class="message" id="projectMessage"></p>
+</div>
+<div class="card">
+ <div class="page-heading"><div><h2 style="font-size:17px;margin:0 0 5px">All Projects</h2><p class="muted">यहाँ किए गए बदलाव CMS के मौजूदा Projects डेटा में सेव होंगे।</p></div><button class="secondary" id="reloadProjectsBtn">↻ Reload</button></div>
+ <div class="project-grid" id="projectList"></div>
+ <p class="message" id="projectsMessage"></p>
+</div>
+</section>
+
+<!-- CMS -->
+
+<section class="page hidden" id="page-cms">
+
+<div class="page-heading">
+<div>
+<h1>Website Content Manager</h1>
+<p class="muted">अपनी वेबसाइट की जानकारी बिना कोड लिखे अपडेट करें।</p>
+</div>
+
+<div class="actions">
+<button class="secondary" id="loadCmsBtn">↻ Reload</button>
+<button class="primary" id="saveCmsBtn">Save Changes</button>
+</div>
+</div>
+
+<div class="cms-layout">
+
+<nav class="cms-nav" id="cmsNav"></nav>
+
+<div class="cms-main">
+<div class="card">
+
+<div class="cms-title">
+<div>
+<h2 id="sectionTitle">मुख्य जानकारी</h2>
+<p class="muted" id="sectionDescription"></p>
+</div>
+</div>
+
+<div id="editorFields"></div>
+
+<div class="cms-actions">
+<button class="secondary" id="previewBtn">Preview Data</button>
+<button class="primary" id="saveSectionBtn">Save Changes</button>
+</div>
+
+<div class="preview hidden" id="previewBox"></div>
+<p id="cmsMessage" class="message"></p>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- SOCIAL LINKS -->
+
+<section class="page hidden" id="page-social">
+
+<div class="page-heading">
+<div>
+<h1>Social Media Profiles</h1>
+<p class="muted">अपने सोशल मीडिया अकाउंट के Username और Handle मैनेज करें।</p>
+</div>
+</div>
+
+<div class="card">
+
+<h2 style="font-size:17px;margin-top:0">Connect Your Social Profiles</h2>
+
+<p class="muted" style="margin-bottom:22px">
+पूरा URL डालने की जरूरत नहीं है। केवल Username या Handle डालें।
+</p>
+
+<div class="fields" id="socialFields"></div>
+
+<div class="cms-actions">
+<button class="primary" id="saveSocialBtn">Save Social Profiles</button>
+</div>
+
+<p id="socialMessage" class="message"></p>
+
+</div>
+</section>
+
+</div>
+</div>
+
+<footer class="footer">
+© 2027 Sitevra. All rights reserved.
+</footer>
+
+</main>
+</div>
+
+<script>
+"use strict";
+
+const API="";
+
+let token=sessionStorage.getItem("smwc_admin")||"";
+let allOrders=[];
+let cmsContent=null;
+let currentSection="site";
+
+const $=id=>document.getElementById(id);
+
+function message(el,text,type="error"){
+el.textContent=text;
+el.className="message "+type;
+}
+
+async function api(path,options={}){
+
+let response;
+
+try{
+
+response=await fetch(API+path,{
+...options,
+headers:{
+"Content-Type":"application/json",
+...(token?{Authorization:"Bearer "+token}:{}),
+...(options.headers||{})
+}
+});
+
+}catch(error){
+
+throw new Error("API से संपर्क नहीं हो पाया। Deployment जाँचें।");
+
+}
+
+let data;
+
+try{
+data=await response.json();
+}catch(error){
+throw new Error("API का उत्तर JSON में नहीं मिला।");
+}
+
+if(response.status===401&&path!=="/api/admin/login"){
+logout();
+throw new Error("Session समाप्त हो गया। दोबारा Login करें।");
+}
+
+if(!response.ok||data.success===false){
+throw new Error(data.message||"Request failed.");
+}
+
+return data;
+}
+
+/* NAVIGATION */
+
+const PAGE_TITLES={
+overview:"Dashboard Overview",
+orders:"Customer Orders",
+projects:"Projects Management",
+cms:"Website Content Manager",
+social:"Social Media Profiles"
+};
+
+function navigate(page){
+
+document.querySelectorAll(".page").forEach(section=>{
+section.classList.add("hidden");
+});
+
+$("page-"+page).classList.remove("hidden");
+
+document.querySelectorAll(".navbtn[data-page]").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.page===page);
+});
+
+$("topTitle").textContent=PAGE_TITLES[page];
+$("sidebar").classList.remove("open");
+
+if((page==="cms"||page==="projects"||page==="social")&&!cmsContent){
+loadCms().then(()=>{
+ if(page==="projects")renderProjects();
+ if(page==="social")renderSocial();
+});
+}
+
+if(page==="projects"&&cmsContent){
+renderProjects();
+}
+
+if(page==="social"&&cmsContent){
+renderSocial();
+}
+
+}
+
+document.querySelectorAll(".navbtn[data-page]").forEach(btn=>{
+btn.addEventListener("click",()=>navigate(btn.dataset.page));
+});
+
+$("menuToggle").onclick=()=>{
+$("sidebar").classList.toggle("open");
+};
+
+$("viewOrdersBtn").onclick=()=>navigate("orders");
+
+/* LOGIN */
+
+function showLogin(){
+$("loginSection").classList.remove("hidden");
+$("app").classList.add("hidden");
+}
+
+function showApp(){
+$("loginSection").classList.add("hidden");
+$("app").classList.remove("hidden");
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+$("loginBtn").disabled=true;
+$("loginBtn").textContent="Logging in...";
+
+try{
+
+const data=await api("/api/admin/login",{
+method:"POST",
+body:JSON.stringify({
+password:$("password").value
+})
+});
+
+if(!data.token){
+throw new Error("Login token नहीं मिला।");
+}
+
+token=data.token;
+
+sessionStorage.setItem("smwc_admin",token);
+
+$("password").value="";
+
+showApp();
+navigate("overview");
+
+await loadOrders();
+
+}catch(error){
+
+message($("loginMessage"),error.message);
+
+}finally{
+
+$("loginBtn").disabled=false;
+$("loginBtn").textContent="Login to Dashboard";
+
+}
+
+});
+
+/* LOGOUT */
+
+function logout(){
+
+token="";
+allOrders=[];
+cmsContent=null;
+
+sessionStorage.removeItem("smwc_admin");
+
+$("password").value="";
+
+showLogin();
+
+}
+
+$("sideLogout").onclick=logout;
+
+/* ORDER MANAGEMENT */
+
+async function loadOrders(){
+
+if(!token){
+showLogin();
+return;
+}
+
+$("refreshBtn").disabled=true;
+$("overviewRefresh").disabled=true;
+
+try{
+
+const data=await api("/api/admin/orders");
+
+allOrders=Array.isArray(data.orders)?data.orders:[];
+
+updateStats();
+renderOrders();
+renderRecentOrders();
+
+message($("dashboardMessage"),"Orders updated.","success");
+
+}catch(error){
+
+message($("dashboardMessage"),error.message);
+
+}finally{
+
+$("refreshBtn").disabled=false;
+$("overviewRefresh").disabled=false;
+
+}
+
+}
+
+function updateStats(){
+
+$("total").textContent=allOrders.length;
+
+$("new").textContent=
+allOrders.filter(order=>order.status==="New").length;
+
+$("progress").textContent=
+allOrders.filter(order=>order.status==="In Progress").length;
+
+$("completed").textContent=
+allOrders.filter(order=>order.status==="Completed").length;
+
+}
+
+function statusBadge(status){
+
+const span=document.createElement("span");
+
+span.className="status "+String(status||"New").replaceAll(" ","-");
+span.textContent=status||"New";
+
+return span;
+
+}
+
+function renderRecentOrders(){
+
+const root=$("recentOrders");
+
+root.replaceChildren();
+
+allOrders.slice(0,5).forEach(order=>{
+
+const tr=document.createElement("tr");
+
+const values=[
+[order.name,order.email].filter(Boolean).join("\n"),
+[order.business,order.type].filter(Boolean).join("\n"),
+order.budget||"—"
+];
+
+values.forEach(value=>{
+
+const td=document.createElement("td");
+td.textContent=value;
+tr.appendChild(td);
+
+});
+
+const statusCell=document.createElement("td");
+statusCell.appendChild(statusBadge(order.status));
+tr.appendChild(statusCell);
+
+root.appendChild(tr);
+
+});
+
+if(!allOrders.length){
+
+const tr=document.createElement("tr");
+const td=document.createElement("td");
+
+td.colSpan=4;
+td.className="empty";
+td.textContent="अभी कोई ऑर्डर नहीं है।";
+
+tr.appendChild(td);
+root.appendChild(tr);
+
+}
+
+}
+
+function renderOrders(){
+
+const query=$("search").value.trim().toLowerCase();
+const status=$("statusFilter").value;
+
+const tbody=$("orders");
+
+tbody.replaceChildren();
+
+const list=allOrders.filter(order=>{
+
+const searchable=[
+order.name,
+order.email,
+order.id,
+order.business,
+order.type
+].join(" ").toLowerCase();
+
+return searchable.includes(query)&&
+(!status||order.status===status);
+
+});
+
+if(!list.length){
+
+const tr=document.createElement("tr");
+const td=document.createElement("td");
+
+td.colSpan=7;
+td.className="empty";
+td.textContent="कोई ऑर्डर नहीं मिला।";
+
+tr.appendChild(td);
+tbody.appendChild(tr);
+
+return;
+
+}
+
+list.forEach(order=>{
+
+const tr=document.createElement("tr");
+
+function cell(value){
+
+const td=document.createElement("td");
+td.textContent=value||"—";
+
+tr.appendChild(td);
+
+}
+
+cell(order.id);
+
+cell([
+order.name,
+order.email
+].filter(Boolean).join("\n"));
+
+cell([
+order.business,
+order.type
+].filter(Boolean).join("\n"));
+
+cell(order.budget);
+cell(order.deadline);
+cell(order.requirements);
+
+const td=document.createElement("td");
+
+const wrap=document.createElement("div");
+wrap.className="order-actions";
+
+const select=document.createElement("select");
+
+[
+"New",
+"In Progress",
+"On Hold",
+"Completed",
+"Cancelled"
+].forEach(status=>{
+
+const option=document.createElement("option");
+
+option.value=status;
+option.textContent=status;
+
+select.appendChild(option);
+
+});
+
+select.value=order.status||"New";
+
+const button=document.createElement("button");
+
+button.className="primary";
+button.textContent="Save";
+
+button.onclick=async()=>{
+
+button.disabled=true;
+
+try{
+
+await api(
+"/api/admin/orders/"+encodeURIComponent(order.id),
+{
+method:"PATCH",
+body:JSON.stringify({
+status:select.value
+})
+}
+);
+
+message(
+$("dashboardMessage"),
+"Order status successfully updated.",
+"success"
+);
+
+await loadOrders();
+
+}catch(error){
+
+message($("dashboardMessage"),error.message);
+
+}finally{
+
+button.disabled=false;
+
+}
+
+};
+
+wrap.append(select,button);
+td.appendChild(wrap);
+tr.appendChild(td);
+
+tbody.appendChild(tr);
+
+});
+
+}
+
+$("search").addEventListener("input",renderOrders);
+$("statusFilter").addEventListener("change",renderOrders);
+
+$("refreshBtn").onclick=loadOrders;
+$("overviewRefresh").onclick=loadOrders;
+
+/* DEFAULT CMS CONTENT */
+
+const DEFAULT_CONTENT={
+
+site:{
+name:"Sitevra",
+tagline:"Build Digital. Build Future.",
+footerText:"Building digital experiences for growing businesses.",
+announcement:"",
+contactEmail:"",
+contactPhone:"",
+social:{
+instagram:"",
+facebook:"",
+youtube:"",
+linkedin:"",
+x:"",
+whatsapp:""
+}
+},
+
+hero:{
+eyebrow:"DIGITAL DEVELOPMENT STUDIO",
+title:"We build websites that move your",
+highlight:"business forward.",
+description:"Modern, responsive websites and practical digital solutions that help your business look credible, connect with customers and grow online.",
+primaryText:"Start a Project",
+secondaryText:"Explore Our Work",
+visualTitle:"Digital, made purposeful.",
+visualDescription:"Thoughtful design. Reliable development. A better experience for your customers.",
+visualTags:[
+"Business Websites",
+"Landing Pages",
+"Custom Solutions"
+]
+},
+
+trust:[
+{title:"Responsive First",text:"Mobile to desktop"},
+{title:"Purposeful Design",text:"Clear and easy to use"},
+{title:"Project Clarity",text:"Scope before development"}
+],
+
+services:{
+kicker:"WHAT WE DO",
+title:"Digital solutions for real goals.",
+description:"Everything starts with understanding what your business needs and what your visitors should be able to do.",
+items:[
+{title:"Business Websites",description:"Professional websites that introduce your business, services and contact information with clarity.",icon:"01"},
+{title:"Landing Pages",description:"Focused pages for a product, service or campaign, designed around a clear visitor action.",icon:"02"},
+{title:"Custom Web Solutions",description:"Interactive features and tailored web experiences built around your project requirements.",icon:"03"}
+]
+},
+
+projects:{
+kicker:"SELECTED PROJECTS",
+title:"Ideas, shaped for the web.",
+description:"A selection of digital experiences Sitevra has created.",
+note:"Add your completed projects here. Only publish work you are authorised to display.",
+items:[
+{title:"Business Website",category:"WEB DESIGN",description:"Modern business web experience.",url:"",image:"",published:true},
+{title:"Personal Portfolio",category:"PERSONAL BRANDING",description:"Professional personal profile.",url:"",image:"",published:true},
+{title:"Product Landing Page",category:"PRODUCT DESIGN",description:"Product-focused website design.",url:"",image:"",published:true}
+]
+},
+
+pricing:{
+kicker:"PROJECT OPTIONS",
+title:"Clear scope. Custom quote.",
+description:"Pricing depends on pages, features, content and integrations. Share your requirements for an accurate estimate.",
+items:[
+{tag:"START SIMPLE",name:"Starter",price:"Custom Quote",description:"A focused website for a personal profile, small business or single service.",button:"Discuss Project"},
+{tag:"BUSINESS PRESENCE",name:"Business",price:"Custom Quote",description:"A multi-section business website with the essential information customers need.",button:"Discuss Project"},
+{tag:"TAILORED BUILD",name:"Advanced",price:"Custom Quote",description:"Custom functionality and interactive web solutions based on an agreed scope.",button:"Discuss Project"}
+]
+},
+
+process:{
+kicker:"HOW WE WORK",
+title:"A simple, transparent process.",
+description:"You know what happens next, from the first enquiry to project delivery.",
+items:[
+{title:"Understand",description:"We learn about your goals and requirements."},
+{title:"Plan",description:"We confirm scope, timeline and estimate."},
+{title:"Build",description:"We design, develop and review the website."},
+{title:"Deliver",description:"We complete agreed checks and handover."}
+]
+},
+
+contact:{
+kicker:"LET'S CREATE",
+title:"Tell us what you're building.",
+description:"Share a few project details. Sitevra can review your enquiry and follow up about the next steps.",
+cardTitle:"Have an idea? Let's make it real.",
+cardDescription:"Tell us what your website should do, who it is for and what matters most to your business.",
+points:[
+"Clear project requirements",
+"Scope-based estimate",
+"Responsive website approach"
+],
+notice:"Your information will be submitted to Sitevra for handling your project enquiry. Do not enter passwords or sensitive personal information."
+},
+
+about:{
+kicker:"ABOUT SITEVRA",
+title:"Digital work with purpose.",
+description:"We help businesses and creators build a clear, useful and professional presence online."
+},
+
+why:{
+kicker:"WHY SITEVRA",
+title:"A thoughtful approach to every project.",
+items:[
+{title:"Clear communication",description:"Understand the scope and next steps before development begins."},
+{title:"Responsive by design",description:"Layouts designed to work across mobile, tablet and desktop."},
+{title:"Built around your goals",description:"Practical features selected for your real project needs."}
+]
+},
+
+testimonials:{
+kicker:"CLIENT FEEDBACK",
+title:"What people say.",
+items:[]
+},
+
+faqs:{
+kicker:"FAQ",
+title:"Frequently asked questions.",
+items:[
+{question:"Are domain and hosting included?",answer:"Domain and hosting costs are discussed separately according to your requirements."},
+{question:"Will my website work on mobile?",answer:"Yes. Responsive layouts are part of our website development approach."},
+{question:"How is the project price decided?",answer:"The estimate depends on pages, functionality, content and integrations."}
+]
+}
+
+};
+
+/* CMS SECTIONS */
+
+const SECTIONS=[
+["site","मुख्य जानकारी","वेबसाइट का नाम, टैगलाइन और संपर्क जानकारी"],
+["hero","होमपेज","मुख्य हेडिंग, विवरण और बटन"],
+["trust","Trust Points","होमपेज पर दिखने वाले छोटे फायदे"],
+["services","Services","अपनी सेवाएँ जोड़ें और बदलें"],
+["projects","Projects","प्रोजेक्ट, फोटो और लिंक मैनेज करें"],
+["pricing","Pricing","प्लान और कीमतें बदलें"],
+["process","काम करने का तरीका","काम के चरण बदलें"],
+["about","About","हमारे बारे में जानकारी"],
+["why","Why Sitevra","Sitevra की खूबियाँ"],
+["testimonials","Testimonials","ग्राहकों की प्रतिक्रियाएँ"],
+["faqs","FAQs","अक्सर पूछे जाने वाले सवाल"],
+["contact","Contact","संपर्क सेक्शन की जानकारी"]
+];
+
+const LABELS={
+name:"वेबसाइट का नाम",
+tagline:"टैगलाइन",
+footerText:"Footer Text",
+announcement:"Announcement Bar",
+contactEmail:"ईमेल",
+contactPhone:"फोन नंबर",
+instagram:"Instagram Username",
+facebook:"Facebook Username",
+youtube:"YouTube Username",
+linkedin:"LinkedIn Username",
+x:"X Username",
+whatsapp:"WhatsApp Number",
+eyebrow:"छोटा शीर्षक",
+title:"मुख्य शीर्षक",
+highlight:"हाइलाइट टेक्स्ट",
+description:"विवरण",
+primaryText:"मुख्य बटन",
+secondaryText:"दूसरा बटन",
+visualTitle:"Visual Title",
+visualDescription:"Visual Description",
+visualTags:"Visual Tags",
+kicker:"छोटा सेक्शन शीर्षक",
+note:"नोट",
+category:"श्रेणी",
+url:"प्रोजेक्ट लिंक",
+image:"फोटो लिंक",
+published:"वेबसाइट पर दिखाएँ",
+tag:"प्लान टैग",
+price:"कीमत",
+button:"बटन टेक्स्ट",
+question:"सवाल",
+answer:"जवाब",
+icon:"आइकन नंबर",
+cardTitle:"कार्ड शीर्षक",
+cardDescription:"कार्ड विवरण",
+points:"मुख्य बिंदु",
+notice:"सूचना",
+text:"विवरण",
+role:"भूमिका"
+};
+
+function label(key){
+return LABELS[key]||
+key.replace(/([A-Z])/g," $1")
+.replace(/^./,char=>char.toUpperCase());
+}
+
+/* CMS DATA HELPERS */
+
+function setValue(path,value){
+
+const parts=path.split(".");
+let object=cmsContent;
+
+for(let i=0;i<parts.length-1;i++){
+object=object[parts[i]];
+}
+
+object[parts[parts.length-1]]=value;
+
+}
+
+function makeField(key,value,path){
+
+const wrap=document.createElement("div");
+wrap.className="field";
+
+const lab=document.createElement("label");
+lab.textContent=label(key);
+
+wrap.appendChild(lab);
+
+if(typeof value==="boolean"){
+
+const row=document.createElement("label");
+row.className="field-check";
+
+const input=document.createElement("input");
+input.type="checkbox";
+input.checked=value;
+
+input.onchange=()=>{
+setValue(path,input.checked);
+};
+
+row.append(input,document.createTextNode("हाँ, इसे दिखाएँ"));
+
+wrap.appendChild(row);
+
+return wrap;
+
+}
+
+let input;
+
+if(Array.isArray(value)){
+
+input=document.createElement("textarea");
+input.value=value.join("\n");
+
+input.oninput=()=>{
+setValue(path,input.value.split("\n"));
+};
+
+}else{
+
+input=document.createElement(
+String(value??"").length>85?"textarea":"input"
+);
+
+input.value=value??"";
+
+input.oninput=()=>{
+setValue(path,input.value);
+};
+
+}
+
+wrap.appendChild(input);
+
+return wrap;
+
+}
+
+function renderObject(object,path,container){
+
+const grid=document.createElement("div");
+grid.className="fields";
+
+Object.entries(object).forEach(([key,value])=>{
+
+const currentPath=path+"."+key;
+
+if(
+Array.isArray(value)&&
+value.some(item=>item&&typeof item==="object")
+){
+
+const box=document.createElement("div");
+box.className="field full";
+
+const heading=document.createElement("h3");
+heading.textContent=label(key);
+
+box.appendChild(heading);
+
+renderList(value,currentPath,box);
+
+grid.appendChild(box);
+
+}else if(
+value&&typeof value==="object"&&!Array.isArray(value)
+){
+
+const box=document.createElement("div");
+box.className="field full nested-box";
+
+const heading=document.createElement("h3");
+heading.textContent=label(key);
+
+box.appendChild(heading);
+
+renderObject(value,currentPath,box);
+
+grid.appendChild(box);
+
+}else{
+
+grid.appendChild(makeField(key,value,currentPath));
+
+}
+
+});
+
+container.appendChild(grid);
+
+}
+
+function renderList(items,path,container){
+
+items.forEach((item,index)=>{
+
+const box=document.createElement("div");
+box.className="list-item";
+
+const head=document.createElement("div");
+head.className="list-head";
+
+const title=document.createElement("strong");
+title.textContent="आइटम "+(index+1);
+
+const remove=document.createElement("button");
+remove.className="danger";
+remove.type="button";
+remove.textContent="हटाएँ";
+
+remove.onclick=()=>{
+
+if(confirm("क्या आप यह आइटम हटाना चाहते हैं?")){
+
+items.splice(index,1);
+renderEditor();
+
+}
+
+};
+
+head.append(title,remove);
+box.appendChild(head);
+
+if(item&&typeof item==="object"){
+
+renderObject(item,path+"."+index,box);
+
+}else{
+
+const input=document.createElement("input");
+input.className="input";
+input.value=item??"";
+
+input.oninput=()=>{
+items[index]=input.value;
+};
+
+box.appendChild(input);
+
+}
+
+container.appendChild(box);
+
+});
+
+const add=document.createElement("button");
+
+add.type="button";
+add.className="add-btn";
+add.textContent="+ नया आइटम जोड़ें";
+
+add.onclick=()=>{
+
+let template="";
+
+if(items.length&&typeof items[0]==="object"){
+
+template={};
+
+Object.keys(items[0]).forEach(key=>{
+template[key]=typeof items[0][key]==="boolean"?true:"";
+});
+
+}else if(path==="testimonials.items"){
+
+template={name:"",role:"",text:""};
+
+}else if(path==="trust"){
+
+template={title:"",text:""};
+
+}else if(path==="faqs.items"){
+
+template={question:"",answer:""};
+
+}else{
+
+template={title:"",description:""};
+
+}
+
+items.push(template);
+renderEditor();
+
+};
+
+container.appendChild(add);
+
+}
+
+function renderEditor(){
+
+const root=$("editorFields");
+
+root.replaceChildren();
+
+if(!cmsContent)return;
+
+const section=cmsContent[currentSection];
+
+if(Array.isArray(section)){
+
+renderList(section,currentSection,root);
+
+}else if(section&&typeof section==="object"){
+
+renderObject(section,currentSection,root);
+
+}
+
+}
+
+function renderNav(){
+
+const nav=$("cmsNav");
+
+nav.replaceChildren();
+
+SECTIONS.forEach(([id,title,description])=>{
+
+const button=document.createElement("button");
+
+button.textContent=title;
+button.className=id===currentSection?"active":"";
+
+button.onclick=()=>{
+
+currentSection=id;
+
+renderNav();
+
+const section=SECTIONS.find(item=>item[0]===id);
+
+$("sectionTitle").textContent=section[1];
+$("sectionDescription").textContent=section[2];
+
+$("previewBox").classList.add("hidden");
+
+renderEditor();
+
+};
+
+nav.appendChild(button);
+
+});
+
+}
+
+/* LOAD CMS */
+
+async function loadCms(){
+
+if(!token)return;
+
+$("loadCmsBtn").disabled=true;
+
+try{
+
+const data=await api("/api/admin/site-content");
+
+cmsContent=data.content?
+data.content:
+structuredClone(DEFAULT_CONTENT);
+
+renderNav();
+
+const section=SECTIONS.find(item=>item[0]===currentSection);
+
+$("sectionTitle").textContent=section[1];
+$("sectionDescription").textContent=section[2];
+
+renderEditor();
+
+message(
+$("cmsMessage"),
+data.content?
+"वेबसाइट की जानकारी लोड हो गई।":
+"डिफ़ॉल्ट जानकारी लोड हुई।",
+"success"
+);
+
+}catch(error){
+
+message($("cmsMessage"),error.message);
+
+}finally{
+
+$("loadCmsBtn").disabled=false;
+
+}
+
+}
+
+/* SAVE CMS */
+
+async function saveCms(){
+
+if(!cmsContent)return;
+
+$("saveCmsBtn").disabled=true;
+$("saveSectionBtn").disabled=true;
+
+try{
+
+const result=await api("/api/admin/site-content",{
+method:"PUT",
+body:JSON.stringify({
+content:cmsContent
+})
+});
+
+message(
+$("cmsMessage"),
+result.message||"वेबसाइट की जानकारी सेव हो गई।",
+"success"
+);
+
+}catch(error){
+
+message($("cmsMessage"),error.message);
+
+}finally{
+
+$("saveCmsBtn").disabled=false;
+$("saveSectionBtn").disabled=false;
+
+}
+
+}
+
+$("loadCmsBtn").onclick=loadCms;
+$("saveCmsBtn").onclick=saveCms;
+$("saveSectionBtn").onclick=saveCms;
+
+$("previewBtn").onclick=()=>{
+
+if(!cmsContent)return;
+
+$("previewBox").textContent=
+JSON.stringify(cmsContent,null,2);
+
+$("previewBox").classList.remove("hidden");
+
+};
+
+/* PROJECTS MANAGEMENT
+   Uses the existing CMS API and projects.items structure. */
+let editingProjectIndex=-1;
+
+function ensureProjects(){
+ if(!cmsContent.projects) cmsContent.projects={items:[]};
+ if(!Array.isArray(cmsContent.projects.items)) cmsContent.projects.items=[];
+ return cmsContent.projects.items;
+}
+
+function openProjectForm(index=-1){
+ const items=ensureProjects();
+ editingProjectIndex=index;
+ const item=index>=0?items[index]:{title:"",category:"",description:"",url:"",image:"",published:false};
+ $("projectFormTitle").textContent=index>=0?"प्रोजेक्ट एडिट करें":"नया प्रोजेक्ट जोड़ें";
+ $("projectTitle").value=item.title||"";
+ $("projectCategory").value=item.category||"";
+ $("projectDescription").value=item.description||"";
+ $("projectUrl").value=item.url||"";
+ $("projectImage").value=item.image||"";
+ $("projectPublished").value=String(item.published===true);
+ $("projectEditorCard").classList.remove("hidden");
+ $("projectMessage").textContent="";
+ $("projectTitle").focus();
+}
+
+function closeProjectForm(){
+ $("projectEditorCard").classList.add("hidden");
+ $("projectForm").reset();
+ editingProjectIndex=-1;
+}
+
+function renderProjects(){
+ if(!cmsContent)return;
+ const root=$("projectList");
+ if(!root)return;
+ root.replaceChildren();
+ const items=ensureProjects();
+ if(!items.length){
+  const empty=document.createElement("div");empty.className="empty";empty.textContent="अभी कोई प्रोजेक्ट नहीं है। Add Project से पहला प्रोजेक्ट जोड़ें।";root.appendChild(empty);return;
+ }
+ items.forEach((item,index)=>{
+  const card=document.createElement("article");card.className="project-card";
+  const heading=document.createElement("h3");heading.textContent=item.title||"Untitled Project";
+  const status=document.createElement("span");status.className="project-status"+(item.published===true?"":" draft");status.textContent=item.published===true?"Published":"Draft";
+  const category=document.createElement("p");category.textContent=item.category||"Uncategorized";
+  const desc=document.createElement("p");desc.textContent=item.description||"No description";
+  const meta=document.createElement("div");meta.className="project-meta";meta.appendChild(status);
+  if(item.url){const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open Project ↗";link.style.fontSize="11px";meta.appendChild(link);}
+  const actions=document.createElement("div");actions.className="project-actions";
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>openProjectForm(index);
+  const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=item.published===true?"Move to Draft":"Publish";toggle.onclick=async()=>{item.published=item.published!==true;await persistProjects("Project visibility updated.");};
+  const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("क्या आप इस प्रोजेक्ट को स्थायी रूप से हटाना चाहते हैं?")){items.splice(index,1);await persistProjects("Project deleted.");}};
+  actions.append(edit,toggle,del);card.append(heading,category,desc,meta,actions);root.appendChild(card);
+ });
+}
+
+async function persistProjects(successText){
+ const buttons=[$("addProjectBtn"),$("reloadProjectsBtn")];buttons.forEach(b=>b.disabled=true);
+ try{
+  const result=await api("/api/admin/site-content",{method:"PUT",body:JSON.stringify({content:cmsContent})});
+  renderProjects();
+  message($("projectsMessage"),result.message||successText,"success");
+ }catch(error){message($("projectsMessage"),error.message);}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+
+$("addProjectBtn").onclick=()=>openProjectForm();
+$("cancelProjectBtn").onclick=closeProjectForm;
+$("reloadProjectsBtn").onclick=async()=>{cmsContent=null;await loadCms();renderProjects();};
+$("projectForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const items=ensureProjects();
+ const project={
+  title:$("projectTitle").value.trim(),
+  category:$("projectCategory").value.trim(),
+  description:$("projectDescription").value.trim(),
+  url:$("projectUrl").value.trim(),
+  image:$("projectImage").value.trim(),
+  published:$("projectPublished").value==="true"
+ };
+ if(!project.title){message($("projectMessage"),"Project title जरूरी है।");return;}
+ if(project.url&&!/^https?:\/\//i.test(project.url)){message($("projectMessage"),"Project URL http:// या https:// से शुरू होना चाहिए।");return;}
+ if(project.image&&!/^https?:\/\//i.test(project.image)){message($("projectMessage"),"Image URL http:// या https:// से शुरू होना चाहिए।");return;}
+ const oldIndex=editingProjectIndex;
+ const previousProject=oldIndex>=0?{...items[oldIndex]}:null;
+ if(oldIndex>=0)items[oldIndex]=project;else items.push(project);
+ $("saveProjectBtn").disabled=true;
+ try{
+  const result=await api("/api/admin/site-content",{method:"PUT",body:JSON.stringify({content:cmsContent})});
+  closeProjectForm();renderProjects();
+  message($("projectsMessage"),result.message||(oldIndex>=0?"Project updated.":"Project added."),"success");
+ }catch(error){
+  if(oldIndex>=0)items[oldIndex]=previousProject;else items.pop();
+  message($("projectMessage"),error.message);
+ }finally{$("saveProjectBtn").disabled=false;}
+});
+
+/* SOCIAL MEDIA USERNAME MANAGER */
+
+const SOCIAL_PLATFORMS={
+
+instagram:{
+name:"Instagram",
+prefix:"https://www.instagram.com/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+facebook:{
+name:"Facebook",
+prefix:"https://www.facebook.com/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+youtube:{
+name:"YouTube",
+prefix:"https://www.youtube.com/@",
+placeholder:"@sitevra",
+hint:"Example: @sitevra"
+},
+
+linkedin:{
+name:"LinkedIn",
+prefix:"https://www.linkedin.com/in/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+x:{
+name:"X",
+prefix:"https://x.com/",
+placeholder:"sitevra",
+hint:"Example: sitevra"
+},
+
+whatsapp:{
+name:"WhatsApp",
+prefix:"https://wa.me/",
+placeholder:"919876543210",
+hint:"Country Code सहित नंबर डालें।"
+}
+
+};
+
+/* EXTRACT USERNAME FROM OLD URL */
+
+function extractSocialUsername(key,value){
+
+if(!value)return "";
+
+value=String(value).trim();
+
+try{
+
+if(value.startsWith("http")){
+
+const url=new URL(value);
+
+if(key==="youtube"){
+
+return url.pathname
+.replace(/^\/@/,"")
+.replace(/^\/+/,"")
+.split("/")[0];
+
+}
+
+if(key==="whatsapp"){
+
+return url.pathname.replace(/\D/g,"");
+
+}
+
+return url.pathname
+.replace(/^\/+/,"")
+.replace(/\/+$/,"")
+.split("/")[0]
+.replace(/^@/,"");
+
+}
+
+}catch(error){}
+
+if(key==="whatsapp"){
+return value.replace(/\D/g,"");
+}
+
+return value.replace(/^@/,"");
+
+}
+
+/* GENERATE PROFILE URL */
+
+function createSocialUrl(key,value){
+
+value=String(value||"").trim();
+
+if(!value)return "";
+
+if(key==="whatsapp"){
+
+return SOCIAL_PLATFORMS[key].prefix+
+value.replace(/\D/g,"");
+
+}
+
+value=extractSocialUsername(key,value);
+value=value.replace(/^@/,"");
+
+if(!value)return "";
+
+if(key==="youtube"){
+
+return "https://www.youtube.com/@"+value;
+
+}
+
+return SOCIAL_PLATFORMS[key].prefix+value;
+
+}
+
+/* RENDER SOCIAL INPUTS */
+
+function renderSocial(){
+
+const root=$("socialFields");
+
+root.replaceChildren();
+
+if(!cmsContent)return;
+
+if(!cmsContent.site){
+cmsContent.site={};
+}
+
+if(!cmsContent.site.social){
+cmsContent.site.social={};
+}
+
+Object.entries(SOCIAL_PLATFORMS).forEach(([key,platform])=>{
+
+const field=document.createElement("div");
+field.className="field";
+
+const lab=document.createElement("label");
+lab.textContent=platform.name+" Username";
+
+const input=document.createElement("input");
+
+input.className="input";
+input.type="text";
+input.autocomplete="off";
+input.placeholder=platform.placeholder;
+
+input.value=extractSocialUsername(
+key,
+cmsContent.site.social[key]||""
+);
+
+const hint=document.createElement("small");
+hint.className="social-hint";
+hint.textContent=platform.hint;
+
+const preview=document.createElement("small");
+preview.className="social-preview";
+
+function updatePreview(){
+
+const url=createSocialUrl(key,input.value);
+
+preview.textContent=url?
+"Profile: "+url:
+"Profile URL यहाँ दिखाई देगा।";
+
+cmsContent.site.social[key]=input.value.trim();
+
+}
+
+input.addEventListener("input",updatePreview);
+
+updatePreview();
+
+field.append(lab,input,hint,preview);
+
+root.appendChild(field);
+
+});
+
+}
+
+/* SAVE SOCIAL PROFILES */
+
+$("saveSocialBtn").onclick=async()=>{
+
+if(!cmsContent)return;
+
+const button=$("saveSocialBtn");
+
+button.disabled=true;
+button.textContent="Saving...";
+
+try{
+
+const social=cmsContent.site.social||{};
+
+const finalSocial={};
+
+Object.keys(SOCIAL_PLATFORMS).forEach(key=>{
+
+finalSocial[key]=createSocialUrl(
+key,
+social[key]
+);
+
+});
+
+cmsContent.site.social=finalSocial;
+
+const result=await api("/api/admin/site-content",{
+
+method:"PUT",
+
+body:JSON.stringify({
+content:cmsContent
+})
+
+});
+
+message(
+$("socialMessage"),
+result.message||"Social Profiles successfully saved!",
+"success"
+);
+
+renderSocial();
+
+}catch(error){
+
+message(
+$("socialMessage"),
+error.message
+);
+
+}finally{
+
+button.disabled=false;
+button.textContent="Save Social Profiles";
+
+}
+
+};
+
+/* INITIALIZE */
+
+if(token){
+
+showApp();
+navigate("overview");
+loadOrders();
+
+}else{
+
+showLogin();
+
+}
+
+</script>
+
+</body>
+</html>
