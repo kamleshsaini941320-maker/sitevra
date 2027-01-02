@@ -1,0 +1,535 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100f25">
+
+<title>Explore Sitevra | Digital Experiences</title>
+<meta name="description" content="Explore Sitevra services, projects, pricing and digital solutions.">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#100f25;
+    --card:#19172f;
+    --purple:#8868ff;
+    --lavender:#c7baff;
+    --white:#fff;
+    --muted:#aaa8c2;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--white);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+    radial-gradient(circle at 15% 10%,#38266c 0,transparent 35%),
+    radial-gradient(circle at 90% 80%,#29204e 0,transparent 35%),
+    #100f25;
+}
+
+/* HEADER */
+
+header{
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ffffff12;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#a38aff,#6843e9);
+    box-shadow:0 5px 25px #805aff55;
+}
+
+.back-btn{
+    color:#d2c9f5;
+    text-decoration:none;
+    font-size:14px;
+    padding:11px 18px;
+    border:1px solid #71619d;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#7652ff;
+    color:white;
+}
+
+/* MAIN */
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:75px 25px 90px;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.eyebrow{
+    color:#bcaaff;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(38px,6vw,65px);
+    letter-spacing:-2px;
+    margin-bottom:18px;
+}
+
+.gradient{
+    background:linear-gradient(100deg,#fff,#b7a2ff,#8d70ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    max-width:650px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    position:relative;
+    padding:28px 25px;
+    background:linear-gradient(145deg,#211d40,#17152c);
+    border:1px solid #ffffff12;
+    border-radius:19px;
+    min-height:225px;
+    display:flex;
+    flex-direction:column;
+    transition:.35s;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    background:#7955ff;
+    filter:blur(100px);
+    opacity:0;
+    right:-50px;
+    top:-50px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    border-color:#8567e9;
+    box-shadow:0 18px 45px #00000030;
+}
+
+.card:hover::before{
+    opacity:.3;
+}
+
+.icon{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:#8060ff20;
+    border:1px solid #9477ff35;
+    color:#c5b5ff;
+    font-size:23px;
+    margin-bottom:23px;
+}
+
+.card h2{
+    font-size:19px;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#aaa7c2;
+    font-size:13px;
+    line-height:1.7;
+    flex:1;
+}
+
+.card-link{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    width:max-content;
+    margin-top:22px;
+    color:#c6b8ff;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.card-link:hover{
+    color:white;
+    gap:15px;
+}
+
+/* FEATURED */
+
+.featured{
+    grid-column:span 2;
+    background:linear-gradient(115deg,#30245e,#201a43);
+    border-color:#9275e8;
+}
+
+.featured .icon{
+    background:#ffffff17;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid #ffffff13;
+    padding:28px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#aaa6c3;
+    font-size:12px;
+}
+
+.footer-links a:hover{
+    color:#c5b5ff;
+}
+
+.copyright{
+    color:#77738f;
+    font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .featured{
+        grid-column:span 2;
+    }
+}
+
+@media(max-width:550px){
+    header{
+        padding:18px 5%;
+    }
+
+    .logo{
+        font-size:21px;
+    }
+
+    .container{
+        padding:55px 18px 65px;
+    }
+
+    .heading{
+        margin-bottom:35px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .featured{
+        grid-column:span 1;
+    }
+
+    .card{
+        min-height:205px;
+    }
+
+    footer{
+        justify-content:center;
+        text-align:center;
+        padding:27px 20px;
+    }
+
+    .footer-links{
+        justify-content:center;
+        gap:15px;
+    }
+
+    .copyright{
+        width:100%;
+        line-height:1.7;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="/" class="logo">
+        <span class="logo-icon">S</span>
+        <span>Sitevra</span>
+    </a>
+
+    <a href="/" class="back-btn">
+        ← Back to Home
+    </a>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <section class="heading">
+
+        <div class="eyebrow">
+            DISCOVER SITEVRA
+        </div>
+
+        <h1>
+            Explore <span class="gradient">Sitevra.</span>
+        </h1>
+
+        <p class="subtitle">
+            Everything you need to discover our digital
+            services, explore our work and start your next
+            project — all in one place.
+        </p>
+
+    </section>
+
+    <!-- EXPLORE CARDS -->
+
+    <section class="grid">
+
+        <!-- SERVICES -->
+
+        <article class="card">
+
+            <div class="icon">✳</div>
+
+            <h2>Our Services</h2>
+
+            <p>
+                Discover our website development,
+                landing page and custom digital solutions.
+            </p>
+
+            <a href="/services.html" class="card-link">
+                Explore Services →
+            </a>
+
+        </article>
+
+        <!-- PROJECTS -->
+
+        <article class="card featured">
+
+            <div class="icon">◈</div>
+
+            <h2>Explore Our Projects</h2>
+
+            <p>
+                Discover our project showcase, explore
+                website designs and visit published projects.
+            </p>
+
+            <a href="/projects.html" class="card-link">
+                View Projects →
+            </a>
+
+        </article>
+
+        <!-- PRICING -->
+
+        <article class="card">
+
+            <div class="icon">₹</div>
+
+            <h2>Pricing & Plans</h2>
+
+            <p>
+                Understand our project options and
+                request a quote based on your requirements.
+            </p>
+
+            <a href="/pricing.html" class="card-link">
+                View Pricing →
+            </a>
+
+        </article>
+
+        <!-- PROCESS -->
+
+        <article class="card">
+
+            <div class="icon">⌘</div>
+
+            <h2>How We Work</h2>
+
+            <p>
+                Learn about our process, from understanding
+                your idea to project delivery.
+            </p>
+
+            <a href="/process.html" class="card-link">
+                Discover Process →
+            </a>
+
+        </article>
+
+        <!-- START PROJECT -->
+
+        <article class="card">
+
+            <div class="icon">↗</div>
+
+            <h2>Start a Project</h2>
+
+            <p>
+                Have an idea? Tell us about your requirements
+                and start your website project.
+            </p>
+
+            <a href="/contact.html" class="card-link">
+                Start Now →
+            </a>
+
+        </article>
+
+        <!-- TRACK ORDER -->
+
+        <article class="card">
+
+            <div class="icon">◎</div>
+
+            <h2>Track Your Order</h2>
+
+            <p>
+                Already submitted a project enquiry?
+                Check your latest order status.
+            </p>
+
+            <a href="/track-order.html" class="card-link">
+                Track Order →
+            </a>
+
+        </article>
+
+        <!-- CONTACT -->
+
+        <article class="card">
+
+            <div class="icon">✉</div>
+
+            <h2>Contact Us</h2>
+
+            <p>
+                Get in touch with Sitevra for project
+                enquiries and general questions.
+            </p>
+
+            <a href="/contact.html" class="card-link">
+                Contact Us →
+            </a>
+
+        </article>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-links">
+
+        <a href="/about.html">About Us</a>
+        <a href="/faqs.html">FAQs</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms & Conditions</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+        <a href="/follow.html">Follow Us</a>
+
+    </div>
+
+    <div class="copyright">
+        © <span id="year"></span> Sitevra. All rights reserved.
+    </div>
+
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+</body>
+</html>
+```
