@@ -403,7 +403,13 @@
     .projects-spotlight-inner h2{margin:8px 0;font-size:clamp(25px,3.2vw,38px)}
     .projects-spotlight-inner p{margin:0;color:var(--muted);max-width:540px}
     @media(max-width:650px){.projects-spotlight-inner{align-items:flex-start;flex-direction:column;padding:24px}.projects-spotlight-inner .btn{width:100%;justify-content:center}}
-</style>
+
+    .footer-social-wrap{display:flex;flex-direction:column;gap:8px;min-width:180px}
+    .footer-social-wrap>strong{font-size:14px;color:var(--text)}
+    #follow{scroll-margin-top:100px}
+    .nav-cta{white-space:nowrap}
+    @media(max-width:760px){.footer-social-wrap{width:100%}}
+\n  </style>
 </head>
 <body>
 <div id="announcementBar" class="announcement-bar" hidden></div>
@@ -414,10 +420,10 @@
     </a>
     <div class="nav-right">
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#services">Services</a><a href="/projects.html">Projects</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a>
+        <a href="/">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="/privacy.html">Privacy</a><a href="#follow">Follow Us</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn nav-cta" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
+        <a class="btn nav-cta" href="/projects.html">Explore Projects <span aria-hidden="true">↗</span></a>
         <button class="icon-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
         <button class="icon-btn menu-btn" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
@@ -565,9 +571,13 @@
 <footer>
   <div class="wrap footer-inner">
     <div><div class="footer-brand">Site<span>vra</span></div><p class="footer-copy">Building digital experiences for growing businesses.</p><small class="footer-copy">© <span id="year"></span> Sitevra. All rights reserved.</small></div>
-    <div class="footer-social" id="footerSocial"></div>
+    <div class="footer-social-wrap" id="follow">
+      <strong>Follow Sitevra</strong>
+      <p class="footer-copy">Connect with us on our social platforms.</p>
+      <div class="footer-social" id="footerSocial"></div>
+    </div>
     <nav class="footer-links" aria-label="Footer navigation">
-      <a href="#services">Services</a><a href="/projects.html">Projects</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/admin.html">Admin</a>
+      <a href="/">Home</a><a href="/about.html">About Us</a><a href="/projects.html">Explore Projects</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#tracking">Track Order</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a>
     </nav>
   </div>
 </footer>
