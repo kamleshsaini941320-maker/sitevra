@@ -1,52 +1,200 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Read Sitevra's Privacy Policy to understand how project enquiry information is collected and used.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152d">
+
 <title>Privacy Policy | Sitevra</title>
+<meta name="description" content="Read the Sitevra Privacy Policy to understand how information is collected, used and protected when you visit our website.">
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
+
 :root{
-  --bg:#f6f5fc;--card:#fff;--text:#191b35;
-  --muted:#73758e;--brand:#6554d9;
-  --soft:#efedff;--border:#e5e2f2;
+  --bg:#101329;
+  --bg2:#171a38;
+  --purple:#8b70ff;
+  --lavender:#c4b5fd;
+  --text:#f7f5ff;
+  --muted:#b9b8d0;
+  --border:rgba(255,255,255,.1);
 }
-*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;line-height:1.7;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 80% 10%,rgba(119,82,255,.17),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.75;
 }
-.wrap{width:min(900px,92%);margin:auto}
-header{background:var(--card);border-bottom:1px solid var(--border)}
-nav{
-  min-height:72px;display:flex;
-  justify-content:space-between;align-items:center;
-}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:var(--brand)}
+
 a{text-decoration:none;color:inherit}
-.btn{
-  background:var(--brand);color:white;padding:10px 17px;
-  border-radius:10px;font-weight:bold;
+
+.container{
+  width:min(950px,90%);
+  margin:auto;
 }
-main{padding:55px 0}
-.hero{text-align:center;margin-bottom:30px}
-.hero h1{font-size:clamp(32px,5vw,48px);margin:5px}
-.hero p,.muted{color:var(--muted)}
-.card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:16px;padding:25px;margin-bottom:17px;
+
+/* HEADER */
+header{
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
 }
-h2{font-size:21px;margin-top:0}
-li{margin:8px 0}
-footer{
-  padding:25px 0;border-top:1px solid var(--border);
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span{color:var(--purple)}
+
+.nav-link{
   color:var(--muted);
+  font-size:14px;
 }
-@media(max-width:550px){
-  main{padding:35px 0}
-  .card{padding:19px}
+
+.nav-link:hover{color:white}
+
+/* HERO */
+.hero{
+  padding:75px 0 45px;
+  text-align:center;
+}
+
+.eyebrow{
+  display:inline-block;
+  padding:7px 15px;
+  border:1px solid rgba(164,142,255,.3);
+  background:rgba(139,112,255,.1);
+  color:var(--lavender);
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:clamp(38px,6vw,58px);
+  line-height:1.15;
+  letter-spacing:-2px;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,#a994ff,#e0d7ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:17px;
+  font-size:14px;
+}
+
+/* CONTENT */
+.policy{
+  padding:30px 0 80px;
+}
+
+.policy-intro{
+  padding:25px;
+  border:1px solid rgba(139,112,255,.25);
+  background:rgba(139,112,255,.07);
+  border-radius:17px;
+  margin-bottom:30px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.policy-section{
+  padding:24px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.policy-section h2{
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.policy-section p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.policy-section ul{
+  padding-left:22px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.policy-section li{margin-bottom:8px}
+
+.policy-section a{
+  color:var(--lavender);
+  text-decoration:underline;
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:28px 0;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.footer-links a{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.footer-links a:hover{color:white}
+
+.copyright{
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:650px){
+  .hero{padding:55px 0 30px}
+  .policy-intro{padding:19px}
+  .policy-section h2{font-size:19px}
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+  .footer-links{justify-content:center}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -54,172 +202,212 @@ footer{
 <body>
 
 <header>
-<div class="wrap">
-<nav>
-<a class="logo" href="/">Site<span>vra</span></a>
-<a class="btn" href="/">Back to Home</a>
-</nav>
-</div>
+  <div class="container nav">
+    <a href="/" class="logo">Site<span>vra</span></a>
+    <a href="/" class="nav-link">← Back to Home</a>
+  </div>
 </header>
 
-<main class="wrap">
+<main>
 
-<div class="hero">
-<p style="color:var(--brand);font-weight:bold">YOUR PRIVACY MATTERS</p>
-<h1>Privacy Policy</h1>
-<p>Last Updated: December 31, 2026</p>
-</div>
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">YOUR PRIVACY MATTERS</div>
+    <h1>Privacy <span>Policy</span></h1>
+    <p>Last Updated: January 2, 2027</p>
+  </div>
+</section>
 
-<div class="card">
-<h2>1. Introduction</h2>
-<p class="muted">
-Welcome to Sitevra. This Privacy Policy explains how information
-may be collected, used, stored and protected when you visit our
-website or submit a project enquiry.
-</p>
-<p class="muted">
-By using this website, you acknowledge this policy.
-</p>
-</div>
+<section class="policy">
+<div class="container">
 
-<div class="card">
-<h2>2. Information We Collect</h2>
-<p class="muted">
-When you submit a project enquiry, we may collect information such as:
-</p>
-<ul class="muted">
-<li>Your name.</li>
-<li>Email address.</li>
-<li>Business name, if provided.</li>
-<li>Project type and budget preferences.</li>
-<li>Expected project timeline.</li>
-<li>Project requirements and messages.</li>
-</ul>
-<p class="muted">
-Basic technical information may also be processed by our hosting
-or infrastructure providers to operate and protect the website.
-</p>
-</div>
+  <div class="policy-intro">
+    At Sitevra, we respect your privacy. This Privacy Policy
+    explains what information may be collected when you use
+    our website, how it may be used and what choices may be
+    available to you.
+    <br><br>
+    By using this website, you acknowledge that you have read
+    this policy.
+  </div>
 
-<div class="card">
-<h2>3. How We Use Information</h2>
-<p class="muted">Information may be used to:</p>
-<ul class="muted">
-<li>Respond to project enquiries.</li>
-<li>Understand your website requirements.</li>
-<li>Prepare project estimates and proposals.</li>
-<li>Manage project requests and order status.</li>
-<li>Maintain website functionality and security.</li>
-<li>Respond to support requests.</li>
-</ul>
-</div>
+  <div class="policy-section">
+    <h2>1. Information We May Collect</h2>
+    <p>
+      Depending on how you use Sitevra, we may receive certain
+      information, including:
+    </p>
+    <ul>
+      <li>Information you voluntarily submit through contact or project forms.</li>
+      <li>Contact details such as your name, email address or other details you provide.</li>
+      <li>Project requirements and messages you choose to share.</li>
+      <li>Basic technical information such as browser type, device information and access logs, where made available by our hosting or service providers.</li>
+    </ul>
+    <p>
+      Please do not submit passwords, payment card details or
+      other sensitive information through general contact forms.
+    </p>
+  </div>
 
-<div class="card">
-<h2>4. Information Sharing</h2>
-<p class="muted">
-We do not sell personal information. Information may be processed
-by service providers that help us host, secure and operate the website,
-such as infrastructure and database providers.
-</p>
-<p class="muted">
-Information may also be disclosed when required by applicable law
-or to protect legitimate rights and security.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>2. How We Use Information</h2>
+    <p>Information may be used to:</p>
+    <ul>
+      <li>Respond to your questions and messages.</li>
+      <li>Understand and review project enquiries.</li>
+      <li>Operate, maintain and improve the website.</li>
+      <li>Protect the website against spam, misuse and security issues.</li>
+      <li>Communicate with you about a request you have submitted.</li>
+    </ul>
+  </div>
 
-<div class="card">
-<h2>5. Data Storage and Security</h2>
-<p class="muted">
-We use third-party infrastructure to operate our website and handle
-project enquiries. We take reasonable steps to protect information,
-but no internet transmission or storage system can be guaranteed
-to be completely secure.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>3. Cookies and Similar Technologies</h2>
+    <p>
+      Sitevra or its service providers may use cookies or similar
+      technologies for essential website functions, security,
+      analytics or advertising, depending on the services enabled.
+    </p>
+    <p>
+      You can manage cookies through your browser settings.
+      Blocking certain cookies may affect some website features.
+    </p>
+  </div>
 
-<div class="card">
-<h2>6. Data Retention</h2>
-<p class="muted">
-Project enquiry information may be retained for as long as reasonably
-necessary to respond to enquiries, manage projects, maintain records
-or meet applicable legal requirements.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>4. Third-Party Services</h2>
+    <p>
+      Some website functions may rely on third-party services,
+      such as hosting, form processing, analytics or advertising
+      providers.
+    </p>
+    <p>
+      These providers may process information according to
+      their own privacy policies and terms. Sitevra does not
+      control the independent privacy practices of third-party
+      services.
+    </p>
+  </div>
 
-<div class="card">
-<h2>7. Cookies and Local Storage</h2>
-<p class="muted">
-Our website may use browser local storage to remember preferences,
-such as your selected display theme.
-</p>
-<p class="muted">
-Our hosting or third-party services may use technical mechanisms
-necessary for website operation, security or performance.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>5. Data Sharing</h2>
+    <p>
+      We do not sell personal information submitted through
+      our website.
+    </p>
+    <p>
+      Information may be shared with service providers when
+      necessary to operate the website or respond to your request,
+      or when disclosure is required by applicable law.
+    </p>
+  </div>
 
-<div class="card">
-<h2>8. Third-Party Services</h2>
-<p class="muted">
-Our website may rely on third-party services, including website
-hosting and database infrastructure. Those services may process
-technical information under their own privacy policies and terms.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>6. Data Security</h2>
+    <p>
+      We take reasonable steps to protect information handled
+      through the website. However, no method of online
+      transmission or electronic storage can be guaranteed
+      to be completely secure.
+    </p>
+  </div>
 
-<div class="card">
-<h2>9. Your Choices and Requests</h2>
-<p class="muted">
-You may contact us to request access to, correction of or deletion
-of personal information you have submitted, subject to applicable
-law and legitimate record-keeping requirements.
-</p>
-<p class="muted">
-We may need to verify your request before taking action.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>7. Data Retention</h2>
+    <p>
+      Information may be retained for as long as reasonably
+      necessary to respond to requests, provide services,
+      maintain records, meet legal obligations or address
+      security concerns.
+    </p>
+    <p>
+      Actual retention periods may depend on the systems and
+      service providers involved.
+    </p>
+  </div>
 
-<div class="card">
-<h2>10. Children's Privacy</h2>
-<p class="muted">
-Our website is intended for general business and professional use.
-We do not knowingly seek personal information from children
-without appropriate authorization where required by law.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>8. Your Choices and Rights</h2>
+    <p>
+      Depending on applicable law, you may have rights to
+      request access to, correction of or deletion of personal
+      information you have provided.
+    </p>
+    <p>
+      You may contact us to ask about information associated
+      with your enquiry. We may need to verify your request
+      before taking action.
+    </p>
+  </div>
 
-<div class="card">
-<h2>11. Changes to This Policy</h2>
-<p class="muted">
-We may update this Privacy Policy when our services or practices
-change. The updated version will be published on this page with
-a revised update date.
-</p>
-</div>
+  <div class="policy-section">
+    <h2>9. Children's Privacy</h2>
+    <p>
+      Sitevra does not knowingly seek to collect personal
+      information from children in violation of applicable law.
+      If you believe a child has provided personal information
+      improperly, please contact us so the matter can be reviewed.
+    </p>
+  </div>
 
-<div class="card">
-<h2>12. Contact Us</h2>
-<p class="muted">
-For privacy-related questions or requests, contact us through
-the project enquiry form on our homepage.
-</p>
-<a href="/#contact" class="btn">Contact Sitevra</a>
+  <div class="policy-section">
+    <h2>10. External Links</h2>
+    <p>
+      Our website may contain links to external websites.
+      We are not responsible for the content, security or
+      privacy practices of those websites. Please review
+      their policies before sharing information.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>11. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy when our website,
+      services or legal requirements change. Any updated
+      version will be published on this page with a revised
+      update date.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>12. Contact Us</h2>
+    <p>
+      If you have questions or requests regarding this Privacy
+      Policy, please contact us through our
+      <a href="/contact.html">Contact page</a>.
+    </p>
+  </div>
+
 </div>
+</section>
 
 </main>
 
 <footer>
-<div class="wrap">
-<strong>Sitevra</strong>
-<p>Build Digital. Build Future.</p>
-<p>© <span id="year"></span> Sitevra. All rights reserved.</p>
-</div>
+  <div class="container footer-inner">
+
+    <div class="copyright">
+      © <span id="year"></span> Sitevra. All rights reserved.
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/follow.html">Follow Us</a>
+      <a href="/about.html">About Us</a>
+      <a href="/faqs.html">FAQs</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms & Conditions</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+    </nav>
+
+  </div>
 </footer>
 
 <script>
 document.getElementById("year").textContent =
-new Date().getFullYear();
+  new Date().getFullYear();
 </script>
 
 </body>
 </html>
+```
