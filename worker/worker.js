@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN = "https://site-vra.pages.dev";
+const ALLOWED_ORIGIN = "https://sitevra.pages.dev";
 
 const STATUSES = [
   "New",
