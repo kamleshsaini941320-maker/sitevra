@@ -16,8 +16,8 @@ header{height:76px;border-bottom:1px solid #ffffff12;background:#0d120fdc;backdr
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px 0 20px;flex-wrap:wrap}.count{font-size:13px;color:var(--muted)}.search{width:min(340px,100%);padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:#121a14;color:var(--text);outline:none}.search:focus{border-color:var(--accent)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.filter{border:1px solid var(--line);border-radius:99px;padding:8px 13px;background:transparent;color:var(--muted);font-weight:750;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);color:#17200f;border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:70px}.project{overflow:hidden;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,#19231b,#111813);transition:transform .25s,border-color .25s}.project:hover{transform:translateY(-5px);border-color:#9fca56}
-.preview{height:205px;background:radial-gradient(circle at 70% 25%,#405333,#19251b 52%,#101611);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.preview img{width:100%;height:100%;object-fit:cover;display:block}.preview-fallback{font-size:52px;font-weight:950;color:#c8f16933;letter-spacing:-5px}.category{position:absolute;left:13px;top:13px;padding:6px 10px;border-radius:99px;background:#0d120fdc;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1px}
-.details{padding:18px}.details h2{font-size:19px;margin:0 0 8px}.details p{font-size:13px;line-height:1.6;color:var(--muted);min-height:42px;margin:0 0 16px}.actions{display:flex;gap:9px}.button{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:850;background:var(--accent);color:#17200f}.button.secondary{background:#263329;color:var(--text);border:1px solid #39483b}.empty,.error{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:18px;padding:45px 20px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:19px;margin-bottom:8px}
+.preview{height:205px;background:radial-gradient(circle at 70% 25%,#405333,#19251b 52%,#101611);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.preview-link{display:block;position:relative;width:100%;height:100%;cursor:pointer}.preview-link:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}.preview img{width:100%;height:100%;object-fit:cover;display:block}.preview-fallback{font-size:52px;font-weight:950;color:#c8f16933;letter-spacing:-5px}.category{position:absolute;left:13px;top:13px;padding:6px 10px;border-radius:99px;background:#0d120fdc;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1px}
+.details{padding:15px 18px 18px}.details p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.empty,.error{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:18px;padding:45px 20px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:19px;margin-bottom:8px}
 footer{border-top:1px solid #ffffff12;padding:22px 0;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:52px}}
 @media(max-width:570px){.grid{grid-template-columns:1fr}.preview{height:190px}.toolbar{align-items:stretch}.search{width:100%}.hero h1{letter-spacing:-1.7px}.hero{padding:44px 0 25px}}
@@ -52,16 +52,14 @@ function renderProjects(){
  grid.replaceChildren();
  if(!visible.length){const e=el("div","empty");e.append(el("strong","","No projects found"),el("span","",projects.length?"Try another search or category.":"Published projects will appear here once added in the Sitevra Admin Dashboard."));grid.appendChild(e);return}
  visible.forEach(p=>{
-  const card=el("article","project"),preview=el("div","preview"),imageUrl=safeUrl(p.image);
-  if(imageUrl){const img=el("img");img.src=imageUrl;img.alt=(p.title||"Project")+" website preview";img.loading="lazy";img.onerror=()=>{img.remove();preview.appendChild(el("div","preview-fallback","S."))};preview.appendChild(img)}
-  else preview.appendChild(el("div","preview-fallback","S."));
-  preview.appendChild(el("span","category",p.category||"PROJECT"));
-  const details=el("div","details");details.appendChild(el("h2","",p.title||"Untitled Project"));details.appendChild(el("p","",p.description||"Explore this website created by Sitevra."));
-  const actions=el("div","actions"),url=safeUrl(p.url);
-  if(url){const visit=el("a","button","Visit Website ↗");visit.href=url;visit.target="_blank";visit.rel="noopener noreferrer";actions.appendChild(visit)}
-  if(imageUrl){const previewLink=el("a","button secondary","View Preview ↗");previewLink.href=imageUrl;previewLink.target="_blank";previewLink.rel="noopener noreferrer";actions.appendChild(previewLink)}
-  if(!url&&!imageUrl)details.appendChild(el("small","","Website link or preview will be added soon."));
-  if(actions.childElementCount)details.appendChild(actions);
+  const card=el("article","project"),preview=el("div","preview"),url=safeUrl(p.url),imageUrl=safeUrl(p.image);
+  const previewLink=el("a","preview-link");
+  if(url){previewLink.href=url;previewLink.target="_blank";previewLink.rel="noopener noreferrer";previewLink.setAttribute("aria-label",`Open ${p.title||"project"} website`)}
+  else {previewLink.removeAttribute("href");previewLink.setAttribute("aria-disabled","true");previewLink.style.cursor="default"}
+  if(imageUrl){const img=el("img");img.src=imageUrl;img.alt=(p.title||"Project")+" website preview";img.loading="lazy";img.onerror=()=>{img.remove();previewLink.appendChild(el("div","preview-fallback","S."))};previewLink.appendChild(img)}
+  else previewLink.appendChild(el("div","preview-fallback","S."));
+  preview.appendChild(previewLink);
+  const details=el("div","details");details.appendChild(el("p","",p.description||"Explore this website created by Sitevra."));
   card.append(preview,details);grid.appendChild(card);
  });
 }
